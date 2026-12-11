@@ -7,13 +7,15 @@ import AppLayout from './components/layout/AppLayout';
 import NotificacionCliente from './components/NotificacionCliente';
 import NotificacionVendedor from './components/NotificacionVendedor';
 import Tienda from './pages/Tienda';
+import Servicios from './pages/Servicios';
+import Citas from './pages/Citas';
 import MisPedidos from './pages/MisPedidos';
 import VendedorPedidos from './pages/VendedorPedidos';
 import Clientes from './pages/Clientes';
 
 function AppContent() {
   const { esCliente, esVendedor } = useAuth();
-  const [vista, setVista] = useState('tienda'); // tienda | cuenta
+  const [vista, setVista] = useState('servicios'); // servicios | tienda | cuenta
   const [cuentaTick, setCuentaTick] = useState(0);
   const [modoVenta, setModoVenta] = useState(false); // vendedor tomando pedido en tienda
   const [clienteVenta, setClienteVenta] = useState(null);
@@ -34,7 +36,11 @@ function AppContent() {
     setClienteVenta(null);
   };
 
-  const vistaReal = vista === 'clientes' && esVendedor
+  const vistaReal = vista === 'servicios'
+    ? 'servicios'
+    : vista === 'citas'
+    ? 'citas'
+    : vista === 'clientes' && esVendedor
     ? 'clientes'
     : vista === 'cuenta'
       ? (esVendedor ? 'vendedor-pedidos' : (esCliente ? 'mis-pedidos' : 'tienda'))
@@ -45,6 +51,8 @@ function AppContent() {
       {vistaReal === 'mis-pedidos' && <MisPedidos key={`mis-${cuentaTick}`} />}
       {vistaReal === 'vendedor-pedidos' && <VendedorPedidos key={`ven-${cuentaTick}`} onTomarPedido={iniciarVenta} />}
       {vistaReal === 'clientes' && <Clientes key={`cli-${cuentaTick}`} />}
+      {vistaReal === 'servicios' && <Servicios />}
+      {vistaReal === 'citas' && <Citas />}
       {vistaReal === 'tienda' && (
         <Tienda
           modoVenta={esVendedor && modoVenta}

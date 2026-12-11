@@ -35,6 +35,9 @@ require_once __DIR__ . '/../controllers/NotificacionClienteController.php';
 require_once __DIR__ . '/../controllers/NotificacionPanelController.php';
 require_once __DIR__ . '/../controllers/ResenaProductoController.php';
 require_once __DIR__ . '/../controllers/TestimonioClienteController.php';
+require_once __DIR__ . '/../controllers/ServicioController.php';
+require_once __DIR__ . '/../controllers/CitaController.php';
+require_once __DIR__ . '/../controllers/HeroMediaController.php';
 
 $ctrlProd  = new ProductoController();
 $ctrlCat   = new CategoriaController();
@@ -65,6 +68,9 @@ $ctrlNotifCliente = new NotificacionClienteController();
 $ctrlNotifPanel = new NotificacionPanelController();
 $ctrlResena = new ResenaProductoController();
 $ctrlTestimonio = new TestimonioClienteController();
+$ctrlServ = new ServicioController();
+$ctrlCita = new CitaController();
+$ctrlHeroMedia = new HeroMediaController();
 
 // ==============================================================
 // 0. AUTENTICACION Y CONTROL DE ACCESOS
@@ -179,7 +185,7 @@ if ($metodo === 'POST' && ($url === 'seguridad/limpiar-datos' || $url === 'api/s
 }
 
 // ==============================================================
-// RESEÑAS / CALIFICACIONES / FORO DE PRODUCTO (estilo TripAdvisor)
+// RESEÃ‘AS / CALIFICACIONES / FORO DE PRODUCTO (estilo TripAdvisor)
 // ==============================================================
 if ($metodo === 'GET' && ($url === 'resenas' || $url === 'api/resenas')) {
     $ctrlResena->listar();
@@ -206,6 +212,95 @@ if ($metodo === 'POST' && ($url === 'testimonios' || $url === 'api/testimonios')
 }
 if ($metodo === 'DELETE' && preg_match('#^(?:api/)?testimonios/([0-9]+)$#', $url, $m)) {
     $ctrlTestimonio->eliminar((int) $m[1]);
+    exit;
+}
+// ==============================================================
+// HERO MEDIA (carrusel fotos/videos)
+// ==============================================================
+if ($metodo === 'GET' && ($url === 'hero-media' || $url === 'api/hero-media')) {
+    $ctrlHeroMedia->listar();
+    exit;
+}
+if ($metodo === 'POST' && ($url === 'hero-media' || $url === 'api/hero-media')) {
+    $ctrlHeroMedia->crear();
+    exit;
+}
+if ($metodo === 'PUT' && preg_match('#^(?:api/)?hero-media/([0-9]+)$#', $url, $m)) {
+    $ctrlHeroMedia->actualizar((int) $m[1]);
+    exit;
+}
+if ($metodo === 'DELETE' && preg_match('#^(?:api/)?hero-media/([0-9]+)$#', $url, $m)) {
+    $ctrlHeroMedia->eliminar((int) $m[1]);
+    exit;
+}
+// ==============================================================
+// CITAS / AGENDA
+// ==============================================================
+if ($metodo === 'POST' && ($url === 'citas/solicitar' || $url === 'api/citas/solicitar')) {
+    $ctrlCita->crearPublico();
+    exit;
+}
+if ($metodo === 'GET' && preg_match('#^(?:api/)?citas/([0-9]+)$#', $url, $m)) {
+    $ctrlCita->mostrar((int) $m[1]);
+    exit;
+}
+if ($metodo === 'GET' && ($url === 'citas' || $url === 'api/citas')) {
+    $ctrlCita->listar();
+    exit;
+}
+if ($metodo === 'POST' && ($url === 'citas' || $url === 'api/citas')) {
+    $ctrlCita->crear();
+    exit;
+}
+if ($metodo === 'PUT' && preg_match('#^(?:api/)?citas/([0-9]+)$#', $url, $m)) {
+    $ctrlCita->actualizar((int) $m[1]);
+    exit;
+}
+if ($metodo === 'DELETE' && preg_match('#^(?:api/)?citas/([0-9]+)$#', $url, $m)) {
+    $ctrlCita->eliminar((int) $m[1]);
+    exit;
+}
+// ==============================================================
+// SERVICIOS (catÃ¡logo de servicios)
+// ==============================================================
+if ($metodo === 'GET' && ($url === 'servicios/categorias' || $url === 'api/servicios/categorias')) {
+    $ctrlServ->listarCategorias();
+    exit;
+}
+if ($metodo === 'POST' && ($url === 'servicios/categorias' || $url === 'api/servicios/categorias')) {
+    $ctrlServ->crearCategoria();
+    exit;
+}
+if ($metodo === 'PUT' && preg_match('#^(?:api/)?servicios/categorias/([0-9]+)$#', $url, $m)) {
+    $ctrlServ->actualizarCategoria((int) $m[1]);
+    exit;
+}
+if ($metodo === 'DELETE' && preg_match('#^(?:api/)?servicios/categorias/([0-9]+)$#', $url, $m)) {
+    $ctrlServ->eliminarCategoria((int) $m[1]);
+    exit;
+}
+if ($metodo === 'POST' && preg_match('#^(?:api/)?servicios/([0-9]+)/imagen$#', $url, $m)) {
+    $ctrlServ->subirImagen((int) $m[1]);
+    exit;
+}
+if ($metodo === 'GET' && preg_match('#^(?:api/)?servicios/([0-9]+)$#', $url, $m)) {
+    $ctrlServ->mostrar((int) $m[1]);
+    exit;
+}
+if ($metodo === 'GET' && ($url === 'servicios' || $url === 'api/servicios')) {
+    $ctrlServ->listar();
+    exit;
+}
+if ($metodo === 'POST' && ($url === 'servicios' || $url === 'api/servicios')) {
+    $ctrlServ->crear();
+    exit;
+}
+if ($metodo === 'PUT' && preg_match('#^(?:api/)?servicios/([0-9]+)$#', $url, $m)) {
+    $ctrlServ->actualizar((int) $m[1]);
+    exit;
+}
+if ($metodo === 'DELETE' && preg_match('#^(?:api/)?servicios/([0-9]+)$#', $url, $m)) {
+    $ctrlServ->eliminar((int) $m[1]);
     exit;
 }
 // ==============================================================
@@ -248,7 +343,7 @@ if ($metodo === 'DELETE' && preg_match('#^(?:api/)?combos/([0-9]+)$#', $url, $m)
 // 2. PRODUCTOS
 // ==============================================================
 
-// Imágenes de producto -> van ANTES de /productos/{id}
+// ImÃ¡genes de producto -> van ANTES de /productos/{id}
 if ($metodo === 'GET' && preg_match('#^(?:api/)?productos/([0-9]+)/imagenes$#', $url, $m)) {
     $ctrlProd->listarImagenes((int) $m[1]);
     exit;
@@ -871,3 +966,4 @@ if ($metodo === 'POST' && preg_match('#^(?:api/)?notificaciones-cliente/([0-9]+)
 // 10. RUTA NO ENCONTRADA (404)
 // ==============================================================
 responder(false, "Ruta no encontrada: [{$metodo}] {$url}", 404);
+

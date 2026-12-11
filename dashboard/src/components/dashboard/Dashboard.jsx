@@ -8,6 +8,9 @@ import { useEmpresa } from '../../hooks/useEmpresa';
 // Modulos con carga diferida: el dashboard inicial solo descarga lo necesario.
 const ModuloDivisas = lazy(() => import('./ModuloDivisas'));
 const ModuloProductos = lazy(() => import('./ModuloProductos'));
+const ModuloServicios = lazy(() => import('./ModuloServicios'));
+const ModuloCitas = lazy(() => import('./ModuloCitas'));
+const ModuloContenidoWeb = lazy(() => import('./ModuloContenidoWeb'));
 const ModuloCompras = lazy(() => import('./ModuloCompras'));
 const ModuloPedidos = lazy(() => import('./ModuloPedidos'));
 const ModuloDeudasCobros = lazy(() => import('./ModuloDeudasCobros'));
@@ -34,6 +37,18 @@ const MODULOS = {
     componente: ModuloProductos,
     titulo: 'Productos y operaciones',
     descripcion: 'Gestiona productos, combos, inventario y movimientos/kardex desde un solo módulo.',
+    grupo: 'Operación',
+  },
+  servicios: {
+    componente: ModuloServicios,
+    titulo: 'Servicios',
+    descripcion: 'Gestiona el catálogo de servicios ofrecidos, precios, duración y disponibilidad.',
+    grupo: 'Operación',
+  },
+  citas: {
+    componente: ModuloCitas,
+    titulo: 'Citas',
+    descripcion: 'Gestiona la agenda de citas y solicitudes recibidas desde la web.',
     grupo: 'Operación',
   },
   compras: {
@@ -94,6 +109,12 @@ const MODULOS = {
     componente: ModuloEmpresa,
     titulo: 'Configuración de empresa',
     descripcion: 'Define la identidad, contacto, logo y parámetros fiscales de la empresa.',
+    grupo: 'Sistema',
+  },
+  contenido: {
+    componente: ModuloContenidoWeb,
+    titulo: 'Contenido web',
+    descripcion: 'Gestiona las fotos y videos del carrusel principal de la web.',
     grupo: 'Sistema',
   },
   whatsapp: {

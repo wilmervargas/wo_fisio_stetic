@@ -83,10 +83,22 @@ export default function Header({ vista = 'tienda', onCambiarVista, modoVenta = f
 
           <div className="flex items-center gap-2.5 sm:gap-3">
             <button
+              onClick={() => onCambiarVista?.('servicios')}
+              className={`hidden rounded-full px-3 py-2 text-xs font-semibold transition sm:inline-flex ${vista === 'servicios' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 hover:text-blush-600 dark:text-cream-100'}`}
+            >
+              Servicios
+            </button>
+            <button
               onClick={() => onCambiarVista?.('tienda')}
               className={`hidden rounded-full px-3 py-2 text-xs font-semibold transition sm:inline-flex ${vista === 'tienda' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 hover:text-blush-600 dark:text-cream-100'}`}
             >
               Tienda
+            </button>
+            <button
+              onClick={() => onCambiarVista?.('citas')}
+              className={`hidden rounded-full px-3 py-2 text-xs font-semibold transition sm:inline-flex ${vista === 'citas' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 hover:text-blush-600 dark:text-cream-100'}`}
+            >
+              Citas
             </button>
             {sesion && (
               <button
@@ -148,7 +160,9 @@ export default function Header({ vista = 'tienda', onCambiarVista, modoVenta = f
         </div>
 
         <div className="flex items-center justify-center gap-2 border-t border-cream-200/60 px-4 py-2 sm:hidden dark:border-plum-700/60">
+          <button onClick={() => onCambiarVista?.('servicios')} className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${vista === 'servicios' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 dark:text-cream-100'}`}>Servicios</button>
           <button onClick={() => onCambiarVista?.('tienda')} className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${vista === 'tienda' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 dark:text-cream-100'}`}>Tienda</button>
+          <button onClick={() => onCambiarVista?.('citas')} className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${vista === 'citas' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 dark:text-cream-100'}`}>Citas</button>
           <button onClick={irCuenta} className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${(vista === 'mis-pedidos' || vista === 'vendedor-pedidos') ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 dark:text-cream-100'}`}>{esVendedor ? 'Pedidos' : (esCliente ? 'Mis pedidos' : 'Ingresar')}</button>
           {sesion && esVendedor && <button onClick={() => onCambiarVista?.('clientes')} className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${vista === 'clientes' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 dark:text-cream-100'}`}>Clientes</button>}
           {sesion && <button onClick={salir} className="rounded-full px-3 py-1.5 text-[11px] font-semibold text-plum-600 dark:text-cream-100">Salir</button>}

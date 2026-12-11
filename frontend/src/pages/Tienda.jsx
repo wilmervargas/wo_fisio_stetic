@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import ModalProducto from '../components/ModalProducto';
 import Paginacion from '../components/Paginacion';
 import TestimoniosClientes from '../components/TestimoniosClientes';
+import HeroMediaCarousel from '../components/HeroMediaCarousel';
 import { useCarrito } from '../context/CarritoContext';
 import { useEmpresa, nombreEmpresa } from '../hooks/useEmpresa';
 import { api, API_BASE, imagenProductoUrl, IMAGEN_SIN_FOTO } from '../utils/api';
@@ -22,6 +23,7 @@ export default function Tienda({ modoVenta = false, clienteVenta = null, onClien
   const [productoModal, setProductoModal] = useState(null);
   const [seleccion, setSeleccion] = useState({});
   const [pagina, setPagina] = useState(1);
+  const [heroMedia, setHeroMedia] = useState([]);
   const gridRef = useRef(null);
 
   // Modo venta (vendedor/admin): selector de cliente
@@ -54,6 +56,12 @@ export default function Tienda({ modoVenta = false, clienteVenta = null, onClien
   }, [modoVenta, busquedaCliente]);
 
   useEffect(() => {
+    api.get('hero-media').then((res) => {
+      if (res?.success && Array.isArray(res.datos)) {
+        setHeroMedia(res.datos.map((m) => ({ type: m.tipo === 'video' ? 'video' : 'image', src: imagenProductoUrl(m.archivo) })));
+      }
+    }).catch(() => {});
+
     fetch(`${API_BASE}/index.php?url=productos`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}: Fallo de conexión con la API PHP`);
@@ -209,41 +217,43 @@ export default function Tienda({ modoVenta = false, clienteVenta = null, onClien
       )}
       {/* Hero con bienvenida y buscador */}
       <section className="animate-rise relative overflow-hidden rounded-[2rem] border border-cream-200/80 bg-gradient-to-br from-cream-50 via-peach-100/70 to-lavender-100/80 p-6 shadow-[0_30px_70px_-45px_rgba(74,47,59,0.6)] sm:p-10 dark:border-plum-700/70 dark:from-plum-800 dark:via-plum-800/90 dark:to-plum-700/80">
+        <HeroMediaCarousel slides={heroMedia} />
         <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-blush-300/30 blur-2xl dark:bg-blush-500/10" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-lavender-200/60 blur-3xl dark:bg-plum-600/20" />
 
-        <div className="relative grid gap-7 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-          <div>
+        <div className="relative grid gap-7 lg:grid-cols-[1fr_1fr] lg:items-center">
+          <div className="lg:pl-8">
             <span className="inline-flex items-center gap-2 rounded-full border border-blush-300/60 bg-white/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-blush-600 dark:border-blush-400/30 dark:bg-plum-900/40 dark:text-blush-300">
               ✨ Catálogo 2026
             </span>
-            <h1 className="mt-4 font-display text-3xl font-semibold leading-tight text-plum-800 sm:text-4xl lg:text-5xl dark:text-cream-50">
+            <h1 className="mt-4 font-display text-2xl font-semibold leading-tight text-plum-800 sm:text-3xl lg:text-4xl dark:text-cream-50">
               Bienvenida a{' '}
-              <span className="text-blush-600 dark:text-blush-300">WO-Fisio-Stetic</span>
+              <span className="font-black tracking-tight text-blush-600 dark:text-blush-300">WO</span>
+              <span className="ml-1 font-semibold italic tracking-wide text-plum-700 dark:text-cream-100">Fisio-Stetic</span>
             </h1>
                         <p className="mt-3 max-w-xl text-sm leading-relaxed text-plum-500 dark:text-cream-200/70">
               Encuentra tu favorito, elige color y talla, y agrégalo al carrito.
             </p>
           </div>
 
-          <div className="space-y-3">
-            <label htmlFor="buscador" className="block text-[10px] font-bold uppercase tracking-[0.24em] text-plum-400 dark:text-cream-200/60">
+          <div className="w-full space-y-2 lg:ml-auto lg:-mt-6 lg:max-w-sm">
+            <label htmlFor="buscador" className="block text-[9px] font-bold uppercase tracking-[0.24em] text-plum-400 dark:text-cream-200/60">
               Buscar producto
             </label>
             <div className="relative">
-              <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base">🔍</span>
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs">🔍</span>
               <input
                 id="buscador"
                 type="text"
                 placeholder="Producto, marca, modelo o SKU..."
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                className="w-full rounded-full border border-cream-200 bg-white/90 py-3 pl-11 pr-4 text-sm text-plum-800 shadow-sm outline-none transition placeholder:text-plum-400/70 focus:border-blush-400 focus:ring-4 focus:ring-blush-300/25 dark:border-plum-700 dark:bg-plum-900/50 dark:text-cream-50 dark:placeholder:text-cream-200/40 dark:focus:border-blush-400"
+                className="w-full rounded-full border border-cream-200 bg-white/90 py-2 pl-9 pr-3 text-xs text-plum-800 shadow-sm outline-none transition placeholder:text-plum-400/70 focus:border-blush-400 focus:ring-4 focus:ring-blush-300/25 dark:border-plum-700 dark:bg-plum-900/50 dark:text-cream-50 dark:placeholder:text-cream-200/40 dark:focus:border-blush-400"
               />
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-plum-400 dark:text-cream-200/60">
-              <span className="rounded-full bg-white/70 px-2.5 py-1 dark:bg-plum-900/40">{grupos.length} {etiquetaArticulos}</span>
-              <span className="rounded-full bg-white/70 px-2.5 py-1 dark:bg-plum-900/40">{productosFiltrados.length} {etiquetaCombinaciones}</span>
+            <div className="flex flex-wrap items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-plum-400 dark:text-cream-200/60">
+              <span className="rounded-full bg-white/70 px-2 py-0.5 dark:bg-plum-900/40">{grupos.length} {etiquetaArticulos}</span>
+              <span className="rounded-full bg-white/70 px-2 py-0.5 dark:bg-plum-900/40">{productosFiltrados.length} {etiquetaCombinaciones}</span>
             </div>
           </div>
         </div>

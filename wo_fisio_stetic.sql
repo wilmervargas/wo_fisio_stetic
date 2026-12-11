@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 11-12-2026 a las 14:48:10
+-- Tiempo de generación: 11-12-2026 a las 18:15:49
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de datos: `mias_store`
+-- Base de datos: `wo_fisio_stetic`
 --
 
 -- --------------------------------------------------------
@@ -98,6 +98,37 @@ INSERT INTO `categorias` (`id`, `idestatus`, `nombre`, `descripcion`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `citas`
+--
+
+CREATE TABLE `citas` (
+  `id` int(11) NOT NULL,
+  `cliente_id` int(11) DEFAULT NULL,
+  `servicio_id` int(11) DEFAULT NULL,
+  `nombre_cliente` varchar(150) NOT NULL,
+  `telefono` varchar(50) DEFAULT NULL,
+  `email` varchar(150) DEFAULT NULL,
+  `fecha` date NOT NULL,
+  `hora` time NOT NULL,
+  `duracion_min` int(11) DEFAULT NULL,
+  `estado` varchar(20) NOT NULL DEFAULT 'pendiente',
+  `notas` text DEFAULT NULL,
+  `origen` varchar(20) NOT NULL DEFAULT 'web',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `citas`
+--
+
+INSERT INTO `citas` (`id`, `cliente_id`, `servicio_id`, `nombre_cliente`, `telefono`, `email`, `fecha`, `hora`, `duracion_min`, `estado`, `notas`, `origen`, `created_at`, `updated_at`) VALUES
+(1, NULL, 2, 'wimer vargas', '04244032682', NULL, '2026-12-16', '10:00:00', NULL, 'pendiente', 'para relajarme', 'web', '2026-12-11 16:11:34', '2026-12-11 16:11:34'),
+(2, NULL, 1, 'wilmer', 'Wilmer E Vargas', 'wilmere.vargas@gmail.com', '2026-12-17', '14:59:00', NULL, 'pendiente', 'xsx', 'web', '2026-12-11 16:59:18', '2026-12-11 16:59:18');
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `clientes`
 --
 
@@ -125,15 +156,6 @@ CREATE TABLE `clientes` (
   `max_cuotas_credito` int(11) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Volcado de datos para la tabla `clientes`
---
-
-INSERT INTO `clientes` (`id`, `codigo`, `nombre`, `rif`, `email`, `telefono`, `direccion`, `contacto`, `observaciones`, `limite_credito`, `tiene_giftcard`, `descuento_giftcard`, `idestatus`, `usuario_id`, `origen`, `password_hash`, `pregunta_seguridad`, `respuesta_seguridad_hash`, `created_at`, `credito_aprobado`, `max_cuotas_credito`) VALUES
-(38, 'CLI-001', 'KEYRA GONZALEZ YAHOO DSDE VENTAS', '11354201', 'keyragonzalez@yahoo.com', '04144979139', 'CIUDAD ALIANZA', 'KEIRITA', 'VENEZUELA', 300.00, 1, 10.00, 1, 29, NULL, NULL, NULL, NULL, '2026-12-08 17:52:29', 1, 4),
-(39, 'CLI-742149', 'FULATONO DE TAL', NULL, 'wilmer_eduardo@hotmail.com', '04144979139', NULL, NULL, NULL, 0.00, 0, 0.00, 1, 30, 'CLIENTEWEB', NULL, NULL, NULL, '2026-12-08 18:41:18', 0, 1),
-(40, 'CLI-305085', 'Desconocido', NULL, 'wilmere.vargas@yahoo.com', '04144979139', NULL, NULL, NULL, 0.00, 1, 5.00, 1, 31, 'CLIENTEWEB', NULL, NULL, NULL, '2026-12-09 13:51:31', 1, 2);
-
 -- --------------------------------------------------------
 
 --
@@ -150,22 +172,6 @@ CREATE TABLE `cliente_verificaciones` (
   `intentos` int(11) NOT NULL DEFAULT 0,
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `cliente_verificaciones`
---
-
-INSERT INTO `cliente_verificaciones` (`id`, `email`, `nombre`, `codigo_hash`, `expira_at`, `verificado_at`, `intentos`, `created_at`) VALUES
-(11, 'tel:04144979139', 'WILMER VARGAS NUEVO', '$2y$10$Yem25OhJ2EiJptxF6xiYiujjpe1/WfFMVMn92JQjCx.rsrcLktu/2', '2026-12-08 17:36:52', '2026-12-08 13:22:47', 2, '2026-12-08 13:21:52'),
-(12, 'tel:04144979139', 'WILMER VARGAS NUEVO', '$2y$10$aGx/kWUlxHZfYrdlW8CHnu/a1vBsXYYr8I8vZyTvPcA/Lo06L3HLK', '2026-12-08 17:39:28', NULL, 0, '2026-12-08 13:24:28'),
-(13, 'tel:04144979139', 'WILMER VARGAS NUEVO', '$2y$10$G9HSFlavie0o9VQbO9qvLuZr0zU60oPrvgkj6wr4Z9A9t73GJ2kkW', '2026-12-08 17:40:09', NULL, 0, '2026-12-08 13:25:09'),
-(14, 'tel:04144979139', 'WILMER VARGAS NUEVO', '$2y$10$sW/zRGKM8LssP5aNhRQpP.piFF8B.vIfyXt3Da5VPr3scRKhPWCz2', '2026-12-08 17:40:17', '2026-12-08 13:25:36', 0, '2026-12-08 13:25:17'),
-(15, 'tel:04144979139', 'WILMER VARGAS NUEVO', '$2y$10$BeuXZI.7V5ulwIbPOGZJveED6joq.vQQzDWUsc6lcPFpQDdsnf91e', '2026-12-08 17:43:29', '2026-12-08 13:29:05', 0, '2026-12-08 13:28:29'),
-(16, 'tel:04144979139', 'CORI flor', '$2y$10$qNdPWMFY6wzUhd2xUcRfZuN0YENbyQA14RNVcf5a.knqsTJ/Ja6qu', '2026-12-08 17:52:31', '2026-12-08 13:37:50', 0, '2026-12-08 13:37:31'),
-(17, 'tel:04144979139', 'CORI flor', '$2y$10$Zwu3FnwihrlncfM.nkOK3eaimTOpAXoNRk4ZIBN4wVdMWi15h7d9S', '2026-12-08 17:56:09', '2026-12-08 13:41:38', 0, '2026-12-08 13:41:09'),
-(18, 'tel:04144979139', 'KEYRA GONZALES YAHOO', '$2y$10$UVAecWHTlM5oqY6GXWxFWuzyuWnt1FoxKBy7pxv0QYn3ze9DC6Vsy', '2026-12-08 18:05:11', '2026-12-08 13:50:30', 0, '2026-12-08 13:50:11'),
-(19, 'tel:04144979139', 'KEYRA GONZALEZ YAHOO DSDE VENTAS', '$2y$10$HLj3vMrsVbYGLF4CUx6K7OcXgiuy6q4gOO0gUEt0O8oU6kzbIAySC', '2026-12-08 18:09:04', '2026-12-08 13:54:24', 0, '2026-12-08 13:54:04'),
-(20, 'tel:04144979139', 'FULATONO DE TAL', '$2y$10$9P1T2qd8c9QrTmAXXCBpNeKjvLfonCxQGt2gcpSAjf1ooh1HYOtJu', '2026-12-08 19:15:59', '2026-12-08 15:01:53', 0, '2026-12-08 15:00:59');
 
 -- --------------------------------------------------------
 
@@ -334,58 +340,6 @@ CREATE TABLE `deudas_cobros` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Volcado de datos para la tabla `deudas_cobros`
---
-
-INSERT INTO `deudas_cobros` (`id`, `pedido_id`, `cliente_id`, `tipo_pago`, `cuota_id`, `numero_cuota`, `monto`, `monto_pagado`, `fecha_vencimiento`, `fecha_pago`, `estado`, `forma_pago`, `banco`, `cedula`, `titular`, `correo`, `referencia`, `notas`, `comprobante`, `moneda`, `tasa_cambio`, `registrado_por`, `created_at`, `updated_at`) VALUES
-(116, 193, 33, 'credito', NULL, 1, 24.00, 0.00, '2026-12-15', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 17:14:38', '2026-12-08 17:14:38'),
-(117, 194, 34, 'contado', NULL, 1, 24.00, 0.00, '2026-12-08', '2026-12-08', 'pendiente', 'pago_movil', '0102 - Banco de Venezuela', '7144090', 'WILMER VARGAS NUEVO', 'keyra.gonzalez35@gmail.com', '123', 'ok', 'pago_web_20261208_171919_eb021cae.jpg', 'EUR', 1017.400000, NULL, '2026-12-08 17:19:19', '2026-12-08 17:19:19'),
-(118, 195, 32, 'credito', NULL, 1, 11.40, 0.00, '2026-12-15', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 17:26:55', '2026-12-08 17:26:55'),
-(119, 195, 32, 'credito', NULL, 2, 11.40, 0.00, '2026-12-30', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 17:26:55', '2026-12-08 17:26:55'),
-(120, 196, 35, 'contado', NULL, 1, 36.00, 0.00, '2026-12-08', '2026-12-08', 'pendiente', 'efectivo', '0105 - Banco Mercantil', NULL, 'CORI flor', 'wilmere.vargas2@yahoo.com', 'sdfsdfsd', NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 17:32:51', '2026-12-08 17:32:51'),
-(121, 197, 36, 'contado', NULL, 1, 12.00, 0.00, '2026-12-08', '2026-12-08', 'pendiente', 'pago_movil', '0102 - Banco de Venezuela', 'tyuty', 'KEYRA GONZALEZ 35', 'keyra.gonzalez35@gmail.com', 'tyutyu', NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 17:46:49', '2026-12-08 17:46:49'),
-(131, 199, 39, 'contado', NULL, 1, 24.00, 24.00, '2026-12-08', '2026-12-08', 'pagado', 'pago_movil', '0134 - Banesco', '5454545', 'FULATONO DE TAL', 'wilmer_eduardo@hotmail.com', '45454545', 'Monto Bs: 24.417,60 (Tasa del pedido: 1.017,40)', NULL, 'EUR', 1017.400000, 1, '2026-12-08 18:41:44', '2026-12-08 18:42:23'),
-(133, 200, 38, 'credito', NULL, 1, 21.60, 0.00, '2026-12-08', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 18:44:33', '2026-12-08 18:44:33'),
-(134, 201, 38, 'credito', NULL, 1, 21.60, 0.00, '2026-12-15', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 18:45:49', '2026-12-08 18:45:49'),
-(135, 202, 38, 'credito', NULL, 1, 16.20, 16.20, '2026-12-15', '2026-12-08', 'pagado', 'pago_movil', '0134 - Banesco', 'jhkjhk', 'KEYRA GONZALEZ YAHOO DSDE VENTAS', 'keyragonzalez@yahoo.com', 'jhkjhk', 'hjkjhkhj | Monto Bs: 16.481,88 (Tasa del pedido - Euro BCV: 1.017,40)', NULL, 'EUR', 1017.400000, 1, '2026-12-08 18:50:12', '2026-12-08 18:51:40'),
-(136, 202, 38, 'credito', NULL, 2, 16.20, 0.00, '2026-12-30', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 18:50:12', '2026-12-08 18:50:12'),
-(137, 203, 38, 'credito', NULL, 1, 2.70, 0.00, '2026-12-15', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 18:55:54', '2026-12-08 18:55:54'),
-(138, 203, 38, 'credito', NULL, 2, 2.70, 0.00, '2026-12-30', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 18:55:54', '2026-12-08 18:55:54'),
-(139, 203, 38, 'credito', NULL, 3, 2.70, 0.00, '2027-01-14', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 18:55:54', '2026-12-08 18:55:54'),
-(140, 203, 38, 'credito', NULL, 4, 2.70, 0.00, '2027-01-29', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 18:55:54', '2026-12-08 18:55:54'),
-(141, 204, 38, 'credito', NULL, 1, 3.60, 3.60, '2026-12-15', '2026-12-08', 'pagado', 'pago_movil', '0102 - Banco de Venezuela', '234234', 'KEYRA GONZALEZ YAHOO DSDE VENTAS', 'keyragonzalez@yahoo.com', '3423423', '34234 | Monto Bs: 3.662,64 (Tasa del pedido - Euro BCV: 1.017,40)', NULL, 'EUR', 1017.400000, 1, '2026-12-08 18:58:50', '2026-12-08 19:03:36'),
-(142, 204, 38, 'credito', NULL, 2, 3.60, 0.00, '2026-12-30', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 18:58:50', '2026-12-08 18:58:50'),
-(143, 204, 38, 'credito', NULL, 3, 3.60, 0.00, '2027-01-14', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 18:58:50', '2026-12-08 18:58:50'),
-(144, 205, 39, 'contado', NULL, 1, 12.00, 0.00, '2026-12-08', '2026-12-08', 'pendiente', 'transferencia', NULL, NULL, 'FULATONO DE TAL', 'wilmer_eduardo@hotmail.com', NULL, 'dfgdfgdfgdfg', NULL, 'EUR', 1017.400000, NULL, '2026-12-08 19:16:27', '2026-12-08 19:16:27'),
-(145, 206, 39, 'contado', NULL, 1, 12.00, 12.00, '2026-12-08', '2026-12-08', 'pagado', 'pago_movil', '0128 - Banco Caroni', 'fgdfg', 'FULATONO DE TAL', 'wilmer_eduardo@hotmail.com', 'gfdgdf', 'dfgdf | Monto Bs: 12.208,80 (Tasa del pedido: 1.017,40)', NULL, 'EUR', 1017.400000, 1, '2026-12-08 19:21:35', '2026-12-08 19:21:53'),
-(146, 207, 38, 'credito', NULL, 1, 5.40, 5.40, '2026-12-15', '2026-12-08', 'pagado', 'Zelle', '0157 - DelSur Banco Universal', '454545', '545454', 'wilmere.vargas@gmail.com', '454545', 'Monto Bs: 5.493,96 (Tasa del pedido - Euro BCV: 1.017,40)', NULL, 'EUR', 1017.400000, 1, '2026-12-08 19:23:14', '2026-12-08 19:24:34'),
-(147, 207, 38, 'credito', NULL, 2, 5.40, 5.40, '2026-12-30', '2026-12-08', 'pagado', 'Zelle', '0105 - Banco Mercantil', '77665544', 'María díaz', 'wilmere.vargas@gmail.com', '989898', 'Monto Bs: 5.493,96 (Euro BCV: 1.017,40)', NULL, 'EUR', 1017.400000, 1, '2026-12-08 19:23:14', '2026-12-08 19:30:39'),
-(148, 207, 38, 'credito', NULL, 3, 5.40, 0.00, '2027-01-14', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 19:23:14', '2026-12-08 19:23:14'),
-(149, 207, 38, 'credito', NULL, 4, 5.40, 0.00, '2027-01-29', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.400000, NULL, '2026-12-08 19:23:14', '2026-12-08 19:23:14'),
-(150, 208, 38, 'contado', NULL, 1, 32.40, 32.40, '2026-12-08', '2026-12-08', 'pagado', 'punto', '0172 - Bancaribe', '776-7', 'KEYRA GONZALEZ YAHOO DSDE VENTAS', 'keyragonzalez@yahoo.com', 'Jjjjjhh', 'Jjjjjhj | Monto Bs: 32.963,76 (Tasa del pedido: 1.017,40)', NULL, 'EUR', 1017.400000, 1, '2026-12-08 19:33:10', '2026-12-08 19:33:55'),
-(151, 209, 38, 'credito', NULL, 1, 10.80, 0.00, '2026-12-15', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'USDT', 1099.970000, NULL, '2026-12-09 12:31:42', '2026-12-09 12:31:42'),
-(152, 209, 38, 'credito', NULL, 2, 10.80, 0.00, '2026-12-30', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'USDT', 1099.970000, NULL, '2026-12-09 12:31:42', '2026-12-09 12:31:42'),
-(153, 210, 38, 'credito', NULL, 1, 10.80, 0.00, '2026-12-15', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.340000, NULL, '2026-12-09 12:57:39', '2026-12-09 12:57:39'),
-(154, 210, 38, 'credito', NULL, 2, 10.80, 0.00, '2026-12-30', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.340000, NULL, '2026-12-09 12:57:39', '2026-12-09 12:57:39'),
-(155, 211, 39, 'contado', NULL, 1, 12.00, 0.00, '2026-12-09', '2026-12-09', 'pendiente', 'pago_movil', '0104 - Banco Venezolano de Credito', NULL, 'FULATONO DE TAL', 'wilmer_eduardo@hotmail.com', NULL, 'vbnvbn', NULL, 'EUR', 1017.340000, NULL, '2026-12-09 12:58:38', '2026-12-09 12:58:38'),
-(156, 212, 38, 'credito', NULL, 1, 10.80, 0.00, '2026-12-15', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'USDT', 1099.970000, NULL, '2026-12-09 12:59:03', '2026-12-09 12:59:03'),
-(157, 212, 38, 'credito', NULL, 2, 10.80, 0.00, '2026-12-30', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'USDT', 1099.970000, NULL, '2026-12-09 12:59:03', '2026-12-09 12:59:03'),
-(158, 213, 38, 'credito', NULL, 1, 5.40, 0.00, '2026-12-15', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'USDT', 1099.970000, NULL, '2026-12-09 13:25:08', '2026-12-09 13:25:08'),
-(159, 213, 38, 'credito', NULL, 2, 5.40, 0.00, '2026-12-30', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'USDT', 1099.970000, NULL, '2026-12-09 13:25:08', '2026-12-09 13:25:08'),
-(160, 214, 38, 'credito', NULL, 1, 5.40, 0.00, '2026-12-15', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.340000, NULL, '2026-12-09 13:35:36', '2026-12-09 13:35:36'),
-(161, 214, 38, 'credito', NULL, 2, 5.40, 0.00, '2026-12-30', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.340000, NULL, '2026-12-09 13:35:36', '2026-12-09 13:35:36'),
-(162, 215, 40, 'contado', NULL, 1, 12.00, 12.00, '2026-12-09', '2026-12-09', 'pagado', 'punto', '0191 - Banco Nacional de Credito (BNC)', '77666', 'Desconocido', 'wilmere.vargas@yahoo.com', '766', 'Pago | Monto Bs: 13.199,64 (Tasa del pedido: 1.099,97)', NULL, 'USDT', 1099.970000, 1, '2026-12-09 13:56:59', '2026-12-09 13:57:57'),
-(163, 216, 40, 'credito', NULL, 1, 5.70, 5.70, '2026-12-15', '2026-12-09', 'pagado', 'Pago Móvil', '0102 - Banco de Venezuela', '7144090', 'wilmer', 'wilmere.vargas@yahoo.com', '123', 'Monto Bs: 5.798,84 (Tasa del pedido - Euro BCV: 1.017,34)', NULL, 'EUR', 1017.340000, 1, '2026-12-09 14:03:58', '2026-12-09 14:07:56'),
-(164, 216, 40, 'credito', NULL, 2, 5.70, 0.00, '2026-12-30', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1017.340000, NULL, '2026-12-09 14:03:58', '2026-12-09 14:03:58'),
-(165, 217, 38, 'credito', NULL, 1, 10.80, 0.00, '2026-12-15', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'USDT', 1098.220000, NULL, '2026-12-11 13:03:52', '2026-12-11 13:03:52'),
-(166, 217, 38, 'credito', NULL, 2, 10.80, 0.00, '2026-12-30', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'USDT', 1098.220000, NULL, '2026-12-11 13:03:52', '2026-12-11 13:03:52'),
-(167, 218, 38, 'credito', NULL, 1, 5.40, 0.00, '2026-12-15', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1014.040000, NULL, '2026-12-11 13:14:17', '2026-12-11 13:14:17'),
-(168, 218, 38, 'credito', NULL, 2, 5.40, 0.00, '2026-12-30', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1014.040000, NULL, '2026-12-11 13:14:17', '2026-12-11 13:14:17'),
-(169, 219, 38, 'contado', NULL, 1, 10.80, 0.00, '2026-12-11', '2026-12-11', 'pendiente', 'pago_movil', '0168 - Bancrecer', '978978', 'KEYRA GONZALEZ YAHOO DSDE VENTAS', 'keyragonzalez@yahoo.com', 'jghjghj', 'hjgh', NULL, 'EUR', 1014.040000, NULL, '2026-12-11 13:15:13', '2026-12-11 13:15:13'),
-(170, 220, 38, 'credito', NULL, 1, 5.40, 5.40, '2026-12-15', '2026-12-11', 'pagado', 'transferencia', '0102 - Banco de Venezuela', NULL, 'KEYRA GONZALEZ YAHOO DSDE VENTAS', 'keyragonzalez@yahoo.com', 'iuyiuyi', 'uiuyi | Monto Bs: 5.475,82 (Tasa del pedido - Euro BCV: 1.014,04)', NULL, 'EUR', 1014.040000, 1, '2026-12-11 13:40:46', '2026-12-11 13:42:50'),
-(171, 220, 38, 'credito', NULL, 2, 5.40, 0.00, '2026-12-30', NULL, 'pendiente', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'EUR', 1014.040000, NULL, '2026-12-11 13:40:46', '2026-12-11 13:40:46');
-
 -- --------------------------------------------------------
 
 --
@@ -449,7 +403,7 @@ CREATE TABLE `empresa` (
 --
 
 INSERT INTO `empresa` (`id`, `razon_social`, `nombre_comercial`, `rif`, `representante`, `direccion`, `telefono`, `telefonos`, `email`, `eslogan`, `logo`, `moneda_base`, `tasa_cobro`, `banco_nombre`, `banco_tipo_cuenta`, `banco_numero_cuenta`, `banco_titular`, `banco_rif`, `pago_movil_banco`, `pago_movil_telefono`, `pago_movil_cedula`, `zelle`, `paypal`, `binance`, `iva_rate`, `igtf_rate`, `created_at`, `updated_at`) VALUES
-(1, 'WO-Fisio-Stetic', 'WO-Fisio-Stetic', 'V-07144090-3', 'MICHELLE VARGAS', 'CR ALIANZA GARDENS', '584144979139', '[\"584144979139\",\"584244032682\"]', 'wilmere.vargas@gmail.com', 'TU TIENDA', 'empresa_logo_8e0b399b3a58.jpg', 'USD', 'EUR', 'Banco de Venezuela (BDV)', 'Ahorro', '0102-0000-00-000000000000', 'Wiler argas', '7144090', 'Banco de Venezuela (BDV)', '584244032682', '7144090', 'wilmere.vargas@gmail.com', 'wilmere.vargas@gmail.com', 'wilmere.vargas@gmail.com', 16.00, 0.00, '2026-11-27 12:45:19', '2026-12-11 13:13:18');
+(1, 'WO-Fisioterapía y Estética', 'WO-Fisioterapía y Estética', 'V-07144090-3', 'WILLYANA OBSPO', 'URB. APAMATES II, TINAQUILLO', '584144979139', '[\"584144979139\",\"584244032682\"]', 'wilmere.vargas@gmail.com', 'TU SITIO DE SPA', 'empresa_logo_75f35413c7fe.jpg', 'USD', 'USDT', 'Banco de Venezuela (BDV)', 'Ahorro', '0102-0000-00-000000000000', 'WILLYANA OBISPO', '7144090', 'Banco de Venezuela (BDV)', '584244032682', '7144090', 'wilmere.vargas@gmail.com', 'wilmere.vargas@gmail.com', 'wilmere.vargas@gmail.com', 16.00, 0.00, '2026-11-27 12:45:19', '2026-12-11 17:12:45');
 
 -- --------------------------------------------------------
 
@@ -509,6 +463,23 @@ INSERT INTO `estatus` (`id`, `nombre`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `hero_media`
+--
+
+CREATE TABLE `hero_media` (
+  `id` int(11) NOT NULL,
+  `tipo` varchar(10) NOT NULL DEFAULT 'image',
+  `archivo` varchar(255) NOT NULL,
+  `titulo` varchar(150) DEFAULT NULL,
+  `orden` int(11) NOT NULL DEFAULT 0,
+  `idestatus` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `inventario`
 --
 
@@ -527,8 +498,7 @@ CREATE TABLE `inventario` (
 --
 
 INSERT INTO `inventario` (`id`, `producto_id`, `ubicacion_id`, `cantidad`, `lote`, `fecha_vencimiento`, `updated_at`) VALUES
-(617, 755, 1, 8, NULL, NULL, '2026-12-11 13:41:18'),
-(618, 756, 1, 0, NULL, NULL, '2026-12-10 00:04:30');
+(619, 757, 1, 1, NULL, NULL, '2026-12-11 15:11:50');
 
 --
 -- Disparadores `inventario`
@@ -610,7 +580,7 @@ CREATE TABLE `marcas` (
 --
 
 INSERT INTO `marcas` (`id`, `idestatus`, `nombre`) VALUES
-(1, 1, 'Variadas WO-Fisio-Stetic'),
+(1, 1, 'Variadas'),
 (66, 1, 'Nike'),
 (68, 1, 'Coach'),
 (69, 1, 'Lacoste'),
@@ -667,27 +637,7 @@ CREATE TABLE `movimientos_inventario` (
 --
 
 INSERT INTO `movimientos_inventario` (`id`, `tipo`, `producto_id`, `almacen_origen_id`, `almacen_destino_id`, `ubicacion_origen_id`, `ubicacion_destino_id`, `cantidad`, `costo_unitario`, `referencia`, `motivo`, `concepto`, `usuario_id`, `created_at`, `origen_tipo`, `origen_id`) VALUES
-(827, 'entrada', 755, NULL, 1, NULL, 1, 20, 5.00, 'Stock inicial', 'Registro de producto', NULL, NULL, '2026-12-08 16:54:58', NULL, NULL),
-(828, 'entrada', 756, NULL, 1, NULL, 1, 15, 5.00, 'Stock inicial', 'Registro de producto', NULL, NULL, '2026-12-08 16:55:24', NULL, NULL),
-(829, 'venta', 755, 1, NULL, 1, NULL, 2, 5.00, 'PED-000001', 'Procesamiento de pedido', 'pedido', 1, '2026-12-08 17:59:35', 'pedido', 198),
-(830, 'entrada', 755, NULL, 1, NULL, 1, 2, 5.00, 'PED-000001 REV', 'rwerwe', 'reversion_pedido', 1, '2026-12-08 18:39:27', 'pedido_reversion', 198),
-(831, 'venta', 755, 1, NULL, 1, NULL, 2, 5.00, 'PED-000199', 'Procesamiento de pedido', 'pedido', 1, '2026-12-08 18:42:12', 'pedido', 199),
-(832, 'venta', 755, 1, NULL, 1, NULL, 2, 5.00, 'PED-000200', 'Procesamiento de pedido', 'pedido', 1, '2026-12-08 18:44:33', 'pedido', 200),
-(833, 'venta', 756, 1, NULL, 1, NULL, 2, 5.00, 'PED-000201', 'Procesamiento de pedido', 'pedido', 1, '2026-12-08 18:46:01', 'pedido', 201),
-(834, 'venta', 755, 1, NULL, 1, NULL, 3, 5.00, 'PED-000202', 'Procesamiento de pedido', 'pedido', 1, '2026-12-08 18:50:26', 'pedido', 202),
-(835, 'venta', 755, 1, NULL, 1, NULL, 1, 5.00, 'PED-000203', 'Procesamiento de pedido', 'pedido', 7, '2026-12-08 18:56:38', 'pedido', 203),
-(836, 'venta', 756, 1, NULL, 1, NULL, 1, 5.00, 'PED-000204', 'Procesamiento de pedido', 'pedido', 1, '2026-12-08 18:59:23', 'pedido', 204),
-(837, 'venta', 756, 1, NULL, 1, NULL, 1, 5.00, 'PED-000205', 'Procesamiento de pedido', 'pedido', 1, '2026-12-08 19:16:43', 'pedido', 205),
-(838, 'venta', 756, 1, NULL, 1, NULL, 1, 5.00, 'PED-000206', 'Procesamiento de pedido', 'pedido', 1, '2026-12-08 19:21:46', 'pedido', 206),
-(839, 'venta', 756, 1, NULL, 1, NULL, 2, 5.00, 'PED-000207', 'Procesamiento de pedido', 'pedido', 1, '2026-12-08 19:23:27', 'pedido', 207),
-(840, 'venta', 756, 1, NULL, 1, NULL, 3, 5.00, 'PED-000208', 'Procesamiento de pedido', 'pedido', 1, '2026-12-08 19:33:47', 'pedido', 208),
-(841, 'venta', 756, 1, NULL, 1, NULL, 1, 5.00, 'PED-000213', 'Procesamiento de pedido', 'pedido', 7, '2026-12-09 13:25:08', 'pedido', 213),
-(842, 'venta', 756, 1, NULL, 1, NULL, 1, 5.00, 'PED-000214', 'Procesamiento de pedido', 'pedido', 7, '2026-12-09 13:36:26', 'pedido', 214),
-(843, 'venta', 756, 1, NULL, 1, NULL, 1, 5.00, 'PED-000215', 'Procesamiento de pedido', 'pedido', 1, '2026-12-09 13:57:50', 'pedido', 215),
-(844, 'venta', 755, 1, NULL, 1, NULL, 1, 5.00, 'PED-000216', 'Procesamiento de pedido', 'pedido', 7, '2026-12-09 14:06:26', 'pedido', 216),
-(845, 'venta', 755, 1, NULL, 1, NULL, 2, 5.00, 'PED-000212', 'Procesamiento de pedido', 'pedido', 1, '2026-12-10 00:04:15', 'pedido', 212),
-(846, 'venta', 756, 1, NULL, 1, NULL, 2, 5.00, 'PED-000210', 'Procesamiento de pedido', 'pedido', 1, '2026-12-10 00:04:30', 'pedido', 210),
-(847, 'venta', 755, 1, NULL, 1, NULL, 1, 5.00, 'PED-000220', 'Procesamiento de pedido', 'pedido', 1, '2026-12-11 13:41:18', 'pedido', 220);
+(848, 'entrada', 757, NULL, 1, NULL, 1, 1, 25.00, 'Stock inicial', 'Registro de producto', NULL, NULL, '2026-12-11 15:11:50', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -708,22 +658,6 @@ CREATE TABLE `notificaciones_cliente` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Volcado de datos para la tabla `notificaciones_cliente`
---
-
-INSERT INTO `notificaciones_cliente` (`id`, `usuario_id`, `cliente_id`, `pedido_id`, `tipo`, `titulo`, `mensaje`, `leida`, `leida_at`, `created_at`) VALUES
-(19, 30, 39, 199, 'pago', 'Pago confirmado', '*WO-Fisio-Stetic*\n\nHola *FULATONO DE TAL*,\nLe confirmamos que ya registramos su pago. Gracias por su pago!\n\n*Datos del pedido:*\n- *Cliente:* FULATONO DE TAL\n- *Pedido:* PED-000199\n- *Factura:* -\n- *Fecha:* 08/12/2026\n- *Tipo de pago:* Contado\n- *Tipo de entrega:* Delivery Pago\n- *Monto pagado:* USD 24,00\n- *Monto en Bs:* Bs 24.417,60\n\n*Detalle del pago:*\n- *Fecha de pago:* 08/12/2026\n- *Forma de pago:* pago_movil\n- *Banco:* 0134 - Banesco\n- *Referencia:* 45454545\n- *CI/RIF:* 5454545\n- *Titular:* FULATONO DE TAL\n- *Correo:* wilmer_eduardo@hotmail.com\n- *Notas:* Monto Bs: 24.417,60 (Tasa del pedido: 1.017,40)\n\nQuedamos atentos para cualquier consulta.', 1, '2026-12-08 14:42:56', '2026-12-08 18:42:23'),
-(20, 29, 38, 202, 'pago', 'Pago confirmado', '*WO-Fisio-Stetic*\n\nHola *KEYRA GONZALEZ YAHOO DSDE VENTAS*,\nLe confirmamos que ya registramos su pago. Gracias por su pago!\n\n*Datos del pedido:*\n- *Cliente:* KEYRA GONZALEZ YAHOO DSDE VENTAS\n- *Pedido:* PED-000202\n- *Factura:* -\n- *Fecha:* 08/12/2026\n- *Tipo de pago:* Credito\n- *Tipo de entrega:* Local\n- *Monto pagado:* USD 32,40\n- *Monto en Bs:* Bs 32.963,76\n\n*Detalle del pago:*\n- *Fecha de pago:* 08/12/2026\n- *Forma de pago:* pago_movil\n- *Banco:* 0134 - Banesco\n- *Referencia:* jhkjhk\n- *CI/RIF:* jhkjhk\n- *Titular:* KEYRA GONZALEZ YAHOO DSDE VENTAS\n- *Correo:* keyragonzalez@yahoo.com\n- *Notas:* hjkjhkhj | Monto Bs: 16.481,88 (Tasa del pedido - Euro BCV: 1.017,40)\n\nQuedamos atentos para cualquier consulta.', 1, '2026-12-08 14:51:48', '2026-12-08 18:51:40'),
-(21, 29, 38, 204, 'pago', 'Pago confirmado', '*WO-Fisio-Stetic*\n\nHola *KEYRA GONZALEZ YAHOO DSDE VENTAS*,\nLe confirmamos que ya registramos su pago. Gracias por su pago!\n\n*Datos del pedido:*\n- *Cliente:* KEYRA GONZALEZ YAHOO DSDE VENTAS\n- *Pedido:* PED-000204\n- *Factura:* -\n- *Fecha:* 08/12/2026\n- *Tipo de pago:* Credito\n- *Tipo de entrega:* Encomienda\n- *Monto pagado:* USD 10,80\n- *Monto en Bs:* Bs 10.987,92\n\n*Detalle del pago:*\n- *Fecha de pago:* 08/12/2026\n- *Forma de pago:* pago_movil\n- *Banco:* 0102 - Banco de Venezuela\n- *Referencia:* 3423423\n- *CI/RIF:* 234234\n- *Titular:* KEYRA GONZALEZ YAHOO DSDE VENTAS\n- *Correo:* keyragonzalez@yahoo.com\n- *Notas:* 34234 | Monto Bs: 3.662,64 (Tasa del pedido - Euro BCV: 1.017,40)\n\nQuedamos atentos para cualquier consulta.', 1, '2026-12-08 15:03:41', '2026-12-08 19:03:36'),
-(22, 30, 39, 206, 'pago', 'Pago confirmado', '*WO-Fisio-Stetic*\n\nHola *FULATONO DE TAL*,\nLe confirmamos que ya registramos su pago. Gracias por su pago!\n\n*Datos del pedido:*\n- *Cliente:* FULATONO DE TAL\n- *Pedido:* PED-000206\n- *Factura:* -\n- *Fecha:* 08/12/2026\n- *Tipo de pago:* Contado\n- *Tipo de entrega:* Local\n- *Monto pagado:* USD 12,00\n- *Monto en Bs:* Bs 12.208,80\n\n*Detalle del pago:*\n- *Fecha de pago:* 08/12/2026\n- *Forma de pago:* pago_movil\n- *Banco:* 0128 - Banco Caroni\n- *Referencia:* gfdgdf\n- *CI/RIF:* fgdfg\n- *Titular:* FULATONO DE TAL\n- *Correo:* wilmer_eduardo@hotmail.com\n- *Notas:* dfgdf | Monto Bs: 12.208,80 (Tasa del pedido: 1.017,40)\n\nQuedamos atentos para cualquier consulta.', 0, NULL, '2026-12-08 19:21:53'),
-(23, 29, 38, 207, 'pago', 'Pago confirmado', '*WO-Fisio-Stetic*\n\nHola *KEYRA GONZALEZ YAHOO DSDE VENTAS*,\nLe confirmamos que ya registramos su pago. Gracias por su pago!\n\n*Datos del pedido:*\n- *Cliente:* KEYRA GONZALEZ YAHOO DSDE VENTAS\n- *Pedido:* PED-000207\n- *Factura:* -\n- *Fecha:* 08/12/2026\n- *Tipo de pago:* Credito\n- *Tipo de entrega:* Local\n- *Monto pagado:* USD 21,60\n- *Monto en Bs:* Bs 21.975,84\n\n*Detalle del pago:*\n- *Fecha de pago:* 08/12/2026\n- *Forma de pago:* Zelle\n- *Banco:* 0157 - DelSur Banco Universal\n- *Referencia:* 454545\n- *CI/RIF:* 454545\n- *Titular:* 545454\n- *Correo:* wilmere.vargas@gmail.com\n- *Notas:* Monto Bs: 5.493,96 (Tasa del pedido - Euro BCV: 1.017,40)\n\nQuedamos atentos para cualquier consulta.', 1, '2026-12-08 15:28:44', '2026-12-08 19:24:34'),
-(24, 29, 38, 207, 'pago', 'Pago confirmado', '*WO-Fisio-Stetic*\n\nHola *KEYRA GONZALEZ YAHOO DSDE VENTAS*,\nLe confirmamos que ya registramos su pago. Gracias por su pago!\n\n*Datos del pedido:*\n- *Cliente:* KEYRA GONZALEZ YAHOO DSDE VENTAS\n- *Pedido:* PED-000207\n- *Factura:* -\n- *Fecha:* 08/12/2026\n- *Tipo de pago:* Credito\n- *Tipo de entrega:* Local\n- *Monto pagado:* USD 21,60\n- *Monto en Bs:* Bs 21.975,84\n\n*Detalle del pago:*\n- *Fecha de pago:* 08/12/2026\n- *Forma de pago:* Zelle\n- *Banco:* 0105 - Banco Mercantil\n- *Referencia:* 989898\n- *CI/RIF:* 77665544\n- *Titular:* María díaz\n- *Correo:* wilmere.vargas@gmail.com\n- *Notas:* Monto Bs: 5.493,96 (Euro BCV: 1.017,40)\n\nQuedamos atentos para cualquier consulta.', 1, '2026-12-08 15:30:58', '2026-12-08 19:30:39'),
-(25, 29, 38, 208, 'pago', 'Pago confirmado', '*WO-Fisio-Stetic*\n\nHola *KEYRA GONZALEZ YAHOO DSDE VENTAS*,\nLe confirmamos que ya registramos su pago. Gracias por su pago!\n\n*Datos del pedido:*\n- *Cliente:* KEYRA GONZALEZ YAHOO DSDE VENTAS\n- *Pedido:* PED-000208\n- *Factura:* -\n- *Fecha:* 08/12/2026\n- *Tipo de pago:* Contado\n- *Tipo de entrega:* Local\n- *Monto pagado:* USD 32,40\n- *Monto en Bs:* Bs 32.963,76\n\n*Detalle del pago:*\n- *Fecha de pago:* 08/12/2026\n- *Forma de pago:* punto\n- *Banco:* 0172 - Bancaribe\n- *Referencia:* Jjjjjhh\n- *CI/RIF:* 776-7\n- *Titular:* KEYRA GONZALEZ YAHOO DSDE VENTAS\n- *Correo:* keyragonzalez@yahoo.com\n- *Notas:* Jjjjjhj | Monto Bs: 32.963,76 (Tasa del pedido: 1.017,40)\n\nQuedamos atentos para cualquier consulta.', 1, '2026-12-08 15:34:34', '2026-12-08 19:33:55'),
-(26, 31, 40, 215, 'pago', 'Pago confirmado', '*WO-Fisio-Stetic*\n\nHola *Desconocido*,\nLe confirmamos que ya registramos su pago. Gracias por su pago!\n\n*Datos del pedido:*\n- *Cliente:* Desconocido\n- *Pedido:* PED-000215\n- *Factura:* -\n- *Fecha:* 09/12/2026\n- *Tipo de pago:* Contado\n- *Tipo de entrega:* En Mano\n- *Monto pagado:* USD 12,00\n- *Monto en Bs:* Bs 13.199,64\n\n*Detalle del pago:*\n- *Fecha de pago:* 09/12/2026\n- *Forma de pago:* punto\n- *Banco:* 0191 - Banco Nacional de Credito (BNC)\n- *Referencia:* 766\n- *CI/RIF:* 77666\n- *Titular:* Desconocido\n- *Correo:* wilmere.vargas@yahoo.com\n- *Notas:* Pago | Monto Bs: 13.199,64 (Tasa del pedido: 1.099,97)\n\nQuedamos atentos para cualquier consulta.', 1, '2026-12-09 09:58:16', '2026-12-09 13:57:57'),
-(27, 31, 40, 216, 'pago', 'Pago confirmado', '*WO-Fisio-Stetic*\n\nHola *Desconocido*,\nLe confirmamos que ya registramos su pago. Gracias por su pago!\n\n*Datos del pedido:*\n- *Cliente:* Desconocido\n- *Pedido:* PED-000216\n- *Factura:* -\n- *Fecha:* 09/12/2026\n- *Tipo de pago:* Credito\n- *Tipo de entrega:* Encomienda\n- *Monto pagado:* USD 11,40\n- *Monto en Bs:* Bs 11.597,68\n\n*Detalle del pago:*\n- *Fecha de pago:* 09/12/2026\n- *Forma de pago:* Pago Móvil\n- *Banco:* 0102 - Banco de Venezuela\n- *Referencia:* 123\n- *CI/RIF:* 7144090\n- *Titular:* wilmer\n- *Correo:* wilmere.vargas@yahoo.com\n- *Notas:* Monto Bs: 5.798,84 (Tasa del pedido - Euro BCV: 1.017,34)\n\nQuedamos atentos para cualquier consulta.', 0, NULL, '2026-12-09 14:07:56'),
-(28, 29, 38, 220, 'pago', 'Pago confirmado', '*WO-Fisio-Stetic*\n\nHola *KEYRA GONZALEZ YAHOO DSDE VENTAS*,\nLe confirmamos que ya registramos su pago. Gracias por su pago!\n\n*Datos del pedido:*\n- *Cliente:* KEYRA GONZALEZ YAHOO DSDE VENTAS\n- *Pedido:* PED-000220\n- *Factura:* -\n- *Fecha:* 11/12/2026\n- *Tipo de pago:* Credito\n- *Tipo de entrega:* Local\n- *Monto pagado:* USD 10,80\n- *Monto en Bs:* Bs 10.951,63\n\n*Detalle del pago:*\n- *Fecha de pago:* 11/12/2026\n- *Forma de pago:* transferencia\n- *Banco:* 0102 - Banco de Venezuela\n- *Referencia:* iuyiuyi\n- *Titular:* KEYRA GONZALEZ YAHOO DSDE VENTAS\n- *Correo:* keyragonzalez@yahoo.com\n- *Notas:* uiuyi | Monto Bs: 5.475,82 (Tasa del pedido - Euro BCV: 1.014,04)\n\nQuedamos atentos para cualquier consulta.', 1, '2026-12-11 09:43:18', '2026-12-11 13:42:50');
-
 -- --------------------------------------------------------
 
 --
@@ -740,47 +674,6 @@ CREATE TABLE `notificaciones_panel` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Volcado de datos para la tabla `notificaciones_panel`
---
-
-INSERT INTO `notificaciones_panel` (`id`, `tipo`, `titulo`, `mensaje`, `data_json`, `pedido_id`, `created_at`) VALUES
-(39, 'pedido_web', 'Nuevo pedido web por validar', 'Pedido #198 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (credito) por $21.60.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":198,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"credito\",\"total\":21.6,\"origen\":\"tienda_web\"}', 198, '2026-12-08 17:58:56'),
-(40, 'pago_confirmacion', 'Confirmacion de pago recibida', 'Cliente: KEYRA GONZALEZ YAHOO DSDE VENTAS (CLI-001)\nTel: 04144979139\nCorreo: keyragonzalez@yahoo.com\nPedido: PED-000001\nMonto: 21,60 EUR\nForma: pago_movil\nBanco: 0102 - Banco de Venezuela\nRef: 123\nTitular: KEYRA GONZALEZ YAHOO DSDE VENTAS\nCI/RIF: 7144090\nNotas: pgao primera', '{\"pedido_id\":198,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"cliente_telefono\":\"04144979139\",\"cliente_email\":\"keyragonzalez@yahoo.com\",\"numero_pedido\":\"PED-000001\",\"monto\":21.6,\"moneda\":\"EUR\",\"forma_pago\":\"pago_movil\",\"referencia\":\"123\"}', 198, '2026-12-08 18:06:42'),
-(41, 'pago_confirmacion', 'Confirmacion de pago recibida', 'Cliente: KEYRA GONZALEZ YAHOO DSDE VENTAS (CLI-001)\nTel: 04144979139\nCorreo: keyragonzalez@yahoo.com\nPedido: PED-000001\nMonto: 21,60 EUR\nForma: pago_movil\nBanco: 0102 - Banco de Venezuela\nRef: fgdfgdf\nTitular: KEYRA GONZALEZ YAHOO DSDE VENTAS\nCI/RIF: y654654654\nNotas: 546546', '{\"pedido_id\":198,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"cliente_telefono\":\"04144979139\",\"cliente_email\":\"keyragonzalez@yahoo.com\",\"numero_pedido\":\"PED-000001\",\"monto\":21.6,\"moneda\":\"EUR\",\"forma_pago\":\"pago_movil\",\"referencia\":\"fgdfgdf\"}', 198, '2026-12-08 18:12:35'),
-(42, 'pago_confirmacion', 'Confirmacion de pago recibida', 'Cliente: KEYRA GONZALEZ YAHOO DSDE VENTAS (CLI-001)\nTel: 04144979139\nCorreo: keyragonzalez@yahoo.com\nPedido: PED-000001\nMonto: 3,60 EUR\nForma: pago_movil\nBanco: 0102 - Banco de Venezuela\nRef: fgdfgdf\nTitular: KEYRA GONZALEZ YAHOO DSDE VENTAS\nCI/RIF: y654654654\nNotas: 546546', '{\"pedido_id\":198,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"cliente_telefono\":\"04144979139\",\"cliente_email\":\"keyragonzalez@yahoo.com\",\"numero_pedido\":\"PED-000001\",\"monto\":3.6,\"moneda\":\"EUR\",\"forma_pago\":\"pago_movil\",\"referencia\":\"fgdfgdf\"}', 198, '2026-12-08 18:38:38'),
-(43, 'cliente_nuevo', 'Nuevo cliente registrado', 'Nombre: FULATONO DE TAL | Correo: wilmer_eduardo@hotmail.com | Teléfono: 04144979139 | Acceso a crédito: pendiente (solo contado).', '{\"cliente_id\":39,\"nombre\":\"FULATONO DE TAL\",\"email\":\"wilmer_eduardo@hotmail.com\",\"telefono\":\"04144979139\",\"origen\":\"web\",\"credito_aprobado\":0}', NULL, '2026-12-08 18:41:18'),
-(44, 'pedido_web', 'Nuevo pedido web por validar', 'Pedido #199 del cliente FULATONO DE TAL (contado) por $24.00.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":199,\"cliente_id\":39,\"cliente_nombre\":\"FULATONO DE TAL\",\"tipo_pago\":\"contado\",\"total\":24,\"origen\":\"tienda_web\"}', 199, '2026-12-08 18:41:44'),
-(45, 'pedido_web', 'Nuevo pedido web por validar', 'Pedido #200 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (contado) por $21.60.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":200,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"contado\",\"total\":21.6,\"origen\":\"tienda_web\"}', 200, '2026-12-08 18:44:01'),
-(46, 'pedido_web', 'Nuevo pedido web por validar', 'Pedido #201 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (credito) por $21.60.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":201,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"credito\",\"total\":21.6,\"origen\":\"tienda_web\"}', 201, '2026-12-08 18:45:49'),
-(47, 'pedido_web', 'Nuevo pedido web por validar', 'Pedido #202 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (credito) por $32.40.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":202,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"credito\",\"total\":32.4,\"origen\":\"tienda_web\"}', 202, '2026-12-08 18:50:12'),
-(48, 'pago_confirmacion', 'Confirmacion de pago recibida', 'Cliente: KEYRA GONZALEZ YAHOO DSDE VENTAS (CLI-001)\nTel: 04144979139\nCorreo: keyragonzalez@yahoo.com\nPedido: PED-000202\nMonto: 16,20 EUR\nForma: pago_movil\nBanco: 0134 - Banesco\nRef: jhkjhk\nTitular: KEYRA GONZALEZ YAHOO DSDE VENTAS\nCI/RIF: jhkjhk\nNotas: hjkjhkhj', '{\"pedido_id\":202,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"cliente_telefono\":\"04144979139\",\"cliente_email\":\"keyragonzalez@yahoo.com\",\"numero_pedido\":\"PED-000202\",\"monto\":16.2,\"moneda\":\"EUR\",\"forma_pago\":\"pago_movil\",\"referencia\":\"jhkjhk\"}', 202, '2026-12-08 18:51:01'),
-(49, 'pedido_web', 'Nuevo pedido de vendedor por validar', 'Pedido #203 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (credito) por $10.80.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":203,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"credito\",\"total\":10.8,\"origen\":\"portal_vendedor\"}', 203, '2026-12-08 18:55:54'),
-(50, 'pedido_web', 'Nuevo pedido de vendedor por validar', 'Pedido #204 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (credito) por $10.80.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":204,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"credito\",\"total\":10.8,\"origen\":\"portal_vendedor\"}', 204, '2026-12-08 18:58:50'),
-(51, 'pago_confirmacion', 'Confirmacion de pago recibida', 'Cliente: KEYRA GONZALEZ YAHOO DSDE VENTAS (CLI-001)\nTel: 04144979139\nCorreo: keyragonzalez@yahoo.com\nPedido: PED-000204\nMonto: 3,60 EUR\nForma: pago_movil\nBanco: 0102 - Banco de Venezuela\nRef: 3423423\nTitular: KEYRA GONZALEZ YAHOO DSDE VENTAS\nCI/RIF: 234234\nNotas: 34234', '{\"pedido_id\":204,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"cliente_telefono\":\"04144979139\",\"cliente_email\":\"keyragonzalez@yahoo.com\",\"numero_pedido\":\"PED-000204\",\"monto\":3.6,\"moneda\":\"EUR\",\"forma_pago\":\"pago_movil\",\"referencia\":\"3423423\"}', 204, '2026-12-08 19:02:15'),
-(52, 'pedido_web', 'Nuevo pedido de vendedor por validar', 'Pedido #205 del cliente FULATONO DE TAL (contado) por $12.00.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":205,\"cliente_id\":39,\"cliente_nombre\":\"FULATONO DE TAL\",\"tipo_pago\":\"contado\",\"total\":12,\"origen\":\"portal_vendedor\"}', 205, '2026-12-08 19:16:27'),
-(53, 'pedido_web', 'Nuevo pedido de vendedor por validar', 'Pedido #206 del cliente FULATONO DE TAL (contado) por $12.00.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":206,\"cliente_id\":39,\"cliente_nombre\":\"FULATONO DE TAL\",\"tipo_pago\":\"contado\",\"total\":12,\"origen\":\"portal_vendedor\"}', 206, '2026-12-08 19:21:35'),
-(54, 'pedido_web', 'Nuevo pedido de vendedor por validar', 'Pedido #207 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (credito) por $21.60.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":207,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"credito\",\"total\":21.6,\"origen\":\"portal_vendedor\"}', 207, '2026-12-08 19:23:14'),
-(55, 'pago_confirmacion', 'Confirmacion de pago recibida', 'Cliente: KEYRA GONZALEZ YAHOO DSDE VENTAS (CLI-001)\nTel: 04144979139\nCorreo: keyragonzalez@yahoo.com\nPedido: PED-000207\nMonto: 5,40 EUR\nForma: Zelle\nBanco: 0105 - Banco Mercantil\nRef: 989898\nTitular: María díaz\nCI/RIF: 77665544\nNotas: Monto Bs: 5.493,96 (Tasa del pedido - Euro BCV: 1.017,40)', '{\"pedido_id\":207,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"cliente_telefono\":\"04144979139\",\"cliente_email\":\"keyragonzalez@yahoo.com\",\"numero_pedido\":\"PED-000207\",\"monto\":5.4,\"moneda\":\"EUR\",\"forma_pago\":\"Zelle\",\"referencia\":\"989898\"}', 207, '2026-12-08 19:29:34'),
-(56, 'pedido_web', 'Nuevo pedido web por validar', 'Pedido #208 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (contado) por $32.40.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":208,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"contado\",\"total\":32.4,\"origen\":\"tienda_web\"}', 208, '2026-12-08 19:33:10'),
-(57, 'pedido_web', 'Nuevo pedido de vendedor por validar', 'Pedido #209 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (credito) por $21.60.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":209,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"credito\",\"total\":21.6,\"origen\":\"portal_vendedor\"}', 209, '2026-12-09 12:31:42'),
-(58, 'pedido_web', 'Nuevo pedido web por validar', 'Pedido #210 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (credito) por $21.60.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":210,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"credito\",\"total\":21.6,\"origen\":\"tienda_web\"}', 210, '2026-12-09 12:57:39'),
-(59, 'pedido_web', 'Nuevo pedido de vendedor por validar', 'Pedido #211 del cliente FULATONO DE TAL (contado) por $12.00.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":211,\"cliente_id\":39,\"cliente_nombre\":\"FULATONO DE TAL\",\"tipo_pago\":\"contado\",\"total\":12,\"origen\":\"portal_vendedor\"}', 211, '2026-12-09 12:58:38'),
-(60, 'pedido_web', 'Nuevo pedido de vendedor por validar', 'Pedido #212 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (credito) por $21.60.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":212,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"credito\",\"total\":21.6,\"origen\":\"portal_vendedor\"}', 212, '2026-12-09 12:59:03'),
-(61, 'pedido_web', 'Nuevo pedido de vendedor por validar', 'Pedido #213 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (credito) por $10.80.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":213,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"credito\",\"total\":10.8,\"origen\":\"portal_vendedor\"}', 213, '2026-12-09 13:25:08'),
-(62, 'pedido_web', 'Nuevo pedido de vendedor por validar', 'Pedido #214 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (credito) por $10.80.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":214,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"credito\",\"total\":10.8,\"origen\":\"portal_vendedor\"}', 214, '2026-12-09 13:35:36'),
-(63, 'cliente_nuevo', 'Nuevo cliente registrado', 'Nombre: Desconocido | Correo: wilmere.vargas@yahoo.com | Teléfono: 95144979139 | Acceso a crédito: pendiente (solo contado).', '{\"cliente_id\":40,\"nombre\":\"Desconocido\",\"email\":\"wilmere.vargas@yahoo.com\",\"telefono\":\"95144979139\",\"origen\":\"web\",\"credito_aprobado\":0}', NULL, '2026-12-09 13:51:31'),
-(64, 'pedido_web', 'Nuevo pedido web por validar', 'Pedido #215 del cliente Desconocido (contado) por $12.00.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":215,\"cliente_id\":40,\"cliente_nombre\":\"Desconocido\",\"tipo_pago\":\"contado\",\"total\":12,\"origen\":\"tienda_web\"}', 215, '2026-12-09 13:56:59'),
-(65, 'pedido_web', 'Nuevo pedido de vendedor por validar', 'Pedido #216 del cliente Desconocido (credito) por $11.40.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":216,\"cliente_id\":40,\"cliente_nombre\":\"Desconocido\",\"tipo_pago\":\"credito\",\"total\":11.4,\"origen\":\"portal_vendedor\"}', 216, '2026-12-09 14:03:58'),
-(66, 'pedido_web', 'Nuevo pedido web por validar', 'Pedido #217 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (credito) por $21.60.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":217,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"credito\",\"total\":21.6,\"origen\":\"tienda_web\"}', 217, '2026-12-11 13:03:52'),
-(67, 'pedido_web', 'Nuevo pedido web por validar', 'Pedido #218 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (credito) por $10.80.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":218,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"credito\",\"total\":10.8,\"origen\":\"tienda_web\"}', 218, '2026-12-11 13:14:17'),
-(68, 'pedido_web', 'Nuevo pedido web por validar', 'Pedido #219 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (contado) por $10.80.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":219,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"contado\",\"total\":10.8,\"origen\":\"tienda_web\"}', 219, '2026-12-11 13:15:13'),
-(72, 'pedido_web', 'Nuevo pedido web por validar', 'Pedido #220 del cliente KEYRA GONZALEZ YAHOO DSDE VENTAS (credito) por $10.80.\nQueda en borrador para validación, verificación de mercancía y programación de cuotas.', '{\"pedido_id\":220,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"tipo_pago\":\"credito\",\"total\":10.8,\"origen\":\"tienda_web\"}', 220, '2026-12-11 13:40:46'),
-(73, 'pedido_whatsapp', 'Nuevo pedido web avisado por WhatsApp', '*WO-Fisio-Stetic - Nuevo pedido en la web*\n\nAlguien en la web está haciendo un trámite de Pedidos.\n\n*Datos del cliente:*\n- Nombre: KEYRA GONZALEZ YAHOO DSDE VENTAS\n- RIF/CI: 11354201\n- Teléfono: 04144979139\n- Correo: keyragonzalez@yahoo.com\n\n*Datos del pedido:*\n- Pedido: PED-000220\n- Tipo de pago: Crédito\n- Total: 10,80 EUR\n- Artículos: 1\n- Entrega: Local\n- Fecha: 2026-12-11\n\nVerificar en el panel: Pedidos / Notificaciones.', '{\"pedido_id\":220,\"cliente_id\":38,\"canal\":\"whatsapp\",\"destinos\":[\"584144979139\",\"584244032682\"],\"enviados\":2}', 220, '2026-12-11 13:40:46'),
-(74, 'pago_confirmacion', 'Confirmacion de pago recibida', 'Cliente: KEYRA GONZALEZ YAHOO DSDE VENTAS (CLI-001)\nTel: 04144979139\nCorreo: keyragonzalez@yahoo.com\nPedido: PED-000220\nMonto: 5,40 EUR\nForma: transferencia\nBanco: 0102 - Banco de Venezuela\nRef: iuyiuyi\nTitular: KEYRA GONZALEZ YAHOO DSDE VENTAS\nNotas: uiuyi', '{\"pedido_id\":220,\"cliente_id\":38,\"cliente_nombre\":\"KEYRA GONZALEZ YAHOO DSDE VENTAS\",\"cliente_telefono\":\"04144979139\",\"cliente_email\":\"keyragonzalez@yahoo.com\",\"numero_pedido\":\"PED-000220\",\"monto\":5.4,\"moneda\":\"EUR\",\"forma_pago\":\"transferencia\",\"referencia\":\"iuyiuyi\"}', 220, '2026-12-11 13:41:35'),
-(75, 'pago_whatsapp', 'Confirmacion de pago avisada por WhatsApp', '*WO-Fisio-Stetic - Confirmacion de pago*\n\nUn cliente envio una confirmacion de pago desde la web.\n\n*Datos del cliente:*\n- Nombre: KEYRA GONZALEZ YAHOO DSDE VENTAS\n- Codigo: CLI-001\n- RIF/CI: 11354201\n- Telefono: 04144979139\n- Correo: keyragonzalez@yahoo.com\n- Tipo: Cliente\n\n*Datos del pedido/pago:*\n- Pedido: PED-000220\n- Monto pedido: 10,80 EUR\n- Monto reportado: 5,40 EUR\n- Forma de pago: transferencia\n- Banco: 0102 - Banco de Venezuela\n- Referencia: iuyiuyi\n- Titular: KEYRA GONZALEZ YAHOO DSDE VENTAS\n- Correo pago: keyragonzalez@yahoo.com\n- Fecha pago: 2026-12-11\n- Notas: uiuyi\n\nVerificar en el panel: Deudas y Cobros / Pedidos.', '{\"pedido_id\":220,\"cliente_id\":38,\"canal\":\"whatsapp\",\"enviados\":2}', 220, '2026-12-11 13:41:36'),
-(76, 'cobranza_whatsapp', 'Agradecimiento por pago - PED-000220', '*WO-Fisio-Stetic*\n\nHola *KEYRA GONZALEZ YAHOO DSDE VENTAS*,\nGracias por su pago! Le compartimos el estado de las cuotas de su pedido *PED-000220*.\n\n*Pago registrado (mas reciente):*\n- #1 - 15/12/2026 - EUR 5,40 - Pagada el 11/12/2026 - transferencia - Banco: 0102 - Banco de Venezuela - Ref: iuyiuyi - Titular: KEYRA GONZALEZ YAHOO DSDE VENTAS\n- *Tasa (Euro):* Bs 1.014,04\n- *Monto en Bs:* Bs 5.475,82\n\n*Cuotas pendientes:*\n- #2 - 30/12/2026 - EUR 5,40 - Pendiente\n\n*Total pendiente:* EUR 5,40\n*Total pendiente en Bs:* Bs 5.475,82\n\nGracias por su preferencia!', '{\"pedido_id\":220,\"cliente_id\":38,\"telefono\":\"584144979139\",\"canal\":\"whatsapp\"}', 220, '2026-12-11 13:42:57');
-
 -- --------------------------------------------------------
 
 --
@@ -792,31 +685,6 @@ CREATE TABLE `notificaciones_panel_lecturas` (
   `usuario_id` int(10) UNSIGNED NOT NULL,
   `leida_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `notificaciones_panel_lecturas`
---
-
-INSERT INTO `notificaciones_panel_lecturas` (`notificacion_id`, `usuario_id`, `leida_at`) VALUES
-(45, 1, '2026-12-11 09:34:55'),
-(52, 1, '2026-12-11 09:47:34'),
-(54, 1, '2026-12-11 09:33:50'),
-(55, 1, '2026-12-11 09:33:50'),
-(58, 1, '2026-12-11 09:47:31'),
-(59, 1, '2026-12-11 09:33:35'),
-(60, 1, '2026-12-11 09:33:39'),
-(61, 1, '2026-12-11 09:47:14'),
-(62, 1, '2026-12-11 09:34:46'),
-(65, 1, '2026-12-11 09:34:19'),
-(66, 1, '2026-12-11 09:46:48'),
-(67, 1, '2026-12-11 09:33:25'),
-(68, 1, '2026-12-11 09:33:11'),
-(69, 1, '2026-12-11 09:29:17'),
-(72, 1, '2026-12-11 09:40:58'),
-(73, 1, '2026-12-11 09:40:58'),
-(74, 1, '2026-12-11 09:41:48'),
-(75, 1, '2026-12-11 09:41:48'),
-(76, 1, '2026-12-11 09:43:10');
 
 -- --------------------------------------------------------
 
@@ -863,35 +731,6 @@ CREATE TABLE `pedidos` (
   `direccion_envio` mediumtext DEFAULT NULL,
   `tasa_dolar_usada` decimal(10,4) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `pedidos`
---
-
-INSERT INTO `pedidos` (`id`, `numero_pedido`, `cliente_id`, `factura_numero`, `fecha_factura`, `fecha_pedido`, `almacen_id`, `ubicacion_id`, `subtotal`, `descuento`, `descuento_giftcard`, `iva_tasa`, `iva_monto`, `igtf_tasa`, `igtf_monto`, `total`, `observaciones`, `usuario_id`, `procesado_por`, `procesado_at`, `entregado_at`, `entregado_por`, `fecha_despacho`, `es_delivery`, `tipo_entrega`, `motivo_anulacion`, `anulado_por`, `anulado_at`, `estado`, `moneda`, `tasa_cambio`, `modo_tasa`, `tipo_pago`, `num_cuotas`, `periodo_dias`, `direccion_envio`, `tasa_dolar_usada`) VALUES
-(198, 'PED-000001', 38, NULL, '2026-12-08', '2026-12-08 04:00:00', NULL, NULL, 24.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 21.60, 'Pedido creado desde la tienda web (pendiente de validación por dashboard). | Nota cliente: gdfgdfgdf | Teléfono contacto: 04144979139', NULL, 1, '2026-12-08 13:59:35', '2026-12-08 14:02:18', 1, '2026-12-08 13:59:35', 1, 'Delivery Gratis', 'rwerwe', 1, '2026-12-08 14:39:27', 'anulada', 'EUR', 1017.400000, 'eur_bcv', 'credito', 6, 15, 'CIUDAD ALIANZA', NULL),
-(199, 'PED-000199', 39, NULL, NULL, '2026-12-08 04:00:00', NULL, NULL, 24.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 24.00, 'Pedido creado desde la tienda web (pendiente de validación por dashboard). | Nota cliente: wilmer | Teléfono contacto: 04144979139', NULL, 1, '2026-12-08 14:42:12', '2026-12-08 14:42:32', 1, '2026-12-08 14:42:12', 1, 'Delivery Pago', NULL, NULL, NULL, 'procesada', 'EUR', 1017.400000, 'eur_bcv', 'contado', NULL, NULL, 'CIDAD ALAIZNA', NULL),
-(200, 'PED-000200', 38, NULL, '2026-12-08', '2026-12-08 04:00:00', NULL, NULL, 24.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 21.60, 'Pedido creado desde la tienda web (pendiente de validación por dashboard). | Nota cliente: yrtyrtyrty | Teléfono contacto: 04144979139', NULL, 1, '2026-12-08 14:44:33', '2026-12-08 14:44:39', 1, '2026-12-08 14:44:33', 1, 'Encomienda', NULL, NULL, NULL, 'procesada', 'EUR', 1017.400000, 'eur_bcv', 'credito', 2, 15, 'CIUDAD ALIANZA', NULL),
-(201, 'PED-000201', 38, NULL, NULL, '2026-12-08 04:00:00', NULL, NULL, 24.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 21.60, 'Pedido creado desde la tienda web (pendiente de validación por dashboard). | Nota cliente: tytryrty | Teléfono contacto: 04144979139', NULL, 1, '2026-12-08 14:46:01', '2026-12-08 14:46:06', 1, '2026-12-08 14:46:01', 1, 'Delivery Gratis', NULL, NULL, NULL, 'procesada', 'EUR', 1017.400000, 'eur_bcv', 'credito', 1, 15, 'CIUDAD ALIANZA', NULL),
-(202, 'PED-000202', 38, NULL, NULL, '2026-12-08 04:00:00', NULL, NULL, 36.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 32.40, 'Pedido creado desde la tienda web (pendiente de validación por dashboard). | Nota cliente: dsfsdfsd | Teléfono contacto: 04144979139', NULL, 1, '2026-12-08 14:50:26', '2026-12-08 14:50:31', 1, '2026-12-08 14:50:26', 0, 'Local', NULL, NULL, NULL, 'procesada', 'EUR', 1017.400000, 'eur_bcv', 'credito', 2, 15, 'CIUDAD ALIANZA', NULL),
-(203, 'PED-000203', 38, NULL, NULL, '2026-12-08 04:00:00', NULL, NULL, 12.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 10.80, 'Pedido creado por vendedor desde el portal (pendiente de validación por dashboard). | Nota cliente: gdfgdfgdf | Teléfono contacto: 04144979139', 7, 7, '2026-12-08 14:56:38', '2026-12-08 15:03:15', 1, '2026-12-08 14:56:38', 0, 'Local', NULL, NULL, NULL, 'procesada', 'EUR', 1017.400000, 'eur_bcv', 'credito', 4, 15, 'CIUDAD ALIANZA', NULL),
-(204, 'PED-000204', 38, NULL, NULL, '2026-12-08 04:00:00', NULL, NULL, 12.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 10.80, 'Pedido creado por vendedor desde el portal (pendiente de validación por dashboard). | Nota cliente: dfgdfg | Teléfono contacto: 04144979139', 7, 1, '2026-12-08 14:59:23', '2026-12-08 15:00:00', 1, '2026-12-08 14:59:23', 1, 'Encomienda', NULL, NULL, NULL, 'procesada', 'EUR', 1017.400000, 'eur_bcv', 'credito', 3, 15, 'CIUDAD ALIANZA', NULL),
-(205, 'PED-000205', 39, NULL, NULL, '2026-12-08 04:00:00', NULL, NULL, 12.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 12.00, 'Pedido creado por vendedor desde el portal (pendiente de validación por dashboard). | Nota cliente: fsdfsd | Teléfono contacto: 04144979139', 7, 1, '2026-12-08 15:16:43', NULL, NULL, '2026-12-08 15:16:43', 0, 'Local', NULL, NULL, NULL, 'procesada', 'EUR', 1017.400000, 'eur_bcv', 'contado', NULL, NULL, 'fsdfsdfsd', NULL),
-(206, 'PED-000206', 39, NULL, NULL, '2026-12-08 04:00:00', NULL, NULL, 12.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 12.00, 'Pedido creado por vendedor desde el portal (pendiente de validación por dashboard). | Nota cliente: hgjgh | Teléfono contacto: 04144979139', 7, 1, '2026-12-08 15:21:46', NULL, NULL, '2026-12-08 15:21:46', 0, 'Local', NULL, NULL, NULL, 'procesada', 'EUR', 1017.400000, 'eur_bcv', 'contado', NULL, NULL, 'ghjghj', NULL),
-(207, 'PED-000207', 38, NULL, NULL, '2026-12-08 04:00:00', NULL, NULL, 24.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 21.60, 'Pedido creado por vendedor desde el portal (pendiente de validación por dashboard). | Nota cliente: jghjghjgh | Teléfono contacto: 04144979139', 7, 1, '2026-12-08 15:23:27', '2026-12-08 15:23:30', 1, '2026-12-08 15:23:27', 0, 'Local', NULL, NULL, NULL, 'procesada', 'EUR', 1017.400000, 'eur_bcv', 'credito', 4, 15, 'CIUDAD ALIANZA', NULL),
-(208, 'PED-000208', 38, NULL, NULL, '2026-12-08 04:00:00', NULL, NULL, 36.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 32.40, 'Pedido creado desde la tienda web (pendiente de validación por dashboard). | Nota cliente: Jdjdjdjd | Teléfono contacto: 04144979139', NULL, 1, '2026-12-08 15:33:47', '2026-12-08 15:34:01', 1, '2026-12-08 15:33:47', 1, 'Delivery Pago', NULL, NULL, NULL, 'procesada', 'EUR', 1017.400000, 'eur_bcv', 'contado', NULL, NULL, 'CIUDAD ALIANZA', NULL),
-(209, 'PED-000209', 38, NULL, NULL, '2026-12-09 04:00:00', NULL, NULL, 24.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 21.60, 'Pedido creado por vendedor desde el portal (pendiente de validación por dashboard). | Nota cliente: vxcvxc | Teléfono contacto: 04144979139', 7, NULL, NULL, NULL, NULL, NULL, 0, 'Local', NULL, NULL, NULL, 'borrador', 'USDT', 1099.970000, 'usdt', 'credito', 2, 15, 'CIUDAD ALIANZA', NULL),
-(210, 'PED-000210', 38, NULL, NULL, '2026-12-09 04:00:00', NULL, NULL, 24.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 21.60, 'Pedido creado desde la tienda web (pendiente de validación por dashboard). | Nota cliente: fsdfsdf | Teléfono contacto: 04144979139', NULL, 1, '2026-12-09 20:04:30', NULL, NULL, '2026-12-09 20:04:30', 0, 'Local', NULL, NULL, NULL, 'procesada', 'EUR', 1017.340000, 'eur_bcv', 'credito', 2, 15, 'CIUDAD ALIANZA', NULL),
-(211, 'PED-000211', 39, NULL, NULL, '2026-12-09 04:00:00', NULL, NULL, 12.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 12.00, 'Pedido creado por vendedor desde el portal (pendiente de validación por dashboard). | Nota cliente: cvbxcv | Teléfono contacto: 04144979139', 7, NULL, NULL, NULL, NULL, NULL, 0, 'Local', NULL, NULL, NULL, 'borrador', 'EUR', 1017.340000, 'eur_bcv', 'contado', NULL, NULL, 'cvbcxvb', NULL),
-(212, 'PED-000212', 38, NULL, NULL, '2026-12-09 04:00:00', NULL, NULL, 24.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 21.60, 'Pedido creado por vendedor desde el portal (pendiente de validación por dashboard). | Nota cliente: bnvbnvb | Teléfono contacto: 04144979139', 7, 1, '2026-12-09 20:04:15', NULL, NULL, '2026-12-09 20:04:15', 0, 'Local', NULL, NULL, NULL, 'procesada', 'USDT', 1099.970000, 'usdt', 'credito', 2, 15, 'CIUDAD ALIANZA', NULL),
-(213, 'PED-000213', 38, NULL, NULL, '2026-12-09 04:00:00', NULL, NULL, 12.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 10.80, 'Pedido creado por vendedor desde el portal (pendiente de validación por dashboard). | Nota cliente: jghjgh | Teléfono contacto: 04144979139', 7, 7, '2026-12-09 09:25:08', '2026-12-09 09:25:08', 7, '2026-12-09 09:25:08', 0, 'Local', NULL, NULL, NULL, 'procesada', 'USDT', 1099.970000, 'usdt', 'credito', 2, 15, 'CIUDAD ALIANZA', NULL),
-(214, 'PED-000214', 38, NULL, NULL, '2026-12-09 04:00:00', NULL, NULL, 12.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 10.80, 'Pedido creado por vendedor desde el portal (pendiente de validación por dashboard). | Nota cliente: jhjghj | Teléfono contacto: 04144979139', 7, 7, '2026-12-09 09:36:26', '2026-12-09 09:36:55', 7, '2026-12-09 09:36:26', 1, 'Encomienda', NULL, NULL, NULL, 'procesada', 'EUR', 1017.340000, 'eur_bcv', 'credito', 2, 15, 'CIUDAD ALIANZA', NULL),
-(215, 'PED-000215', 40, NULL, NULL, '2026-12-09 04:00:00', NULL, NULL, 12.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 12.00, 'Pedido creado desde la tienda web (pendiente de validación por dashboard). | Nota cliente: Pago | Teléfono contacto: 04144979139', NULL, 1, '2026-12-09 09:57:50', '2026-12-09 09:58:22', 1, '2026-12-09 09:57:50', 1, 'En Mano', NULL, NULL, NULL, 'procesada', 'USDT', 1099.970000, 'usdt', 'contado', NULL, NULL, 'Jddjjdjd', NULL),
-(216, 'PED-000216', 40, NULL, NULL, '2026-12-09 04:00:00', NULL, NULL, 12.00, 0.00, 5.00, 0.00, 0.00, 0.00, 0.00, 11.40, 'Pedido creado por vendedor desde el portal (pendiente de validación por dashboard). | Nota cliente: Wilmer | Teléfono contacto: 04144979139', 7, 7, '2026-12-09 10:06:26', '2026-12-09 10:06:41', 7, '2026-12-09 10:06:26', 1, 'Encomienda', NULL, NULL, NULL, 'procesada', 'EUR', 1017.340000, 'eur_bcv', 'credito', 2, 15, NULL, NULL),
-(217, 'PED-000217', 38, NULL, NULL, '2026-12-11 04:00:00', NULL, NULL, 24.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 21.60, 'Pedido creado desde la tienda web (pendiente de validación por dashboard). | Nota cliente: fsdfsd | Teléfono contacto: 04144979139', NULL, NULL, NULL, NULL, NULL, NULL, 1, 'En Mano', NULL, NULL, NULL, 'borrador', 'USDT', 1098.220000, 'usdt', 'credito', 2, 15, 'CIUDAD ALIANZA', NULL),
-(218, 'PED-000218', 38, NULL, NULL, '2026-12-11 04:00:00', NULL, NULL, 12.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 10.80, 'Pedido creado desde la tienda web (pendiente de validación por dashboard). | Nota cliente: gdftgdfgdf | Teléfono contacto: 04144979139', NULL, NULL, NULL, NULL, NULL, NULL, 0, 'Local', NULL, NULL, NULL, 'borrador', 'EUR', 1014.040000, 'eur_bcv', 'credito', 2, 15, 'CIUDAD ALIANZA', NULL),
-(219, 'PED-000219', 38, NULL, NULL, '2026-12-11 04:00:00', NULL, NULL, 12.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 10.80, 'Pedido creado desde la tienda web (pendiente de validación por dashboard). | Nota cliente: mbnm | Teléfono contacto: 04144979139', NULL, NULL, NULL, NULL, NULL, NULL, 0, 'Local', NULL, NULL, NULL, 'borrador', 'EUR', 1014.040000, 'eur_bcv', 'contado', NULL, NULL, 'CIUDAD ALIANZA', NULL),
-(220, 'PED-000220', 38, NULL, NULL, '2026-12-11 04:00:00', NULL, NULL, 12.00, 0.00, 10.00, 0.00, 0.00, 0.00, 0.00, 10.80, 'Pedido creado desde la tienda web (pendiente de validación por dashboard). | Nota cliente: utyuty | Teléfono contacto: 04144979139', NULL, 1, '2026-12-11 09:41:18', NULL, NULL, '2026-12-11 09:41:18', 0, 'Local', NULL, NULL, NULL, 'procesada', 'EUR', 1014.040000, 'eur_bcv', 'credito', 2, 15, 'CIUDAD ALIANZA', NULL);
 
 -- --------------------------------------------------------
 
@@ -955,35 +794,6 @@ CREATE TABLE `pedido_detalle` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `pedido_detalle`
---
-
-INSERT INTO `pedido_detalle` (`id`, `pedido_id`, `producto_id`, `tipo_linea`, `combo_id`, `almacen_id`, `ubicacion_id`, `cantidad`, `costo_unitario`, `precio`, `descuento`, `importe`, `lote`, `fecha_vencimiento`, `created_at`, `updated_at`) VALUES
-(146, 198, 755, 'producto', NULL, 1, 1, 2, 5.00, 12.00, 0.00, 24.00, NULL, NULL, '2026-12-08 17:59:30', '2026-12-08 17:59:30'),
-(147, 199, 755, 'producto', NULL, 1, 1, 2, 5.00, 12.00, 0.00, 24.00, NULL, NULL, '2026-12-08 18:41:44', '2026-12-08 18:41:44'),
-(149, 200, 755, 'producto', NULL, 1, 1, 2, 5.00, 12.00, 0.00, 24.00, NULL, NULL, '2026-12-08 18:44:33', '2026-12-08 18:44:33'),
-(150, 201, 756, 'producto', NULL, 1, 1, 2, 5.00, 12.00, 0.00, 24.00, NULL, NULL, '2026-12-08 18:45:49', '2026-12-08 18:45:49'),
-(151, 202, 755, 'producto', NULL, 1, 1, 3, 5.00, 12.00, 0.00, 36.00, NULL, NULL, '2026-12-08 18:50:12', '2026-12-08 18:50:12'),
-(152, 203, 755, 'producto', NULL, 1, 1, 1, 5.00, 12.00, 0.00, 12.00, NULL, NULL, '2026-12-08 18:55:54', '2026-12-08 18:55:54'),
-(153, 204, 756, 'producto', NULL, 1, 1, 1, 5.00, 12.00, 0.00, 12.00, NULL, NULL, '2026-12-08 18:58:50', '2026-12-08 18:58:50'),
-(154, 205, 756, 'producto', NULL, 1, 1, 1, 5.00, 12.00, 0.00, 12.00, NULL, NULL, '2026-12-08 19:16:27', '2026-12-08 19:16:27'),
-(155, 206, 756, 'producto', NULL, 1, 1, 1, 5.00, 12.00, 0.00, 12.00, NULL, NULL, '2026-12-08 19:21:35', '2026-12-08 19:21:35'),
-(156, 207, 756, 'producto', NULL, 1, 1, 2, 5.00, 12.00, 0.00, 24.00, NULL, NULL, '2026-12-08 19:23:14', '2026-12-08 19:23:14'),
-(157, 208, 756, 'producto', NULL, 1, 1, 3, 5.00, 12.00, 0.00, 36.00, NULL, NULL, '2026-12-08 19:33:10', '2026-12-08 19:33:10'),
-(158, 209, 756, 'producto', NULL, 1, 1, 2, 5.00, 12.00, 0.00, 24.00, NULL, NULL, '2026-12-09 12:31:42', '2026-12-09 12:31:42'),
-(159, 210, 756, 'producto', NULL, 1, 1, 2, 5.00, 12.00, 0.00, 24.00, NULL, NULL, '2026-12-09 12:57:39', '2026-12-09 12:57:39'),
-(160, 211, 756, 'producto', NULL, 1, 1, 1, 5.00, 12.00, 0.00, 12.00, NULL, NULL, '2026-12-09 12:58:38', '2026-12-09 12:58:38'),
-(161, 212, 755, 'producto', NULL, 1, 1, 2, 5.00, 12.00, 0.00, 24.00, NULL, NULL, '2026-12-09 12:59:03', '2026-12-09 12:59:03'),
-(162, 213, 756, 'producto', NULL, 1, 1, 1, 5.00, 12.00, 0.00, 12.00, NULL, NULL, '2026-12-09 13:25:08', '2026-12-09 13:25:08'),
-(163, 214, 756, 'producto', NULL, 1, 1, 1, 5.00, 12.00, 0.00, 12.00, NULL, NULL, '2026-12-09 13:35:36', '2026-12-09 13:35:36'),
-(164, 215, 756, 'producto', NULL, 1, 1, 1, 5.00, 12.00, 0.00, 12.00, NULL, NULL, '2026-12-09 13:56:59', '2026-12-09 13:56:59'),
-(165, 216, 755, 'producto', NULL, 1, 1, 1, 5.00, 12.00, 0.00, 12.00, NULL, NULL, '2026-12-09 14:03:58', '2026-12-09 14:03:58'),
-(166, 217, 755, 'producto', NULL, 1, 1, 2, 5.00, 12.00, 0.00, 24.00, NULL, NULL, '2026-12-11 13:03:52', '2026-12-11 13:03:52'),
-(167, 218, 755, 'producto', NULL, 1, 1, 1, 5.00, 12.00, 0.00, 12.00, NULL, NULL, '2026-12-11 13:14:17', '2026-12-11 13:14:17'),
-(168, 219, 755, 'producto', NULL, 1, 1, 1, 5.00, 12.00, 0.00, 12.00, NULL, NULL, '2026-12-11 13:15:13', '2026-12-11 13:15:13'),
-(169, 220, 755, 'producto', NULL, 1, 1, 1, 5.00, 12.00, 0.00, 12.00, NULL, NULL, '2026-12-11 13:40:46', '2026-12-11 13:40:46');
 
 -- --------------------------------------------------------
 
@@ -1075,7 +885,19 @@ INSERT INTO `permissions` (`id`, `code`, `module`, `description`) VALUES
 (79010, 'pedidos.editar', 'pedidos', 'Editar pedidos en borrador'),
 (79011, 'pedidos.eliminar', 'pedidos', 'Eliminar pedidos en borrador'),
 (79012, 'pedidos.procesar', 'pedidos', 'Procesar pedidos y afectar inventario'),
-(79013, 'pedidos.revertir', 'pedidos', 'Revertir pedidos en borrador o procesadas');
+(79013, 'pedidos.revertir', 'pedidos', 'Revertir pedidos en borrador o procesadas'),
+(191198, 'servicios.ver', 'servicios', 'Ver el cat?logo de servicios'),
+(191199, 'servicios.crear', 'servicios', 'Crear servicios'),
+(191200, 'servicios.editar', 'servicios', 'Editar servicios y su estado'),
+(191201, 'servicios.eliminar', 'servicios', 'Eliminar o desactivar servicios'),
+(191202, 'citas.ver', 'citas', 'Ver citas y agenda'),
+(191203, 'citas.crear', 'citas', 'Crear citas'),
+(191204, 'citas.editar', 'citas', 'Editar citas y cambiar estado'),
+(191205, 'citas.eliminar', 'citas', 'Eliminar citas'),
+(191206, 'contenido.ver', 'contenido', 'Ver contenido multimedia del sitio'),
+(191207, 'contenido.crear', 'contenido', 'Subir contenido multimedia del sitio'),
+(191208, 'contenido.editar', 'contenido', 'Editar contenido multimedia del sitio'),
+(191209, 'contenido.eliminar', 'contenido', 'Eliminar contenido multimedia del sitio');
 
 -- --------------------------------------------------------
 
@@ -1121,7 +943,7 @@ CREATE TABLE `productos` (
 --
 
 INSERT INTO `productos` (`id`, `producto_base_id`, `es_base`, `idestatus`, `idcategoria`, `idsubcategoria`, `idmarca`, `idmodelo`, `idcolor`, `idtalla`, `idunidad`, `nombre`, `descripcion`, `sku_base`, `codigo_producto`, `codigo_detalle`, `codigo_barras`, `tipo`, `estrellas`, `costo`, `precio`, `preciofull`, `stock`, `stock_inicial`, `stock_minimo`, `stock_maximo`, `unidad_medida`, `imagen`, `created_at`, `updated_at`) VALUES
-(647, NULL, 1, 1, 15, 42, 1, 8, 1, 1, 2, 'BODY', 'BODYS', 'P-00647', 'P-00647', NULL, NULL, NULL, '4.0', 5.00, 12.00, 11.00, 0, 0, 1, 100, 'PZA', 'prod_647_928d3e76.jpg', '2026-12-08 16:54:58', '2026-12-09 23:10:05');
+(648, NULL, 1, 1, 16, 44, 69, 8, 1, 1, 1, 'CARTERAS', 'CARTERAS', 'P-00648', 'P-00648', NULL, NULL, NULL, '5', 20.00, 30.00, 25.00, 0, 0, 1, 100, 'UND', 'prod_648_a7c5d518.jpg', '2026-12-11 15:11:50', '2026-12-11 15:11:50');
 
 -- --------------------------------------------------------
 
@@ -1147,8 +969,7 @@ CREATE TABLE `producto_almacen` (
 --
 
 INSERT INTO `producto_almacen` (`id`, `producto_id`, `almacen_id`, `sku_almacen`, `ubicacion_preferida_id`, `stock_minimo`, `stock_maximo`, `idestatus`, `created_at`, `updated_at`) VALUES
-(830, 755, 1, 'ALM01-', 1, 0, NULL, 1, '2026-12-08 16:54:58', '2026-12-08 16:54:58'),
-(831, 756, 1, 'ALM01--756', 1, 0, NULL, 1, '2026-12-08 16:55:24', '2026-12-08 16:55:24');
+(832, 757, 1, 'ALM01-', 1, 0, NULL, 1, '2026-12-11 15:11:50', '2026-12-11 15:11:50');
 
 -- --------------------------------------------------------
 
@@ -1182,8 +1003,7 @@ CREATE TABLE `producto_detalles` (
 --
 
 INSERT INTO `producto_detalles` (`id`, `producto_id`, `sku`, `codigo_detalle`, `codigo_barras`, `idcolor`, `idtalla`, `costo`, `precio`, `preciofull`, `stock`, `stock_inicial`, `stock_minimo`, `stock_maximo`, `idestatus`, `legacy_producto_id`, `created_at`, `updated_at`) VALUES
-(755, 647, 'TMP-5F13B05C-1', 'P-00647-D755', NULL, 11, 3, 5.00, 12.00, 11.00, 8, 20, 1, 100, 1, NULL, '2026-12-08 16:54:58', '2026-12-11 13:41:18'),
-(756, 647, 'TMP-1414CFBE-2', 'P-00647-D756', NULL, 13, 4, 5.00, 12.00, 11.00, 0, 15, 1, 100, 1, NULL, '2026-12-08 16:55:24', '2026-12-10 00:04:30');
+(757, 648, 'TMP-BA56C750-1', 'P-00648-D757', NULL, 16, 1, 25.00, 35.00, 40.00, 1, 1, 1, 100, 1, NULL, '2026-12-11 15:11:50', '2026-12-11 15:11:50');
 
 -- --------------------------------------------------------
 
@@ -1204,7 +1024,7 @@ CREATE TABLE `producto_imagenes` (
 --
 
 INSERT INTO `producto_imagenes` (`id`, `producto_id`, `imagen`, `orden`, `created_at`) VALUES
-(31, 647, 'prod_647_928d3e76.jpg', 0, '2026-12-09 12:24:07');
+(33, 648, 'prod_648_a7c5d518.jpg', 0, '2026-12-11 15:11:50');
 
 -- --------------------------------------------------------
 
@@ -1228,16 +1048,6 @@ CREATE TABLE `producto_resenas` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `producto_resenas`
---
-
-INSERT INTO `producto_resenas` (`id`, `producto_id`, `cliente_id`, `usuario_id`, `nombre_autor`, `calificacion`, `tipo`, `comentario`, `respuesta`, `respuesta_nombre`, `respuesta_at`, `idestatus`, `created_at`, `updated_at`) VALUES
-(1, 647, NULL, NULL, 'wiler', 5, 'resena', 'buena tienda', NULL, NULL, NULL, 1, '2026-12-09 23:09:47', '2026-12-09 23:09:47'),
-(2, 647, NULL, NULL, 'wiler', 3, 'resena', 'buena tienda', NULL, NULL, NULL, 1, '2026-12-09 23:10:05', '2026-12-09 23:10:05'),
-(3, 647, NULL, NULL, 'wiler', 5, 'pregunta', 'tienes eistenia?', NULL, NULL, NULL, 1, '2026-12-09 23:10:32', '2026-12-09 23:10:32'),
-(4, 647, NULL, NULL, 'wiler', 5, 'recomendacion', 'ipoipoiepqwoinepoqiwpieqpwlinepowqneq', NULL, NULL, NULL, 1, '2026-12-09 23:10:46', '2026-12-09 23:10:46');
 
 -- --------------------------------------------------------
 
@@ -1373,6 +1183,18 @@ INSERT INTO `role_permissions` (`role_id`, `permission_id`) VALUES
 (1, 79011),
 (1, 79012),
 (1, 79013),
+(1, 191198),
+(1, 191199),
+(1, 191200),
+(1, 191201),
+(1, 191202),
+(1, 191203),
+(1, 191204),
+(1, 191205),
+(1, 191206),
+(1, 191207),
+(1, 191208),
+(1, 191209),
 (2, 1),
 (2, 2),
 (2, 3),
@@ -1425,6 +1247,18 @@ INSERT INTO `role_permissions` (`role_id`, `permission_id`) VALUES
 (2, 79010),
 (2, 79012),
 (2, 79013),
+(2, 191198),
+(2, 191199),
+(2, 191200),
+(2, 191201),
+(2, 191202),
+(2, 191203),
+(2, 191204),
+(2, 191205),
+(2, 191206),
+(2, 191207),
+(2, 191208),
+(2, 191209),
 (3, 1),
 (3, 5),
 (3, 7),
@@ -1440,6 +1274,11 @@ INSERT INTO `role_permissions` (`role_id`, `permission_id`) VALUES
 (3, 80),
 (3, 79004),
 (3, 79008),
+(3, 191198),
+(3, 191202),
+(3, 191206),
+(3, 191207),
+(3, 191208),
 (4, 1),
 (4, 5),
 (4, 7),
@@ -1456,7 +1295,66 @@ INSERT INTO `role_permissions` (`role_id`, `permission_id`) VALUES
 (4, 76),
 (4, 80),
 (4, 79004),
-(4, 79008);
+(4, 79008),
+(4, 191198),
+(4, 191202),
+(4, 191206);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `servicios`
+--
+
+CREATE TABLE `servicios` (
+  `id` int(11) NOT NULL,
+  `idcategoria` int(11) DEFAULT NULL,
+  `nombre` varchar(150) NOT NULL,
+  `descripcion` text DEFAULT NULL,
+  `duracion_min` int(11) DEFAULT NULL,
+  `precio` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `precio_desde` tinyint(1) NOT NULL DEFAULT 0,
+  `imagen` varchar(150) DEFAULT NULL,
+  `idestatus` tinyint(1) NOT NULL DEFAULT 1,
+  `orden` int(11) NOT NULL DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `servicios`
+--
+
+INSERT INTO `servicios` (`id`, `idcategoria`, `nombre`, `descripcion`, `duracion_min`, `precio`, `precio_desde`, `imagen`, `idestatus`, `orden`, `created_at`, `updated_at`) VALUES
+(1, 1, 'Fisioterapia', 'masaje relajante', 60, 12.00, 0, 'servicio_1_20261211_153732_ea8a54.jpg', 1, 10, '2026-12-11 15:10:05', '2026-12-11 16:53:02'),
+(2, 2, 'Limpieza Faccial sencilla', 'LIMPIEZA FACIAL', 60, 20.00, 0, 'servicio_2_20261211_153633_94cd27.jpg', 1, 10, '2026-12-11 15:22:09', '2026-12-11 16:52:32'),
+(3, 3, 'Limpieza + Dermapen', 'Limpieza + Dermapen', 60, 35.00, 0, 'servicio_3_20261211_165200_20df7a.jpg', 1, 0, '2026-12-11 16:51:34', '2026-12-11 16:52:00'),
+(4, 4, 'Pestañas por Punto', 'Pestañas por Punto', 30, 10.00, 0, 'servicio_4_20261211_165549_93a24f.jpg', 1, 0, '2026-12-11 16:53:37', '2026-12-11 16:55:49'),
+(5, 5, 'PPR', 'PPR', 60, 30.00, 0, 'servicio_5_20261211_165630_97649a.jpg', 1, 10, '2026-12-11 16:56:30', '2026-12-11 16:56:30');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `servicio_categorias`
+--
+
+CREATE TABLE `servicio_categorias` (
+  `id` int(11) NOT NULL,
+  `idestatus` tinyint(1) NOT NULL DEFAULT 1,
+  `nombre` varchar(120) NOT NULL,
+  `descripcion` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `servicio_categorias`
+--
+
+INSERT INTO `servicio_categorias` (`id`, `idestatus`, `nombre`, `descripcion`) VALUES
+(1, 1, 'Fisioterapia', 'Servicios de fisioterapia y rehabilitación'),
+(2, 1, 'Limpieza Facial Sencila', 'Servicios de estética y cuidado personal'),
+(3, 1, 'Limpieza + Dermapen', 'Limpieza + Dermapen'),
+(4, 1, 'Pestañas Punto', 'Pestañas por Punto'),
+(5, 1, 'PPR', 'PPR');
 
 -- --------------------------------------------------------
 
@@ -1620,13 +1518,6 @@ CREATE TABLE `testimonios_clientes` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Volcado de datos para la tabla `testimonios_clientes`
---
-
-INSERT INTO `testimonios_clientes` (`id`, `nombre_cliente`, `opinion`, `calificacion`, `tipo_media`, `archivo`, `idestatus`, `created_at`, `updated_at`) VALUES
-(1, 'Daria Pia', 'excelente atencion', 4, 'imagen', 'testimonio_20261210_005442_1d81a44e.jpg', 1, '2026-12-09 23:54:42', '2026-12-09 23:54:42');
-
 -- --------------------------------------------------------
 
 --
@@ -1727,7 +1618,6 @@ INSERT INTO `unidades` (`id`, `nombre`, `abreviatura`, `idestatus`, `created_at`
 (9, 'Mililitro', 'ML', 1, '2026-11-24 18:44:59', '2026-11-24 18:44:59'),
 (10, 'Metro', 'M', 1, '2026-11-24 18:44:59', '2026-11-24 18:44:59'),
 (11, 'Bulto', 'BLT', 1, '2026-11-30 12:14:34', '2026-11-30 12:14:34'),
-(19, 'Carton de Huevos', 'CTN', 1, '2026-11-30 15:34:32', '2026-11-30 15:34:32'),
 (20, 'Pies', 'PIES', 1, '2026-12-08 16:34:28', '2026-12-08 16:34:40'),
 (21, 'Pulgadas', 'PLGS', 1, '2026-12-08 16:35:07', '2026-12-08 16:35:07');
 
@@ -1758,11 +1648,12 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `full_name`, `email`, `password_hash`, `telefono`, `pregunta_seguridad`, `respuesta_seguridad_hash`, `is_active`, `is_staff`, `is_superuser`, `last_login`, `created_at`, `updated_at`) VALUES
-(1, 'Wilmer Vargas', 'wilmere.vargas@gmail.com', '$argon2id$v=19$m=65536,t=4,p=1$WlNoV3kyUGVqZUJJUklCVg$3YBsArJK1BF3jprph0L2qcXEBy5FHFhmjyOr8pDDlAM', NULL, NULL, NULL, 1, 1, 1, '2026-12-11 09:40:13', '2026-11-23 10:42:59', '2026-12-11 09:40:13'),
+(1, 'Wilmer Vargas', 'wilmere.vargas@gmail.com', '$argon2id$v=19$m=65536,t=4,p=1$WlNoV3kyUGVqZUJJUklCVg$3YBsArJK1BF3jprph0L2qcXEBy5FHFhmjyOr8pDDlAM', NULL, NULL, NULL, 1, 1, 1, '2026-12-11 10:40:27', '2026-11-23 10:42:59', '2026-12-11 10:40:27'),
 (7, 'Michelle Vargas', 'miichevargas46@gmail.com', '$argon2id$v=19$m=65536,t=4,p=1$TDBqeXRocG9ObWpxM0hBdg$sR6LA8ZG23g2KLfSQB///GP0qj0a/LteQ2YdabalFR4', NULL, NULL, NULL, 1, 1, 0, '2026-12-09 19:56:21', '2026-11-30 11:19:30', '2026-12-09 19:56:21'),
 (29, 'KEYRA GONZALEZ YAHOO DSDE VENTAS', 'keyragonzalez@yahoo.com', '$2y$10$N4FgwKwcqRjR8ayPiczN5OrZ1ku9JQxKzkF9mmtgGSMWYW6Q/6s0C', '04144979139', NULL, NULL, 1, 0, 0, NULL, '2026-12-08 13:52:30', '2026-12-08 13:54:24'),
 (30, 'FULATONO DE TAL', 'wilmer_eduardo@hotmail.com', '$2y$10$gknQPxe2E/tVpebjznsREecgt2lRWMVsp0fbQTemt9bdq1MCk4MEm', '04144979139', '¿En qué ciudad naciste?', '$2y$10$U3ZXHBllpEeOPYwghjq11eDuUTMLbofzCgXBdOcadQKdx2EuMLNwe', 1, 0, 0, NULL, '2026-12-08 14:41:18', '2026-12-08 15:01:53'),
-(31, 'Desconocido', 'wilmere.vargas@yahoo.com', '$2y$10$MIgpi32OcDEpwBRql5wSKexlwnPYF5pjPPF.U7BQebXsc/RhkPbAe', '95144979139', '¿En qué ciudad naciste?', '$2y$10$kXQ6DCj4VD2P949KBrc81eauZbuiJTm3uvXb6jqmfhhp0BIzCqzBW', 1, 0, 0, NULL, '2026-12-09 09:51:31', '2026-12-09 09:51:31');
+(31, 'Desconocido', 'wilmere.vargas@yahoo.com', '$2y$10$MIgpi32OcDEpwBRql5wSKexlwnPYF5pjPPF.U7BQebXsc/RhkPbAe', '95144979139', '¿En qué ciudad naciste?', '$2y$10$kXQ6DCj4VD2P949KBrc81eauZbuiJTm3uvXb6jqmfhhp0BIzCqzBW', 1, 0, 0, NULL, '2026-12-09 09:51:31', '2026-12-09 09:51:31'),
+(32, 'WILLIAMS', 'arsistemasandiego@gmail.com', '$argon2id$v=19$m=65536,t=4,p=1$a2VpeG9TOTNXMzNUSkV4ag$pTqpA6QUOCW4GOubcilwRhjI6ASj7LLjLAxaIOIudsM', NULL, NULL, NULL, 1, 1, 1, NULL, '2026-12-11 09:52:22', '2026-12-11 09:52:22');
 
 -- --------------------------------------------------------
 
@@ -1814,7 +1705,8 @@ INSERT INTO `user_roles` (`user_id`, `role_id`) VALUES
 (28, 7),
 (29, 7),
 (30, 7),
-(31, 7);
+(31, 7),
+(32, 1);
 
 -- --------------------------------------------------------
 
@@ -1904,7 +1796,7 @@ CREATE TABLE `v_valor_inventario` (
 --
 DROP TABLE IF EXISTS `v_stock_almacen`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_stock_almacen`  AS SELECT `i`.`producto_id` AS `producto_id`, `u`.`almacen_id` AS `almacen_id`, `a`.`nombre` AS `almacen`, coalesce(sum(`i`.`cantidad`),0) AS `stock` FROM ((`inventario` `i` join `ubicaciones` `u` on(`u`.`id` = `i`.`ubicacion_id`)) join `almacenes` `a` on(`a`.`id` = `u`.`almacen_id`)) GROUP BY `i`.`producto_id`, `u`.`almacen_id`, `a`.`nombre` ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_stock_almacen`  AS SELECT `i`.`producto_id` AS `producto_id`, `u`.`almacen_id` AS `almacen_id`, `a`.`nombre` AS `almacen`, coalesce(sum(`i`.`cantidad`),0) AS `stock` FROM ((`mias_store`.`inventario` `i` join `mias_store`.`ubicaciones` `u` on(`u`.`id` = `i`.`ubicacion_id`)) join `mias_store`.`almacenes` `a` on(`a`.`id` = `u`.`almacen_id`)) GROUP BY `i`.`producto_id`, `u`.`almacen_id`, `a`.`nombre` ;
 
 -- --------------------------------------------------------
 
@@ -1913,7 +1805,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `v_stock_producto`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_stock_producto`  AS SELECT `p`.`id` AS `producto_id`, `p`.`nombre` AS `nombre`, `p`.`sku_base` AS `sku_base`, coalesce(sum(`i`.`cantidad`),0) AS `stock_total` FROM (`productos` `p` left join `inventario` `i` on(`i`.`producto_id` = `p`.`id`)) GROUP BY `p`.`id`, `p`.`nombre`, `p`.`sku_base` ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_stock_producto`  AS SELECT `p`.`id` AS `producto_id`, `p`.`nombre` AS `nombre`, `p`.`sku_base` AS `sku_base`, coalesce(sum(`i`.`cantidad`),0) AS `stock_total` FROM (`mias_store`.`productos` `p` left join `mias_store`.`inventario` `i` on(`i`.`producto_id` = `p`.`id`)) GROUP BY `p`.`id`, `p`.`nombre`, `p`.`sku_base` ;
 
 -- --------------------------------------------------------
 
@@ -1922,7 +1814,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `v_stock_ubicacion`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_stock_ubicacion`  AS SELECT `i`.`producto_id` AS `producto_id`, `i`.`ubicacion_id` AS `ubicacion_id`, `u`.`almacen_id` AS `almacen_id`, `u`.`codigo` AS `ubicacion_codigo`, `u`.`ruta` AS `ruta`, `i`.`cantidad` AS `cantidad` FROM (`inventario` `i` join `ubicaciones` `u` on(`u`.`id` = `i`.`ubicacion_id`)) ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_stock_ubicacion`  AS SELECT `i`.`producto_id` AS `producto_id`, `i`.`ubicacion_id` AS `ubicacion_id`, `u`.`almacen_id` AS `almacen_id`, `u`.`codigo` AS `ubicacion_codigo`, `u`.`ruta` AS `ruta`, `i`.`cantidad` AS `cantidad` FROM (`mias_store`.`inventario` `i` join `mias_store`.`ubicaciones` `u` on(`u`.`id` = `i`.`ubicacion_id`)) ;
 
 -- --------------------------------------------------------
 
@@ -1931,7 +1823,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `v_valor_inventario`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_valor_inventario`  AS SELECT `p`.`id` AS `producto_id`, `p`.`nombre` AS `nombre`, `p`.`sku_base` AS `sku_base`, `p`.`costo` AS `costo`, `p`.`precio` AS `precio`, coalesce(sum(`i`.`cantidad`),0) AS `stock_total`, coalesce(sum(`i`.`cantidad`),0) * `p`.`costo` AS `valor_costo`, coalesce(sum(`i`.`cantidad`),0) * `p`.`precio` AS `valor_venta` FROM (`productos` `p` left join `inventario` `i` on(`i`.`producto_id` = `p`.`id`)) GROUP BY `p`.`id`, `p`.`nombre`, `p`.`sku_base`, `p`.`costo`, `p`.`precio` ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_valor_inventario`  AS SELECT `p`.`id` AS `producto_id`, `p`.`nombre` AS `nombre`, `p`.`sku_base` AS `sku_base`, `p`.`costo` AS `costo`, `p`.`precio` AS `precio`, coalesce(sum(`i`.`cantidad`),0) AS `stock_total`, coalesce(sum(`i`.`cantidad`),0) * `p`.`costo` AS `valor_costo`, coalesce(sum(`i`.`cantidad`),0) * `p`.`precio` AS `valor_venta` FROM (`mias_store`.`productos` `p` left join `mias_store`.`inventario` `i` on(`i`.`producto_id` = `p`.`id`)) GROUP BY `p`.`id`, `p`.`nombre`, `p`.`sku_base`, `p`.`costo`, `p`.`precio` ;
 
 --
 -- Índices para tablas volcadas
@@ -1957,6 +1849,16 @@ ALTER TABLE `carritos`
 ALTER TABLE `categorias`
   ADD PRIMARY KEY (`id`),
   ADD KEY `categorias_ibfk_1` (`idestatus`);
+
+--
+-- Indices de la tabla `citas`
+--
+ALTER TABLE `citas`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_citas_fecha` (`fecha`,`hora`),
+  ADD KEY `idx_citas_estado` (`estado`),
+  ADD KEY `idx_citas_servicio` (`servicio_id`),
+  ADD KEY `idx_citas_cliente` (`cliente_id`);
 
 --
 -- Indices de la tabla `clientes`
@@ -2068,6 +1970,13 @@ ALTER TABLE `empresa_registros_mercantiles`
 --
 ALTER TABLE `estatus`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `hero_media`
+--
+ALTER TABLE `hero_media`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_hero_media_estado` (`idestatus`,`orden`);
 
 --
 -- Indices de la tabla `inventario`
@@ -2270,6 +2179,20 @@ ALTER TABLE `role_permissions`
   ADD KEY `idx_role_permissions_permission` (`permission_id`);
 
 --
+-- Indices de la tabla `servicios`
+--
+ALTER TABLE `servicios`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_servicios_categoria` (`idcategoria`),
+  ADD KEY `idx_servicios_estatus` (`idestatus`);
+
+--
+-- Indices de la tabla `servicio_categorias`
+--
+ALTER TABLE `servicio_categorias`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indices de la tabla `subcategorias`
 --
 ALTER TABLE `subcategorias`
@@ -2383,6 +2306,12 @@ ALTER TABLE `categorias`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
+-- AUTO_INCREMENT de la tabla `citas`
+--
+ALTER TABLE `citas`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
 -- AUTO_INCREMENT de la tabla `clientes`
 --
 ALTER TABLE `clientes`
@@ -2455,10 +2384,16 @@ ALTER TABLE `estatus`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
+-- AUTO_INCREMENT de la tabla `hero_media`
+--
+ALTER TABLE `hero_media`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT de la tabla `inventario`
 --
 ALTER TABLE `inventario`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=619;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=620;
 
 --
 -- AUTO_INCREMENT de la tabla `items_carrito`
@@ -2488,7 +2423,7 @@ ALTER TABLE `modelos`
 -- AUTO_INCREMENT de la tabla `movimientos_inventario`
 --
 ALTER TABLE `movimientos_inventario`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=848;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=849;
 
 --
 -- AUTO_INCREMENT de la tabla `notificaciones_cliente`
@@ -2530,31 +2465,31 @@ ALTER TABLE `pedido_detalle`
 -- AUTO_INCREMENT de la tabla `permissions`
 --
 ALTER TABLE `permissions`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=191198;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=191210;
 
 --
 -- AUTO_INCREMENT de la tabla `productos`
 --
 ALTER TABLE `productos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=648;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=649;
 
 --
 -- AUTO_INCREMENT de la tabla `producto_almacen`
 --
 ALTER TABLE `producto_almacen`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=832;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=833;
 
 --
 -- AUTO_INCREMENT de la tabla `producto_detalles`
 --
 ALTER TABLE `producto_detalles`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=757;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=758;
 
 --
 -- AUTO_INCREMENT de la tabla `producto_imagenes`
 --
 ALTER TABLE `producto_imagenes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
 
 --
 -- AUTO_INCREMENT de la tabla `producto_resenas`
@@ -2573,6 +2508,18 @@ ALTER TABLE `proveedores`
 --
 ALTER TABLE `roles`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT de la tabla `servicios`
+--
+ALTER TABLE `servicios`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT de la tabla `servicio_categorias`
+--
+ALTER TABLE `servicio_categorias`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `subcategorias`
@@ -2596,7 +2543,7 @@ ALTER TABLE `tasas_cambio`
 -- AUTO_INCREMENT de la tabla `testimonios_clientes`
 --
 ALTER TABLE `testimonios_clientes`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `tipos_ubicacion`
@@ -2620,7 +2567,7 @@ ALTER TABLE `unidades`
 -- AUTO_INCREMENT de la tabla `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
@@ -2762,6 +2709,12 @@ ALTER TABLE `producto_almacen`
   ADD CONSTRAINT `fk_pa_detalle` FOREIGN KEY (`producto_id`) REFERENCES `producto_detalles` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `fk_pa_estatus` FOREIGN KEY (`idestatus`) REFERENCES `estatus` (`id`),
   ADD CONSTRAINT `fk_pa_ubicacion` FOREIGN KEY (`ubicacion_preferida_id`) REFERENCES `ubicaciones` (`id`) ON DELETE SET NULL;
+
+--
+-- Filtros para la tabla `servicios`
+--
+ALTER TABLE `servicios`
+  ADD CONSTRAINT `fk_servicios_categoria` FOREIGN KEY (`idcategoria`) REFERENCES `servicio_categorias` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

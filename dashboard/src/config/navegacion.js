@@ -3,6 +3,9 @@
 export const ACCESO_MODULO = {
   divisas: null,
   productos: ['productos.ver', 'combos.ver', 'inventario.ver', 'movimientos.ver'],
+  servicios: 'servicios.ver',
+  citas: 'citas.ver',
+  contenido: 'contenido.ver',
   compras: ['compras.ver', 'proveedores.ver'],
   pedidos: ['pedidos.ver', 'clientes.ver'],
   deudas: ['pedidos.ver', 'clientes.ver'],
@@ -32,6 +35,8 @@ export const GRUPOS_MENU = [
     title: 'Operación',
     items: [
       { id: 'productos', label: 'Productos y operaciones', icono: 'producto', hint: 'Productos, combos, inventario y movimientos/kardex' },
+      { id: 'servicios', label: 'Servicios', icono: 'catalogo', hint: 'Catálogo de servicios ofrecidos' },
+      { id: 'citas', label: 'Citas', icono: 'calendario', hint: 'Agenda y solicitudes de citas' },
       { id: 'compras', label: 'Compras', icono: 'compra', hint: 'Compras a proveedores, borradores y recepción a inventario' },
       { id: 'pedidos', label: 'Pedidos', icono: 'pedido', hint: 'Pedidos de clientes, borradores y salida de inventario' },
       { id: 'deudas', label: 'Deudas y Cobros', icono: 'dinero', hint: 'Control de pagos a crédito, contado y cobranzas' },
@@ -62,6 +67,7 @@ export const GRUPOS_MENU = [
     title: 'Sistema',
     items: [
       { id: 'empresa', label: 'Empresa', icono: 'ajustes', hint: 'Datos fiscales, contacto y logo' },
+      { id: 'contenido', label: 'Contenido web', icono: 'imagen', hint: 'Fotos y videos del carrusel principal' },
       { id: 'whatsapp', label: 'WhatsApp', icono: 'whatsapp', hint: 'Conexión y envío de mensajes' },
       { id: 'limpieza', label: 'Limpiar datos', icono: 'alerta', hint: 'Eliminar datos operativos y conservar catálogos base', soloSuperusuario: true },
     ],

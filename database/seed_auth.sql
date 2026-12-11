@@ -88,6 +88,12 @@ INSERT IGNORE INTO permissions (code, module, description) VALUES
 ('unidades.crear',         'unidades',   'Crear unidades de medida'),
 ('unidades.editar',        'unidades',   'Editar unidades de medida'),
 ('unidades.eliminar',      'unidades',   'Eliminar o desactivar unidades de medida'),
+
+-- Servicios
+('servicios.ver',          'servicios',  'Ver el catálogo de servicios'),
+('servicios.crear',        'servicios',  'Crear servicios'),
+('servicios.editar',       'servicios',  'Editar servicios y su estado'),
+('servicios.eliminar',     'servicios',  'Eliminar o desactivar servicios'),
 -- Reportes
 ('reportes.ver',           'reportes',   'Ver reportes e indicadores'),
 -- WhatsApp
@@ -140,7 +146,7 @@ WHERE r.name = 'VENTAS'
   AND p.code LIKE '%.ver'
   AND p.module IN (
       'productos', 'combos', 'inventario', 'movimientos', 'compras', 'proveedores', 'almacenes', 'ubicaciones',
-      'categorias', 'marcas', 'catalogos', 'unidades', 'reportes', 'whatsapp'
+      'categorias', 'marcas', 'catalogos', 'unidades', 'reportes', 'whatsapp', 'servicios'
   );
 
 -- LECTOR: todos los .ver excepto el centro de seguridad
