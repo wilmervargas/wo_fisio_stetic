@@ -6,16 +6,21 @@ const STORAGE_KEY = 'mias_store_carrito_v1';
 
 const normalizarItem = (item) => {
     if (!item || typeof item !== 'object') return null;
-    const id = item.id ?? item.producto_id;
-    if (id === undefined || id === null || id === '') return null;
+    const tipo = item.tipo === 'servicio' ? 'servicio' : 'producto';
+    const rawId = item.id ?? (tipo === 'servicio' ? item.servicio_id : item.producto_id);
+    if (rawId === undefined || rawId === null || rawId === '') return null;
+    const id = tipo === 'servicio' ? `s_${rawId}` : (String(rawId).startsWith('s_') ? rawId : rawId);
     const cantidad = Math.max(1, Math.trunc(Number(item.cantidad) || 1));
     const precio = Number(item.precio);
     return {
         ...item,
         id,
+        tipo,
+        producto_id: tipo === 'producto' ? (item.producto_id ?? rawId) : null,
+        servicio_id: tipo === 'servicio' ? Number(item.servicio_id ?? String(rawId).replace(/^s_/, '')) : null,
         cantidad,
         precio: Number.isFinite(precio) ? precio : 0,
-        stock: item.stock !== undefined && item.stock !== null ? Number(item.stock) : item.stock,
+        stock: tipo === 'servicio' ? null : (item.stock !== undefined && item.stock !== null ? Number(item.stock) : item.stock),
     };
 };
 
@@ -56,7 +61,7 @@ export const CarritoProvider = ({ children }) => {
     const agregarAlCarrito = (producto, cantidad = 1) => {
         const item = normalizarItem({ ...producto, cantidad });
         if (!item) return;
-        const maxStock = Number(producto?.stock);
+        const maxStock = item.tipo === 'servicio' ? Infinity : Number(producto?.stock);
         setCarrito((prev) => {
             const existe = prev.find((p) => p.id === item.id);
             if (existe) {
@@ -75,7 +80,7 @@ export const CarritoProvider = ({ children }) => {
     const actualizarCantidad = (id, cantidad) => {
         setCarrito((prev) => prev.map((item) => {
             if (item.id !== id) return item;
-            const maxStock = Number(item.stock);
+            const maxStock = item.tipo === 'servicio' ? Infinity : Number(item.stock);
             const tope = Number.isFinite(maxStock) && maxStock >= 0 ? maxStock : Infinity;
             const nueva = Math.max(1, Math.min(Math.trunc(Number(cantidad) || 1), tope));
             return { ...item, cantidad: nueva };

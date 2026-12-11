@@ -86,14 +86,72 @@ class Cita
         return $stmt->execute([':id'=>$id]);
     }
 
-    public static function existeConflicto(string $fecha, string $hora, ?int $ignorarId = null): bool
+    public static function existeConflicto(string $fecha, string $hora, ?int $ignorarId = null, int $duracionMin = 30): bool
     {
         $db = Database::conectar();
-        $sql = "SELECT COUNT(*) FROM citas WHERE fecha=:fecha AND hora=:hora AND estado NOT IN ('cancelada','no_asistio')";
-        $params = [':fecha'=>$fecha, ':hora'=>$hora];
-        if ($ignorarId) { $sql .= " AND id <> :id"; $params[':id'] = $ignorarId; }
+        $sql = "SELECT c.id, DATE_FORMAT(c.hora, '%H:%i') AS hora,
+                       COALESCE(c.duracion_min, s.duracion_min, 30) AS duracion_min
+                FROM citas c
+                LEFT JOIN servicios s ON s.id = c.servicio_id
+                WHERE c.fecha = :fecha AND c.estado NOT IN ('cancelada','no_asistio')";
+        $params = [':fecha' => $fecha];
+        if ($ignorarId) { $sql .= " AND c.id <> :id"; $params[':id'] = $ignorarId; }
         $stmt = $db->prepare($sql);
         $stmt->execute($params);
-        return ((int)$stmt->fetchColumn()) > 0;
+        $inicioNuevo = strtotime($fecha . ' ' . $hora);
+        $finNuevo = $inicioNuevo + max(30, $duracionMin) * 60;
+        foreach ($stmt->fetchAll() as $r) {
+            $inicio = strtotime($fecha . ' ' . $r['hora']);
+            $fin = $inicio + max(30, (int)$r['duracion_min']) * 60;
+            if ($inicioNuevo < $fin && $finNuevo > $inicio) return true; // solapamiento
+        }
+        return false;
+    }
+
+    public static function horasOcupadas(string $fecha, ?int $ignorarId = null): array
+    {
+        $db = Database::conectar();
+        $sql = "SELECT DATE_FORMAT(c.hora, '%H:%i') AS hora,
+                       COALESCE(c.duracion_min, s.duracion_min, 30) AS duracion_min
+                FROM citas c
+                LEFT JOIN servicios s ON s.id = c.servicio_id
+                WHERE c.fecha = :fecha AND c.estado NOT IN ('cancelada','no_asistio')";
+        $params = [':fecha' => $fecha];
+        if ($ignorarId) { $sql .= " AND c.id <> :id"; $params[':id'] = $ignorarId; }
+        $sql .= " ORDER BY c.hora ASC";
+        $stmt = $db->prepare($sql);
+        $stmt->execute($params);
+        $slots = [];
+        foreach ($stmt->fetchAll() as $r) {
+            $dur = max(30, (int)$r['duracion_min']);
+            $inicio = strtotime($fecha . ' ' . $r['hora']);
+            $fin = $inicio + $dur * 60;
+            for ($t = $inicio; $t < $fin; $t += 30 * 60) {
+                $slots[date('H:i', $t)] = true;
+            }
+        }
+        $out = array_keys($slots);
+        sort($out);
+        return $out;
+    }
+
+    public static function listarPublicas(?string $desde = null, ?string $hasta = null): array
+    {
+        $db = Database::conectar();
+        $where = ["c.estado NOT IN ('cancelada','no_asistio')"];
+        $params = [];
+        if ($desde) { $where[] = 'c.fecha >= :desde'; $params[':desde'] = $desde; }
+        if ($hasta) { $where[] = 'c.fecha <= :hasta'; $params[':hasta'] = $hasta; }
+        $whereSql = 'WHERE ' . implode(' AND ', $where);
+        $sql = "SELECT c.id, c.fecha, DATE_FORMAT(c.hora, '%H:%i') AS hora,
+                       COALESCE(c.duracion_min, s.duracion_min, 30) AS duracion_min,
+                       c.estado, s.nombre AS servicio_nombre
+                FROM citas c
+                LEFT JOIN servicios s ON s.id = c.servicio_id
+                {$whereSql}
+                ORDER BY c.fecha ASC, c.hora ASC, c.id ASC";
+        $stmt = $db->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll();
     }
 }

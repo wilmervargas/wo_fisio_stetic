@@ -47,6 +47,27 @@ class CitaController
         } catch (Throwable $e) { responder(false, $e->getMessage(), 500); }
     }
 
+    public function disponibilidad(): void
+    {
+        try {
+            $fecha = trim((string)($_GET['fecha'] ?? ''));
+            if ($fecha === '') responder(false, 'La fecha es obligatoria', 400);
+            $ignorar = isset($_GET['ignorar_id']) ? (int)$_GET['ignorar_id'] : null;
+            $ocupadas = Cita::horasOcupadas($fecha, $ignorar ?: null);
+            responder(true, ['fecha' => $fecha, 'ocupadas' => $ocupadas], 200);
+        } catch (Throwable $e) { responder(false, $e->getMessage(), 500); }
+    }
+
+    public function programadas(): void
+    {
+        try {
+            $desde = trim((string)($_GET['desde'] ?? ''));
+            $hasta = trim((string)($_GET['hasta'] ?? ''));
+            $lista = Cita::listarPublicas($desde !== '' ? $desde : null, $hasta !== '' ? $hasta : null);
+            responder(true, $lista, 200);
+        } catch (Throwable $e) { responder(false, $e->getMessage(), 500); }
+    }
+
     public function crearPublico(): void
     {
         try {
@@ -73,19 +94,30 @@ class CitaController
                 $notas = trim('[Solicitada para domingo - requiere confirmación previa] ' . $notas);
             }
 
-            if (Cita::existeConflicto($fecha, $hm)) {
+            $servicioId = !empty($d['servicio_id']) ? (int)$d['servicio_id'] : null;
+            $duracionMin = isset($d['duracion_min']) && $d['duracion_min'] !== '' ? (int)$d['duracion_min'] : null;
+            if ($duracionMin === null && $servicioId) {
+                $dbTmp = Database::conectar();
+                $stSrv = $dbTmp->prepare("SELECT duracion_min FROM servicios WHERE id = :id LIMIT 1");
+                $stSrv->execute([':id' => $servicioId]);
+                $srvRow = $stSrv->fetch();
+                if ($srvRow && !empty($srvRow['duracion_min'])) $duracionMin = (int)$srvRow['duracion_min'];
+            }
+            if ($duracionMin === null || $duracionMin <= 0) $duracionMin = 30;
+
+            if (Cita::existeConflicto($fecha, $hm, null, $duracionMin)) {
                 responder(false, 'Ya existe una cita registrada para esa fecha y hora. Por favor selecciona otro horario.', 409);
             }
 
             $id = Cita::crear([
                 'cliente_id' => null,
-                'servicio_id' => !empty($d['servicio_id']) ? (int)$d['servicio_id'] : null,
+                'servicio_id' => $servicioId,
                 'nombre_cliente' => $nombre,
                 'telefono' => $telefono,
                 'email' => trim((string)($d['email'] ?? '')),
                 'fecha' => $fecha,
                 'hora' => $hm,
-                'duracion_min' => $d['duracion_min'] ?? null,
+                'duracion_min' => $duracionMin,
                 'estado' => $estado,
                 'notas' => $notas,
                 'origen' => 'web',
@@ -107,16 +139,26 @@ class CitaController
             $err = $this->validarHorario($fecha, $hora, true);
             if ($err) responder(false, $err, 422);
             $hm = date('H:i', strtotime($hora));
-            if (Cita::existeConflicto($fecha, $hm)) responder(false, 'Ya existe una cita para esa fecha y hora.', 409);
+            $servicioId = !empty($d['servicio_id']) ? (int)$d['servicio_id'] : null;
+            $duracionMin = isset($d['duracion_min']) && $d['duracion_min'] !== '' ? (int)$d['duracion_min'] : null;
+            if ($duracionMin === null && $servicioId) {
+                $dbTmp = Database::conectar();
+                $stSrv = $dbTmp->prepare("SELECT duracion_min FROM servicios WHERE id = :id LIMIT 1");
+                $stSrv->execute([':id' => $servicioId]);
+                $srvRow = $stSrv->fetch();
+                if ($srvRow && !empty($srvRow['duracion_min'])) $duracionMin = (int)$srvRow['duracion_min'];
+            }
+            if ($duracionMin === null || $duracionMin <= 0) $duracionMin = 30;
+            if (Cita::existeConflicto($fecha, $hm, null, $duracionMin)) responder(false, 'Ya existe una cita para esa fecha y hora.', 409);
             $id = Cita::crear([
                 'cliente_id' => $d['cliente_id'] ?? null,
-                'servicio_id' => $d['servicio_id'] ?? null,
+                'servicio_id' => $servicioId,
                 'nombre_cliente' => $nombre,
                 'telefono' => $d['telefono'] ?? '',
                 'email' => $d['email'] ?? '',
                 'fecha' => $fecha,
                 'hora' => $hm,
-                'duracion_min' => $d['duracion_min'] ?? null,
+                'duracion_min' => $duracionMin,
                 'estado' => $d['estado'] ?? 'pendiente',
                 'notas' => $d['notas'] ?? '',
                 'origen' => $d['origen'] ?? 'panel',
@@ -138,7 +180,8 @@ class CitaController
             if ($err) responder(false, $err, 422);
             $hm = date('H:i', strtotime((string)$fusion['hora']));
             $fusion['hora'] = $hm;
-            if (Cita::existeConflicto((string)$fusion['fecha'], $hm, $id)) responder(false, 'Ya existe una cita para esa fecha y hora.', 409);
+            $duracionMin = isset($fusion['duracion_min']) && $fusion['duracion_min'] !== '' ? (int)$fusion['duracion_min'] : 30;
+            if (Cita::existeConflicto((string)$fusion['fecha'], $hm, $id, $duracionMin)) responder(false, 'Ya existe una cita para esa fecha y hora.', 409);
             Cita::actualizar($id, $fusion);
             responder(true, ['mensaje' => 'Cita actualizada correctamente'], 200);
         } catch (Throwable $e) { responder(false, $e->getMessage(), 500); }

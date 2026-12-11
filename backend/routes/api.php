@@ -236,6 +236,14 @@ if ($metodo === 'DELETE' && preg_match('#^(?:api/)?hero-media/([0-9]+)$#', $url,
 // ==============================================================
 // CITAS / AGENDA
 // ==============================================================
+if ($metodo === 'GET' && ($url === 'citas/disponibilidad' || $url === 'api/citas/disponibilidad')) {
+    $ctrlCita->disponibilidad();
+    exit;
+}
+if ($metodo === 'GET' && ($url === 'citas/programadas' || $url === 'api/citas/programadas')) {
+    $ctrlCita->programadas();
+    exit;
+}
 if ($metodo === 'POST' && ($url === 'citas/solicitar' || $url === 'api/citas/solicitar')) {
     $ctrlCita->crearPublico();
     exit;

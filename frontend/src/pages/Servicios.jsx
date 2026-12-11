@@ -4,6 +4,7 @@ import { api, imagenProductoUrl } from '../utils/api';
 import { formatearUSD } from '../utils/formato';
 import TestimoniosClientes from '../components/TestimoniosClientes';
 import HeroMediaCarousel from '../components/HeroMediaCarousel';
+import { useCarrito } from '../context/CarritoContext';
 
 function normalizarTelefono(valor) {
   const digitos = String(valor || '').replace(/\D/g, '');
@@ -16,6 +17,7 @@ function normalizarTelefono(valor) {
 
 export default function Servicios() {
   const empresa = useEmpresa();
+  const { agregarAlCarrito } = useCarrito();
   const [servicios, setServicios] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
@@ -71,18 +73,22 @@ export default function Servicios() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 pb-10">
-      <section className="animate-rise relative overflow-hidden rounded-[2rem] border border-cream-200/80 bg-gradient-to-br from-cream-50 via-peach-100/70 to-lavender-100/80 p-6 shadow-[0_30px_70px_-45px_rgba(74,47,59,0.6)] sm:p-10 dark:border-plum-700/70 dark:from-plum-800 dark:via-plum-800/90 dark:to-plum-700/80">
+      <section className="animate-rise relative overflow-hidden rounded-[2rem] border border-cream-200/80 bg-gradient-to-br from-cream-50 via-peach-100/70 to-lavender-100/80 p-5 shadow-[0_30px_70px_-45px_rgba(74,47,59,0.6)] sm:p-8 dark:border-plum-700/70 dark:from-plum-800 dark:via-plum-800/90 dark:to-plum-700/80">
         <HeroMediaCarousel slides={heroMedia} />
         <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-blush-300/30 blur-2xl dark:bg-blush-500/10" />
         <div className="relative grid gap-7 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <div className="lg:pl-8">
+          <div className="lg:pl-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-blush-300/60 bg-white/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-blush-600 dark:border-blush-400/30 dark:bg-plum-900/40 dark:text-blush-300">
               Nuestros servicios
             </span>
             <h1 className="mt-4 font-display text-2xl font-semibold leading-tight text-plum-800 sm:text-3xl lg:text-4xl dark:text-cream-50">
               Bienvenida a{' '}
-              <span className="font-black tracking-tight text-blush-600 dark:text-blush-300">WO</span>
-              <span className="ml-1 font-semibold italic tracking-wide text-plum-700 dark:text-cream-100">Fisio-Stetic</span>
+              <span
+                className="ml-1 inline-block whitespace-nowrap text-[1.2em] leading-none tracking-wide text-[#C9A227] drop-shadow-[0_1px_1px_rgba(74,47,59,0.15)] sm:text-[1.35em] dark:text-[#E6C968]"
+                style={{ fontFamily: '"Brush Script MT", "Segoe Script", "Bradley Hand", cursive', fontWeight: 400 }}
+              >
+                WO Fisio-Stetic
+              </span>
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-plum-500 dark:text-cream-200/70">
               Conoce los servicios de {nombreNegocio} y consúltanos por WhatsApp para agendar o recibir más información.
@@ -158,12 +164,12 @@ export default function Servicios() {
         </div>
       )}
 
-      {!cargando && !error && filtrados.length > 0 && (
+            {!cargando && !error && filtrados.length > 0 && (
         <section className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtrados.map((s) => {
             const img = s.imagen ? imagenProductoUrl(s.imagen) : '';
             return (
-              <article key={s.id} className="card-soft group overflow-hidden transition hover:-translate-y-1">
+              <article key={s.id} className="card-soft group flex h-full flex-col overflow-hidden transition hover:-translate-y-1">
                 <div className="relative aspect-[4/3] overflow-hidden bg-cream-100 dark:bg-plum-800/60">
                   {img ? (
                     <img src={img} alt={s.nombre} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy" />
@@ -178,24 +184,50 @@ export default function Servicios() {
                     </span>
                   ) : null}
                 </div>
-                <div className="p-5">
+                <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-display text-xl font-semibold text-plum-800 dark:text-cream-50">{s.nombre}</h3>
                   {s.descripcion ? (
                     <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-plum-500 dark:text-cream-200/70">{s.descripcion}</p>
                   ) : null}
                   <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-plum-500 dark:text-cream-200/70">
-                    {s.duracion_min ? <span className="rounded-full bg-cream-100 px-2.5 py-1 dark:bg-plum-800">⏱ {s.duracion_min} min</span> : null}
-                    <span className="rounded-full bg-cream-100 px-2.5 py-1 font-semibold text-blush-600 dark:bg-plum-800 dark:text-blush-300">
-                      {Number(s.precio_desde) === 1 ? 'Desde ' : ''}{formatearUSD(s.precio || 0)}
-                    </span>
+                    {s.duracion_min ? <span className="rounded-full bg-cream-100 px-2.5 py-1 dark:bg-plum-800">{s.duracion_min} min</span> : null}
+                    <span className="rounded-full bg-sage-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-sage-500 dark:bg-sage-500/15 dark:text-emerald-300">Disponible</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => consultar(s)}
-                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blush-500 to-blush-400 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blush-500/25 transition hover:-translate-y-0.5 hover:shadow-blush-500/35"
-                  >
-                    <span>Consultar por WhatsApp</span>
-                  </button>
+
+                  <div className="mt-auto flex items-end justify-between gap-2 border-t border-cream-200/80 pt-4 dark:border-plum-700/70">
+                    <div>
+                      <span className="font-display text-xl font-semibold text-plum-800 dark:text-cream-50">
+                        {Number(s.precio_desde) === 1 ? 'Desde ' : ''}{formatearUSD(s.precio || 0)}
+                      </span>
+                    </div>
+                    <div className="flex gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => consultar(s)}
+                        className="rounded-full border border-cream-200 bg-white/80 px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-plum-600 transition hover:border-blush-300 hover:text-blush-600 dark:border-plum-700 dark:bg-plum-900/50 dark:text-cream-100 dark:hover:border-blush-400/60 dark:hover:text-blush-300"
+                        title="Consultar por WhatsApp"
+                      >
+                        Consultar
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => agregarAlCarrito({
+                          id: `s_${s.id}`,
+                          tipo: 'servicio',
+                          servicio_id: s.id,
+                          nombre: s.nombre,
+                          precio: Number(s.precio || 0),
+                          imagen: s.imagen || null,
+                          duracion_min: s.duracion_min || null,
+                          descripcion: s.descripcion || '',
+                        }, 1)}
+                        className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-blush-500 to-blush-400 px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-white shadow-md shadow-blush-500/25 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blush-500/35"
+                        title="Añadir al carrito"
+                      >
+                        Añadir
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </article>
             );

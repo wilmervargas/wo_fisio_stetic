@@ -85,15 +85,21 @@ export default function CarritoDrawer({ abierto, onCerrar, onPagar, modoVenta = 
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold text-plum-800 dark:text-cream-50">{item.nombre}</p>
                           <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-plum-400 dark:text-cream-200/55">
-                            {item.color && item.color !== 'Sin color' && (
-                              <span
-                                className="inline-block h-2.5 w-2.5 rounded-full ring-1 ring-plum-300/40 dark:ring-cream-200/30"
-                                style={{ background: item.color_hex || '#cbb4bd' }}
-                                title={item.color}
-                                aria-label={`Color ${item.color}`}
-                              />
+                            {item.tipo === 'servicio' ? (
+                              <span>Servicio{item.duracion_min ? ` · ${item.duracion_min} min` : ''}</span>
+                            ) : (
+                              <>
+                                {item.color && item.color !== 'Sin color' && (
+                                  <span
+                                    className="inline-block h-2.5 w-2.5 rounded-full ring-1 ring-plum-300/40 dark:ring-cream-200/30"
+                                    style={{ background: item.color_hex || '#cbb4bd' }}
+                                    title={item.color}
+                                    aria-label={`Color ${item.color}`}
+                                  />
+                                )}
+                                {item.talla && item.talla !== 'Sin talla' ? <span>Talla {item.talla}</span> : (!item.color || item.color === 'Sin color' ? <span>Producto</span> : null)}
+                              </>
                             )}
-                            {item.talla && item.talla !== 'Sin talla' ? <span>Talla {item.talla}</span> : (!item.color || item.color === 'Sin color' ? <span>Producto</span> : null)}
                           </p>
                         </div>
                         <button

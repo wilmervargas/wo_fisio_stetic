@@ -131,12 +131,33 @@ function DatosPagoEmpresa({ empresa, formaPago }) {
   );
 }
 
+const SLOTS = [];
+for (let h = 8; h <= 17; h++) {
+  for (const m of [0, 30]) {
+    if (h === 17 && m > 0) continue;
+    const hh = String(h).padStart(2, '0');
+    const mm = String(m).padStart(2, '0');
+    SLOTS.push(`${hh}:${mm}`);
+  }
+}
+function formatearHoraAmPm(hora) {
+  if (!hora) return '';
+  const [h, m] = String(hora).split(':');
+  let hh = Number(h);
+  const suf = hh >= 12 ? 'PM' : 'AM';
+  hh = hh % 12 || 12;
+  return `${hh}:${m} ${suf}`;
+}
+
 export default function ModalCheckout({ abierto, onCerrar, onVerPedidos, modoVenta = false, clienteVenta = null }) {
   const { carrito, totalPrecio, vaciarCarrito } = useCarrito();
   const { lista: tasasLista, tasaActual } = useTasas();
   const { cliente: clienteSesion } = useAuth();
   const empresa = useEmpresa();
   const cliente = modoVenta ? clienteVenta : clienteSesion;
+  const soloServicios = carrito.length > 0 && carrito.every((i) => i.tipo === 'servicio');
+  const tieneServicios = carrito.some((i) => i.tipo === 'servicio');
+  const carritoMixto = tieneServicios && !soloServicios;
   const tasaCobroSeleccionada = useMemo(() => {
     const id = String(tasaActual?.id || 'EUR').toUpperCase();
     return tasasLista.find((t) => t.id === id) || tasasLista.find((t) => t.id === 'EUR') || null;
@@ -165,7 +186,11 @@ export default function ModalCheckout({ abierto, onCerrar, onVerPedidos, modoVen
     fecha_pago: new Date().toISOString().slice(0, 10),
     notas_pago: '',
     tipo_persona: 'natural',
+    fecha_cita: '',
+    hora_cita: '',
   });
+  const [ocupadas, setOcupadas] = useState([]);
+  const [cargandoHoras, setCargandoHoras] = useState(false);
 
   useEffect(() => {
     if (!abierto) return;
@@ -187,11 +212,23 @@ export default function ModalCheckout({ abierto, onCerrar, onVerPedidos, modoVen
       fecha_pago: new Date().toISOString().slice(0, 10),
       notas_pago: '',
       tipo_persona: 'natural',
+      fecha_cita: '',
+      hora_cita: '',
     });
   }, [abierto, cliente, modoVenta]);
 
   useEffect(() => {
     if (!abierto || !carrito.length) return;
+    if (carritoMixto) {
+      setCotizacion(null);
+      setError('No puedes mezclar productos y servicios en el mismo pedido. Finaliza uno por separado.');
+      return;
+    }
+    if (soloServicios) {
+      setCotizacion(null);
+      setCotizando(false);
+      return;
+    }
     if (modoVenta && !clienteVenta?.id) {
       setCotizacion(null);
       setError('Selecciona un cliente para continuar con la venta.');
@@ -208,7 +245,25 @@ export default function ModalCheckout({ abierto, onCerrar, onVerPedidos, modoVen
       setCotizando(false);
     })();
     return () => { activo = false; };
-  }, [abierto, carrito, modoVenta, clienteVenta?.id]);
+  }, [abierto, carrito, modoVenta, clienteVenta?.id, carritoMixto, soloServicios]);
+
+  useEffect(() => {
+    let vivo = true;
+    if (!abierto || !soloServicios || !form.fecha_cita) { setOcupadas([]); return () => { vivo = false; }; }
+    (async () => {
+      setCargandoHoras(true);
+      try {
+        const res = await api.get('citas/disponibilidad', `fecha=${encodeURIComponent(form.fecha_cita)}`);
+        if (!vivo) return;
+        setOcupadas(res?.success && Array.isArray(res.datos?.ocupadas) ? res.datos.ocupadas : []);
+      } catch {
+        if (vivo) setOcupadas([]);
+      } finally {
+        if (vivo) setCargandoHoras(false);
+      }
+    })();
+    return () => { vivo = false; };
+  }, [abierto, soloServicios, form.fecha_cita]);
 
   const totalBruto = Number(cotizacion?.total ?? totalPrecio ?? 0);
   const giftcardPct = (Number(cliente?.tiene_giftcard) === 1) ? Math.max(0, Math.min(100, Number(cliente?.descuento_giftcard || 0))) : 0;
@@ -227,6 +282,13 @@ export default function ModalCheckout({ abierto, onCerrar, onVerPedidos, modoVen
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
   const puedeSeguir = () => {
+    if (soloServicios) {
+      if (!String(form.telefono || cliente?.telefono || '').trim()) return 'Indica un telefono de contacto.';
+      if (!String(form.fecha_cita || '').trim()) return 'Selecciona la fecha de la cita.';
+      if (!String(form.hora_cita || '').trim()) return 'Selecciona la hora de la cita.';
+      if (ocupadas.includes(form.hora_cita)) return 'Ese horario ya está ocupado. Selecciona otra hora.';
+      return '';
+    }
     if (requiereDireccion && !form.direccion_envio.trim()) return 'Indica la direccion o referencia de entrega.';
     if (!form.telefono.trim()) return 'Indica un telefono de contacto.';
     return '';
@@ -281,6 +343,48 @@ export default function ModalCheckout({ abierto, onCerrar, onVerPedidos, modoVen
   const confirmar = async (e) => {
     e.preventDefault();
     setError('');
+    if (carritoMixto) return setError('No puedes mezclar productos y servicios en el mismo pedido. Finaliza uno por separado.');
+    if (!carrito.length) return setError('El carrito esta vacio.');
+
+    if (soloServicios) {
+      const nombre = String(cliente?.nombre || cliente?.nombres || form.titular || '').trim();
+      const telefono = String(form.telefono || cliente?.telefono || '').trim();
+      const email = String(form.correo || cliente?.email || '').trim();
+      if (!nombre) return setError('Indica tu nombre para agendar el servicio.');
+      if (!telefono) return setError('Indica un telefono de contacto.');
+      if (!form.fecha_cita) return setError('Selecciona la fecha de la cita.');
+      if (!form.hora_cita) return setError('Selecciona la hora de la cita.');
+      if (ocupadas.includes(form.hora_cita)) return setError('Ese horario ya está ocupado. Selecciona otra hora.');
+      setEnviando(true);
+      try {
+        const nombresServicios = carrito.map((i) => i.nombre).filter(Boolean);
+        const servicioId = carrito.length === 1 ? (carrito[0].servicio_id || Number(String(carrito[0].id).replace(/^s_/, ''))) : (carrito[0].servicio_id || Number(String(carrito[0].id).replace(/^s_/, '')));
+        const duracionMin = carrito.reduce((acc, it) => acc + Math.max(30, Number(it.duracion_min || 30)), 0) || 30;
+        const payload = {
+          nombre_cliente: nombre,
+          telefono,
+          email,
+          servicio_id: servicioId || null,
+          duracion_min: duracionMin,
+          fecha: form.fecha_cita,
+          hora: form.hora_cita,
+          notas: [form.notas, nombresServicios.length ? `Servicios: ${nombresServicios.join(', ')}` : ''].filter(Boolean).join(' | '),
+        };
+        const res = await api.post('citas/solicitar', payload);
+        if (!res?.success) {
+          setEnviando(false);
+          return setError(res?.error || 'No se pudo agendar la cita del servicio.');
+        }
+        setEnviando(false);
+        setExito({ numero_pedido: `CITA-${form.fecha_cita.replace(/-/g, '')}`, total, tipo_entrega: 'Cita agendada', tipo_pago: 'servicio', es_cita: true, cita: res.datos?.cita || res.datos, fecha_cita: form.fecha_cita, hora_cita: form.hora_cita });
+        vaciarCarrito();
+        return;
+      } catch (err) {
+        setEnviando(false);
+        return setError(err?.message || 'No se pudo agendar la cita.');
+      }
+    }
+
     if (modoVenta && !clienteVenta?.id) {
       setPaso(1);
       return setError('Selecciona un cliente para registrar la venta.');
@@ -373,18 +477,21 @@ export default function ModalCheckout({ abierto, onCerrar, onVerPedidos, modoVen
           {exito ? (
             <div className="space-y-4 text-center">
               <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-3xl">OK</div>
-              <p className="text-lg font-semibold text-plum-800 dark:text-cream-50">Pedido {exito.numero_pedido || `#${exito.id}`} creado</p>
+              <p className="text-lg font-semibold text-plum-800 dark:text-cream-50">{exito.es_cita ? 'Cita agendada' : `Pedido ${exito.numero_pedido || `#${exito.id}`} creado`}</p>
               <p className="text-sm text-plum-500 dark:text-cream-200/70">
-                {modoVenta
-                  ? 'Pedido registrado. Ve a Pedidos para procesarlo y luego confirmar la entrega.'
-                  : (String(exito.tipo_pago || '').toLowerCase() === 'credito'
-                    ? 'Tu pedido a crédito fue registrado. Puedes ver el detalle en Mis pedidos.'
-                    : 'Tu pago quedó registrado como pendiente de verificación. La tienda lo confirmará.')}
+                {exito.es_cita
+                  ? `Tu cita quedó registrada para el ${exito.fecha_cita || ''} a las ${formatearHoraAmPm(exito.hora_cita || '')}. Te contactaremos para confirmar.`
+                  : (modoVenta
+                    ? 'Pedido registrado. Ve a Pedidos para procesarlo y luego confirmar la entrega.'
+                    : (String(exito.tipo_pago || (esCredito ? 'credito' : 'contado')).toLowerCase() === 'credito'
+                      ? 'Tu pedido a crédito fue registrado. Puedes ver el detalle en Mis pedidos.'
+                      : 'Tu pago quedó registrado como pendiente de verificación. La tienda lo confirmará.'))}
               </p>
               <div className="rounded-2xl bg-cream-100/80 p-4 text-left text-sm dark:bg-plum-900/40">
                 <p><span className="text-plum-500">Total:</span> <b className="text-plum-800 dark:text-cream-50">{formatearUSD(exito.total)}</b></p>
-                <p><span className="text-plum-500">Entrega:</span> {exito.tipo_entrega || 'Local'}</p>
-                <p><span className="text-plum-500">Tipo:</span> {String(exito.tipo_pago || (esCredito ? 'credito' : 'contado')).toLowerCase() === 'credito' ? 'Crédito' : 'Contado'}</p>
+                <p><span className="text-plum-500">{exito.es_cita ? 'Tipo:' : 'Entrega:'}</span> {exito.tipo_entrega || 'Local'}</p>
+                {!exito.es_cita && <p><span className="text-plum-500">Tipo:</span> {String(exito.tipo_pago || (esCredito ? 'credito' : 'contado')).toLowerCase() === 'credito' ? 'Crédito' : 'Contado'}</p>}
+                {exito.es_cita && <p><span className="text-plum-500">Horario:</span> {exito.fecha_cita} {formatearHoraAmPm(exito.hora_cita || '')}</p>}
               </div>
               <div className="flex gap-2">
                 <button onClick={onCerrar} className="flex-1 rounded-full border border-cream-200 bg-white/80 px-4 py-3 text-xs font-bold uppercase tracking-wide text-plum-700 dark:border-plum-700 dark:bg-plum-900/40 dark:text-cream-100">Seguir viendo</button>
@@ -457,12 +564,35 @@ export default function ModalCheckout({ abierto, onCerrar, onVerPedidos, modoVen
 
                 {paso === 1 ? (
                   <>
-                    <select className={inputCls} value={form.tipo_entrega} onChange={(e) => set('tipo_entrega', e.target.value)}>
-                      {TIPOS_ENTREGA.map((t) => <option key={t} value={t}>{t}</option>)}
-                    </select>
-                    <input className={inputCls} placeholder={requiereDireccion ? 'Direccion / referencia de entrega *' : 'Direccion / referencia (opcional)'} value={form.direccion_envio} onChange={(e) => set('direccion_envio', e.target.value)} />
-                    <input className={inputCls} placeholder="Telefono de contacto *" value={form.telefono} onChange={(e) => set('telefono', e.target.value)} />
-                    <textarea className={inputCls} rows={3} placeholder="Notas para la tienda (opcional)" value={form.notas} onChange={(e) => set('notas', e.target.value)} />
+                    {soloServicios && (
+                      <div className="rounded-2xl border border-blush-200/70 bg-blush-50/50 p-3 space-y-3 dark:border-blush-500/20 dark:bg-blush-500/10">
+                        <p className="text-[11px] font-bold uppercase tracking-wide text-blush-700 dark:text-blush-300">Agenda del servicio</p>
+                        <input className={inputCls} placeholder="Nombre y apellido *" value={form.titular} onChange={(e) => set('titular', e.target.value)} />
+                        <input className={inputCls} placeholder="Teléfono de contacto *" value={form.telefono} onChange={(e) => set('telefono', e.target.value)} />
+                        <input className={inputCls} type="email" placeholder="Correo (opcional)" value={form.correo} onChange={(e) => set('correo', e.target.value)} />
+                        <div className="grid grid-cols-2 gap-2">
+                          <input className={inputCls} type="date" value={form.fecha_cita} onChange={(e) => setForm((f)=>({ ...f, fecha_cita: e.target.value, hora_cita: '' }))} />
+                          <select className={inputCls} value={form.hora_cita} onChange={(e) => set('hora_cita', e.target.value)}>
+                            <option value="">{cargandoHoras ? 'Cargando...' : 'Hora *'}</option>
+                            {SLOTS.map((slot) => {
+                              const ocupada = ocupadas.includes(slot);
+                              return <option key={slot} value={slot} disabled={ocupada}>{formatearHoraAmPm(slot)}{ocupada ? ' (Ocupado)' : ''}</option>;
+                            })}
+                          </select>
+                        </div>
+                        <p className="text-[11px] text-plum-500 dark:text-cream-200/70">Los horarios ocupados se bloquean automáticamente.</p>
+                      </div>
+                    )}
+                    {!soloServicios && (
+                      <>
+                        <select className={inputCls} value={form.tipo_entrega} onChange={(e) => set('tipo_entrega', e.target.value)}>
+                          {TIPOS_ENTREGA.map((t) => <option key={t} value={t}>{t}</option>)}
+                        </select>
+                        <input className={inputCls} placeholder={requiereDireccion ? 'Direccion / referencia de entrega *' : 'Direccion / referencia (opcional)'} value={form.direccion_envio} onChange={(e) => set('direccion_envio', e.target.value)} />
+                        <input className={inputCls} placeholder="Telefono de contacto *" value={form.telefono} onChange={(e) => set('telefono', e.target.value)} />
+                      </>
+                    )}
+                    <textarea className={inputCls} rows={3} placeholder={soloServicios ? 'Notas para tu cita (opcional)' : 'Notas para la tienda (opcional)'} value={form.notas} onChange={(e) => set('notas', e.target.value)} />
 
                     {(puedeCredito && !modoVenta) && (
                       <div className="rounded-2xl border border-cream-200/80 bg-cream-50/70 p-3 space-y-2 dark:border-plum-700 dark:bg-plum-900/30">
@@ -480,7 +610,9 @@ export default function ModalCheckout({ abierto, onCerrar, onVerPedidos, modoVen
                     )}
 
 
-                    <button type="button" onClick={continuarDesdeEntrega} className="w-full rounded-full bg-gradient-to-r from-blush-500 to-blush-400 px-4 py-3 text-xs font-bold uppercase tracking-wide text-white shadow-md">{modoVenta ? 'Continuar' : (esCredito ? 'Continuar' : 'Continuar al pago')}</button>
+                    <button type="button" onClick={soloServicios ? confirmar : continuarDesdeEntrega} disabled={enviando || cotizando} className="w-full rounded-full bg-gradient-to-r from-blush-500 to-blush-400 px-4 py-3 text-xs font-bold uppercase tracking-wide text-white shadow-md disabled:opacity-60">
+                      {soloServicios ? (enviando ? 'Agendando...' : 'Agendar cita') : (modoVenta ? 'Continuar' : (esCredito ? 'Continuar' : 'Continuar al pago'))}
+                    </button>
                   </>
                 ) : (
                   esCredito ? (

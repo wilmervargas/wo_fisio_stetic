@@ -216,20 +216,24 @@ export default function Tienda({ modoVenta = false, clienteVenta = null, onClien
         </section>
       )}
       {/* Hero con bienvenida y buscador */}
-      <section className="animate-rise relative overflow-hidden rounded-[2rem] border border-cream-200/80 bg-gradient-to-br from-cream-50 via-peach-100/70 to-lavender-100/80 p-6 shadow-[0_30px_70px_-45px_rgba(74,47,59,0.6)] sm:p-10 dark:border-plum-700/70 dark:from-plum-800 dark:via-plum-800/90 dark:to-plum-700/80">
+      <section className="animate-rise relative overflow-hidden rounded-[2rem] border border-cream-200/80 bg-gradient-to-br from-cream-50 via-peach-100/70 to-lavender-100/80 p-5 shadow-[0_30px_70px_-45px_rgba(74,47,59,0.6)] sm:p-8 dark:border-plum-700/70 dark:from-plum-800 dark:via-plum-800/90 dark:to-plum-700/80">
         <HeroMediaCarousel slides={heroMedia} />
         <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-blush-300/30 blur-2xl dark:bg-blush-500/10" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-lavender-200/60 blur-3xl dark:bg-plum-600/20" />
 
         <div className="relative grid gap-7 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <div className="lg:pl-8">
+          <div className="lg:pl-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-blush-300/60 bg-white/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-blush-600 dark:border-blush-400/30 dark:bg-plum-900/40 dark:text-blush-300">
               ✨ Catálogo 2026
             </span>
             <h1 className="mt-4 font-display text-2xl font-semibold leading-tight text-plum-800 sm:text-3xl lg:text-4xl dark:text-cream-50">
               Bienvenida a{' '}
-              <span className="font-black tracking-tight text-blush-600 dark:text-blush-300">WO</span>
-              <span className="ml-1 font-semibold italic tracking-wide text-plum-700 dark:text-cream-100">Fisio-Stetic</span>
+              <span
+                className="ml-1 inline-block whitespace-nowrap text-[1.2em] leading-none tracking-wide text-[#C9A227] drop-shadow-[0_1px_1px_rgba(74,47,59,0.15)] sm:text-[1.35em] dark:text-[#E6C968]"
+                style={{ fontFamily: '"Brush Script MT", "Segoe Script", "Bradley Hand", cursive', fontWeight: 400 }}
+              >
+                WO Fisio-Stetic
+              </span>
             </h1>
                         <p className="mt-3 max-w-xl text-sm leading-relaxed text-plum-500 dark:text-cream-200/70">
               Encuentra tu favorito, elige color y talla, y agrégalo al carrito.

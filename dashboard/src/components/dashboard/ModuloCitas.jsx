@@ -19,6 +19,16 @@ const ESTADOS = [
   { value: 'no_asistio', label: 'No asistió', cls: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200' },
 ];
 
+const SLOTS = [];
+for (let h = 8; h <= 17; h++) {
+  for (const m of [0, 30]) {
+    if (h === 17 && m > 0) continue;
+    const hh = String(h).padStart(2, '0');
+    const mm = String(m).padStart(2, '0');
+    SLOTS.push(`${hh}:${mm}`);
+  }
+}
+
 const estadoInfo = (v) => ESTADOS.find((e) => e.value === v) || { label: v || '—', cls: 'bg-slate-100 text-slate-600' };
 
 const formVacio = () => ({
@@ -60,6 +70,7 @@ export default function ModuloCitas() {
   const [editando, setEditando] = useState(null);
   const [form, setForm] = useState(formVacio());
   const [guardando, setGuardando] = useState(false);
+  const [ocupadas, setOcupadas] = useState([]);
   const qDebounced = useDebounce(filtros.q);
 
   const cargar = useCallback(async () => {
@@ -80,6 +91,19 @@ export default function ModuloCitas() {
   }, [qDebounced, filtros.estado, filtros.desde, filtros.hasta, toast]);
 
   useEffect(() => { cargar(); }, [cargar]);
+
+  useEffect(() => {
+    let vivo = true;
+    if (!modalAbierto || !form.fecha) { setOcupadas([]); return () => { vivo = false; }; }
+    (async () => {
+      const params = new URLSearchParams({ fecha: form.fecha });
+      if (editando?.id) params.append('ignorar_id', String(editando.id));
+      const res = await api.get('citas/disponibilidad', params.toString());
+      if (!vivo) return;
+      setOcupadas(res?.success && Array.isArray(res.datos?.ocupadas) ? res.datos.ocupadas : []);
+    })();
+    return () => { vivo = false; };
+  }, [modalAbierto, form.fecha, editando?.id]);
 
   const abrirCrear = () => { setEditando(null); setForm(formVacio()); setModalAbierto(true); };
   const abrirEditar = (c) => {
@@ -222,10 +246,16 @@ export default function ModuloCitas() {
                 </Select>
               </Campo>
               <Campo label="Fecha" required>
-                <Input type="date" required value={form.fecha} onChange={(e) => setForm({ ...form, fecha: e.target.value })} />
+                <Input type="date" required value={form.fecha} onChange={(e) => setForm({ ...form, fecha: e.target.value, hora: '' })} />
               </Campo>
-              <Campo label="Hora" required hint="Lun-Sáb 8:00 AM a 5:00 PM. Domingos previa cita.">
-                <Input type="time" required min="08:00" max="17:00" value={form.hora} onChange={(e) => setForm({ ...form, hora: e.target.value })} />
+              <Campo label="Hora" required hint="Lun-Sáb 8:00 AM a 5:00 PM. Domingos previa cita. Horarios ocupados bloqueados.">
+                <Select required value={form.hora} onChange={(e) => setForm({ ...form, hora: e.target.value })}>
+                  <option value="">Selecciona una hora</option>
+                  {SLOTS.map((slot) => {
+                    const ocupada = ocupadas.includes(slot) && slot !== form.hora;
+                    return <option key={slot} value={slot} disabled={ocupada}>{formatearHora(slot)}{ocupada ? ' (Ocupado)' : ''}</option>;
+                  })}
+                </Select>
               </Campo>
               <Campo label="Duración (min)" hint="Opcional">
                 <Input type="number" min="0" value={form.duracion_min} onChange={(e) => setForm({ ...form, duracion_min: e.target.value })} />
