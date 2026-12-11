@@ -189,7 +189,7 @@ class ClienteAuthController
             if (!$destinos) return;
 
             $lineas = [
-                "*Mia's Store*",
+                "*WO-Fisio-Stetic*",
                 '',
                 'Nuevo cliente registrado en la web:',
                 "- Nombre: {$nombre}",
@@ -255,7 +255,7 @@ class ClienteAuthController
             $destino = 'tel:' . $telNorm;
             ClienteAuth::guardarCodigoRecuperacion($destino, (string) ($usuario['full_name'] ?? ''), $codigo);
 
-            $mensaje = "Mia's Store: tu código de recuperación es {$codigo}. Vence en 15 minutos. Si no lo solicitaste, ignora este mensaje.";
+            $mensaje = "WO-Fisio-Stetic: tu código de recuperación es {$codigo}. Vence en 15 minutos. Si no lo solicitaste, ignora este mensaje.";
             $envio = $this->enviarWhatsApp($telefono, $mensaje);
 
             // Log respaldo

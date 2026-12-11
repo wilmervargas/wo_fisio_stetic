@@ -219,7 +219,7 @@ export default function Tienda({ modoVenta = false, clienteVenta = null, onClien
             </span>
             <h1 className="mt-4 font-display text-3xl font-semibold leading-tight text-plum-800 sm:text-4xl lg:text-5xl dark:text-cream-50">
               Bienvenida a{' '}
-              <span className="text-blush-600 dark:text-blush-300">Mia&apos;s Store</span>
+              <span className="text-blush-600 dark:text-blush-300">WO-Fisio-Stetic</span>
             </h1>
                         <p className="mt-3 max-w-xl text-sm leading-relaxed text-plum-500 dark:text-cream-200/70">
               Encuentra tu favorito, elige color y talla, y agrégalo al carrito.

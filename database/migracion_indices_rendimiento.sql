@@ -1,4 +1,4 @@
--- Indices de rendimiento para Mia's Store.
+-- Indices de rendimiento para WO-Fisio-Stetic.
 -- Idempotente: se puede ejecutar varias veces (MariaDB >= 10.1).
 -- Uso: mysql -u root mias_store -e "source database/migracion_indices_rendimiento.sql"
 

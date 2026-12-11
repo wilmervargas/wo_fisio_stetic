@@ -1,5 +1,5 @@
 -- ============================================================
---  MIA'S STORE - Migracion V2
+--  WO-FISIO-STETIC - Migracion V2
 --  Pasa el inventario plano de productos.stock a:
 --    almacenes -> ubicaciones -> inventario -> movimientos
 --  Agrega modelo / color / talla / SKU base y SKU por almacen.

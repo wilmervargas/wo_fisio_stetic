@@ -1,5 +1,5 @@
 <?php
-// routes/api.php  ->  Router central de la API Mia's Store
+// routes/api.php  ->  Router central de la API WO-Fisio-Stetic
 // Recibe $url y $metodo definidos en index.php
 declare(strict_types=1);
 

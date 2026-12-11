@@ -1,4 +1,4 @@
-RUTINA WHATSAPP WEB (Mia's Store)
+RUTINA WHATSAPP WEB (WO-Fisio-Stetic)
 =================================
 
 Se incorporó la rutina de WhatsApp Web basada en Baileys (servicio Node) y su integración:

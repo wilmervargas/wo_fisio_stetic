@@ -62,17 +62,17 @@ export default function Header({ vista = 'tienda', onCambiarVista, modoVenta = f
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-cream-200/80 bg-cream-50/80 backdrop-blur-xl transition-colors duration-300 dark:border-plum-700/70 dark:bg-plum-900/80">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <button onClick={() => onCambiarVista?.('tienda')} className="flex min-w-0 items-center gap-3 text-left">
             {logo ? (
-              <img src={logo} alt={nombre} onError={() => setLogoError(true)} className="h-11 w-11 shrink-0 rounded-2xl object-contain ring-1 ring-cream-200/80 dark:ring-plum-700/70" />
+              <img src={logo} alt={nombre} onError={() => setLogoError(true)} className="h-[8.25rem] w-[8.25rem] shrink-0 rounded-2xl object-contain ring-1 ring-cream-200/80 dark:ring-plum-700/70" />
             ) : (
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-blush-400 to-blush-600 text-base font-bold text-white shadow-lg shadow-blush-500/25">
+              <span className="grid h-[8.25rem] w-[8.25rem] shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-blush-400 to-blush-600 text-5xl font-bold text-white shadow-lg shadow-blush-500/25">
                 {nombre.charAt(0).toUpperCase()}
               </span>
             )}
             <div className="min-w-0">
-              <span className="block truncate font-display text-xl font-semibold tracking-tight text-plum-800 dark:text-cream-50">
+              <span className="block truncate font-display text-2xl font-semibold tracking-tight text-plum-800 dark:text-cream-50">
                 {nombre}
               </span>
               <span className="hidden text-[10px] font-semibold uppercase tracking-[0.22em] text-blush-500 sm:block dark:text-blush-300">

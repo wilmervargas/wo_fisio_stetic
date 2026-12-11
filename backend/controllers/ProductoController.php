@@ -77,7 +77,7 @@ class ProductoController
             $nuevoId = Producto::crear($datos);
             responder(true, [
                 'id'      => $nuevoId,
-                'mensaje' => "Producto registrado exitosamente en el catálogo Mia's Store",
+                'mensaje' => "Producto registrado exitosamente en el catálogo WO-Fisio-Stetic",
             ], 201);
         } catch (Throwable $e) {
             responder(false, $e->getMessage(), 500);

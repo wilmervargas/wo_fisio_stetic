@@ -15,7 +15,7 @@ class Mailer
         $user = (string) ($cfg['username'] ?? '');
         $pass = (string) ($cfg['password'] ?? '');
         $fromEmail = (string) ($cfg['from_email'] ?? $user);
-        $fromName = (string) ($cfg['from_name'] ?? "Mia's Store");
+        $fromName = (string) ($cfg['from_name'] ?? "WO-Fisio-Stetic");
         $timeout = (int) ($cfg['timeout'] ?? 20);
 
         $socketHost = ($secure === 'ssl') ? "ssl://{$host}" : $host;

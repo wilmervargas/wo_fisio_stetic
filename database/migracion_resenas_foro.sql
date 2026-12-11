@@ -1,5 +1,5 @@
 ﻿-- ============================================================
--- Mia's Store - Reseñas, calificaciones y foro por producto
+-- WO-Fisio-Stetic - Reseñas, calificaciones y foro por producto
 -- Inspirado en TripAdvisor: puntuación de 5 estrellas + discusiones
 -- (preguntas/recomendaciones/respuestas) por producto.
 -- Idempotente.

@@ -161,14 +161,14 @@ class ResenaProducto
         return self::obtener($db, $id);
     }
 
-    public static function responder(int $id, string $respuesta, string $nombre = 'Mia\'s Store'): array
+    public static function responder(int $id, string $respuesta, string $nombre = 'WO-Fisio-Stetic'): array
     {
         $db = Database::conectar();
         self::asegurarTabla($db);
         $respuesta = trim($respuesta);
         if ($respuesta === '') throw new RuntimeException('La respuesta no puede estar vacía.');
         $stmt = $db->prepare("UPDATE producto_resenas SET respuesta = :r, respuesta_nombre = :n, respuesta_at = NOW() WHERE id = :id AND idestatus = 1");
-        $stmt->execute([':r' => $respuesta, ':n' => mb_substr(trim($nombre) ?: "Mia's Store", 0, 120), ':id' => $id]);
+        $stmt->execute([':r' => $respuesta, ':n' => mb_substr(trim($nombre) ?: "WO-Fisio-Stetic", 0, 120), ':id' => $id]);
         if ($stmt->rowCount() === 0) {
             // could be same content; verify exists
             $ex = $db->prepare('SELECT id FROM producto_resenas WHERE id = :id AND idestatus = 1');

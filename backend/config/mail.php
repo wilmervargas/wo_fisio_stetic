@@ -11,6 +11,6 @@ return [
     'username' => 'wilmere.vargas@gmail.com',
     'password' => '', // PON AQUÍ la contraseña de aplicación de 16 caracteres (NO tu clave normal)
     'from_email' => 'wilmere.vargas@gmail.com',
-    'from_name' => "Mia's Store",
+    'from_name' => "WO-Fisio-Stetic",
     'timeout' => 20,
 ];

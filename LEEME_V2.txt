@@ -1,5 +1,5 @@
 ========================================================
-  MIA'S STORE - VERSION 2 (inventario multialmacen)
+  WO-FISIO-STETIC - VERSION 2 (inventario multialmacen)
 ========================================================
 
 Esta version amplia el proyecto original (Clases 1-3) con:

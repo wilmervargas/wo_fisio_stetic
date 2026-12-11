@@ -1,5 +1,5 @@
 -- ============================================================
--- Mia's Store - Notificaciones para clientes web
+-- WO-Fisio-Stetic - Notificaciones para clientes web
 -- Crea la tabla usada para avisar en la tienda cuando el
 -- dashboard confirma un pago.
 -- Idempotente: puede ejecutarse varias veces.

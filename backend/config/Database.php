@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 /**
  * Conexion a MySQL (WAMP) mediante PDO.
- * Base de datos: mias_store
+ * Base de datos: wo_fisio_stetic
  * Usuario por defecto de WAMP: root  |  Contrasena: (vacia)
  */
 class Database
 {
     private static string $host    = 'localhost';
-    private static string $db      = 'mias_store';
+    private static string $db      = 'wo_fisio_stetic';
     private static string $user    = 'root';
     private static string $pass    = '';
     private static string $charset = 'utf8mb4';
@@ -108,7 +108,7 @@ class Database
             http_response_code(500);
             echo json_encode([
                 'success' => false,
-                'error'   => 'Fallo de conexion a la base de datos Mias_Store: ' . $original->getMessage(),
+                'error'   => 'Fallo de conexion a la base de datos Wo_Fisio_Stetic: ' . $original->getMessage(),
             ], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
             exit;
         }

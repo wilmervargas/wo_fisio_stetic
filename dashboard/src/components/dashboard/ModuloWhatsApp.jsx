@@ -165,7 +165,7 @@ export default function ModuloWhatsApp() {
       <PageHeader
         icon="whatsapp"
         title="WhatsApp Web"
-        description="Rutina de conexión y envío mediante el servicio local ws/ (Baileys), integrada al backend PHP de Mia's Store."
+        description="Rutina de conexión y envío mediante el servicio local ws/ (Baileys), integrada al backend PHP de WO-Fisio-Stetic."
         actions={null}
       />
 

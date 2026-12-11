@@ -1,4 +1,4 @@
-# Inicia el servicio WhatsApp Web (Baileys) de Mia's Store
+# Inicia el servicio WhatsApp Web (Baileys) de WO-Fisio-Stetic
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location (Join-Path $root 'ws\server')
 if (!(Test-Path 'node_modules')) {

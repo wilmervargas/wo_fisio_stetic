@@ -28,7 +28,7 @@ const Login = () => {
     }).catch(() => {});
   }, []);
 
-  const nombreEmpresa = empresa?.nombre_comercial || empresa?.razon_social || "Mia's Store";
+  const nombreEmpresa = empresa?.nombre_comercial || empresa?.razon_social || "WO-Fisio-Stetic";
   const logoEmpresa = empresa?.logo_url || empresa?.logo || null;
 
   const enviar = async (e) => {

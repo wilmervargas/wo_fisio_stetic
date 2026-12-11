@@ -1,5 +1,5 @@
 ﻿-- ============================================================
--- Mia's Store - Esquema completo de base de datos
+-- WO-Fisio-Stetic - Esquema completo de base de datos
 -- Generado automáticamente para bootstrap/reparación
 -- ============================================================
 

@@ -1,5 +1,5 @@
 -- ============================================================
--- Mia's Store - Alineacion de tablas del backend (idempotente)
+-- WO-Fisio-Stetic - Alineacion de tablas del backend (idempotente)
 -- Base de datos: mias_store
 --
 -- Objetivo:

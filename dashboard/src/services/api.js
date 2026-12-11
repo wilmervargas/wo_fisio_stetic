@@ -1,4 +1,4 @@
-// Capa de red: unico punto de contacto con la API PHP de Mia's Store.
+// Capa de red: unico punto de contacto con la API PHP de WO-Fisio-Stetic.
 // Convencion: index.php?url=recurso
 const obtenerHostApi = () => {
   if (typeof window === 'undefined' || !window.location?.hostname) return 'localhost';

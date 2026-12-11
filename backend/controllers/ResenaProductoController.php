@@ -75,7 +75,7 @@ class ResenaProductoController
         if (!$usuario) responder(false, 'No autorizado.', 401);
         $d = $this->cuerpo();
         $respuesta = (string) ($d['respuesta'] ?? '');
-        $nombre = (string) ($usuario['full_name'] ?? ($usuario['nombre'] ?? "Mia's Store"));
+        $nombre = (string) ($usuario['full_name'] ?? ($usuario['nombre'] ?? "WO-Fisio-Stetic"));
         try {
             $item = ResenaProducto::responder($id, $respuesta, $nombre);
             responder(true, $item, 200);

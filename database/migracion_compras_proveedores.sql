@@ -1,5 +1,5 @@
 -- ============================================================
--- Mia's Store - Migración: Compras y Proveedores
+-- WO-Fisio-Stetic - Migración: Compras y Proveedores
 -- Ejecutar sobre BD existente. Idempotente en lo posible.
 -- ============================================================
 

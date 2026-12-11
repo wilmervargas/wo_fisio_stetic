@@ -1,5 +1,5 @@
 ﻿-- ============================================================
--- Mia's Store - Formas de pago en empresa + Testimonios (clientes satisfechos)
+-- WO-Fisio-Stetic - Formas de pago en empresa + Testimonios (clientes satisfechos)
 -- Idempotente (MariaDB).
 -- ============================================================
 

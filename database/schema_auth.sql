@@ -1,5 +1,5 @@
 ﻿-- ============================================================
--- Mia's Store - Esquema de autenticacion, roles y permisos
+-- WO-Fisio-Stetic - Esquema de autenticacion, roles y permisos
 -- Motor: MySQL 8.x / MariaDB
 -- Base de datos: mias_store
 --

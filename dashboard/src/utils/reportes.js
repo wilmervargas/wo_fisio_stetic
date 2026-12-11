@@ -77,7 +77,7 @@ async function cargarLogoBuffer(raw) {
   } catch { return null; }
 }
 
-function nombreEmpresa(e) { return e?.nombre_comercial || e?.razon_social || "Mia's Store"; }
+function nombreEmpresa(e) { return e?.nombre_comercial || e?.razon_social || "WO-Fisio-Stetic"; }
 function lineaFiltros(filtros = []) {
   if (!filtros.length) return 'Filtros: Sin filtros adicionales';
   return 'Filtros: ' + filtros.map((f) => `${f.label}: ${limpiar(f.value)}`).join('  ·  ');

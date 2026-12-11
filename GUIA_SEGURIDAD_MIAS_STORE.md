@@ -1,8 +1,8 @@
-# Guía de seguridad, roles y accesos — Mia's Store
+# Guía de seguridad, roles y accesos — WO-Fisio-Stetic
 
 Esta guía describe la implementación del inicio de sesión, los roles, la matriz de
 permisos, la protección de superusuarios y el centro de claves del panel
-administrativo de **Mia's Store**.
+administrativo de **WO-Fisio-Stetic**.
 
 La solución está construida con **PHP 8 + PDO + MySQL** y un frontend **React + Vite +
 Tailwind CSS**. No requiere Laravel ni frameworks pesados.

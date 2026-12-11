@@ -1,5 +1,5 @@
 <?php
-// index.php  ->  Front Controller de la API Mia's Store
+// index.php  ->  Front Controller de la API WO-Fisio-Stetic
 declare(strict_types=1);
 
 // ==============================================================

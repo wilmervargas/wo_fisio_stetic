@@ -1,5 +1,5 @@
 -- ============================================================
---  MIA'S STORE - Esquema limpio V2
+--  WO-FISIO-STETIC - Esquema limpio V2
 --  Instalacion nueva con:
 --    - costos y precios decimales
 --    - modelos, colores y tallas

@@ -199,7 +199,7 @@ class ClientePedidoController
             $empresa = Empresa::obtener();
             $nombreEmpresa = trim((string) ($empresa['nombre_comercial'] ?? ''));
             if ($nombreEmpresa === '') $nombreEmpresa = trim((string) ($empresa['razon_social'] ?? ''));
-            if ($nombreEmpresa === '') $nombreEmpresa = "Mia's Store";
+            if ($nombreEmpresa === '') $nombreEmpresa = "WO-Fisio-Stetic";
 
             $lineas = [
                 "*{$nombreEmpresa} - Nuevo pedido en la web*",
@@ -326,7 +326,7 @@ class ClientePedidoController
             $telCliente = trim((string) ($cliente['telefono'] ?? ''));
 
             $destinos = NotificacionPanel::telefonosDestinatariosStaff();
-            $mensaje = "Mia's Store: {$nombre}" . ($telCliente !== '' ? " ({$telCliente})" : '') . " está en proceso de compra en la tienda web (carrito/pago). Por favor actualiza/verifica.";
+            $mensaje = "WO-Fisio-Stetic: {$nombre}" . ($telCliente !== '' ? " ({$telCliente})" : '') . " está en proceso de compra en la tienda web (carrito/pago). Por favor actualiza/verifica.";
             foreach ($destinos as $tel) {
                 $this->enviarWhatsApp($tel, $mensaje);
             }
@@ -479,7 +479,7 @@ class ClientePedidoController
             $moneda = trim((string) ($info['moneda'] ?? 'USD'));
 
             $lineas = [
-                "*Mia's Store - Confirmacion de pago*",
+                "*WO-Fisio-Stetic - Confirmacion de pago*",
                 '',
                 'Un cliente envio una confirmacion de pago desde la web.',
                 '',

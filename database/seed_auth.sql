@@ -1,5 +1,5 @@
 -- ============================================================
--- Mia's Store - Datos iniciales de autenticacion y accesos
+-- WO-Fisio-Stetic - Datos iniciales de autenticacion y accesos
 -- Base de datos: mias_store
 --
 -- Ejecutar SIEMPRE despues de schema_auth.sql.

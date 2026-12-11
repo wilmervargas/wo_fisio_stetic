@@ -66,7 +66,7 @@ const ModalResetClave = ({ usuario, onClose }) => {
   const copiar = async () => {
     if (!resultado) return;
     const texto = [
-      "Mia's Store · Credenciales de acceso",
+      "WO-Fisio-Stetic · Credenciales de acceso",
       `Usuario: ${resultado.usuario.full_name}`,
       `Correo: ${resultado.usuario.email}`,
       `Contraseña: ${resultado.clave}`,
@@ -361,7 +361,7 @@ const TabCentroClaves = () => {
         <Card className="lg:col-span-2">
           <CardHeader
             title="Mi contraseña"
-            description="Cambia la clave con la que inicias sesión en Mia's Store."
+            description="Cambia la clave con la que inicias sesión en WO-Fisio-Stetic."
           />
           <CardBody>
             <form onSubmit={cambiarPropia} className="space-y-3.5">

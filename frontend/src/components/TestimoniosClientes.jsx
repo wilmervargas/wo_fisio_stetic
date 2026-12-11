@@ -156,7 +156,7 @@ export default function TestimoniosClientes() {
           </span>
           <h2 className="mt-3 font-display text-2xl font-semibold text-plum-800 dark:text-cream-50 sm:text-3xl">Clientes satisfechos</h2>
           <p className="mt-2 max-w-2xl text-sm text-plum-500 dark:text-cream-200/70">
-            Experiencias reales de quienes ya compraron en Mia&apos;s Store.
+            Experiencias reales de quienes ya compraron en WO-Fisio-Stetic.
           </p>
         </div>
         <div className="rounded-full bg-sage-500/10 px-3 py-1.5 text-[11px] font-semibold text-sage-500 dark:text-emerald-300">
