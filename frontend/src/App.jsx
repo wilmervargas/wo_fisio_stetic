@@ -9,6 +9,7 @@ import NotificacionVendedor from './components/NotificacionVendedor';
 import Tienda from './pages/Tienda';
 import Servicios from './pages/Servicios';
 import Citas from './pages/Citas';
+import Galeria from './pages/Galeria';
 import MisPedidos from './pages/MisPedidos';
 import VendedorPedidos from './pages/VendedorPedidos';
 import Clientes from './pages/Clientes';
@@ -40,6 +41,8 @@ function AppContent() {
     ? 'servicios'
     : vista === 'citas'
     ? 'citas'
+    : vista === 'galeria'
+    ? 'galeria'
     : vista === 'clientes' && esVendedor
     ? 'clientes'
     : vista === 'cuenta'
@@ -53,6 +56,7 @@ function AppContent() {
       {vistaReal === 'clientes' && <Clientes key={`cli-${cuentaTick}`} />}
       {vistaReal === 'servicios' && <Servicios />}
       {vistaReal === 'citas' && <Citas />}
+      {vistaReal === 'galeria' && <Galeria />}
       {vistaReal === 'tienda' && (
         <Tienda
           modoVenta={esVendedor && modoVenta}

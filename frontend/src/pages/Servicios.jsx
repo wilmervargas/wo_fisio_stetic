@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useState } from 'react';
+﻿import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useEmpresa, nombreEmpresa } from '../hooks/useEmpresa';
 import { api, imagenProductoUrl } from '../utils/api';
 import { formatearUSD } from '../utils/formato';
@@ -24,6 +24,8 @@ export default function Servicios() {
   const [busqueda, setBusqueda] = useState('');
   const [categoriaActiva, setCategoriaActiva] = useState('Todas');
   const [heroMedia, setHeroMedia] = useState([]);
+  const [aviso, setAviso] = useState('');
+  const avisoTimerRef = useRef(null);
 
   useEffect(() => {
     let vivo = true;
@@ -71,6 +73,18 @@ export default function Servicios() {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
+  const itemCarritoDeServicio = (s) => ({
+    id: `s_${s.id}`,
+    tipo: 'servicio',
+    servicio_id: s.id,
+    nombre: s.nombre,
+    precio: Number(s.precio || 0),
+    imagen: s.imagen || null,
+    duracion_min: s.duracion_min || null,
+    descripcion: s.descripcion || '',
+  });
+
+
   return (
     <div className="mx-auto max-w-7xl space-y-6 pb-10">
       <section className="animate-rise relative overflow-hidden rounded-[2rem] border border-cream-200/80 bg-gradient-to-br from-cream-50 via-peach-100/70 to-lavender-100/80 p-5 shadow-[0_30px_70px_-45px_rgba(74,47,59,0.6)] sm:p-8 dark:border-plum-700/70 dark:from-plum-800 dark:via-plum-800/90 dark:to-plum-700/80">
@@ -114,7 +128,7 @@ export default function Servicios() {
         </div>
       </section>
 
-      <section className="card-soft p-5">
+            <section className="card-soft p-5">
         <p className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.24em] text-plum-400 dark:text-cream-200/60">Categorías</p>
         <div className="flex flex-wrap gap-2">
           {categorias.map((cat) => {
@@ -164,7 +178,7 @@ export default function Servicios() {
         </div>
       )}
 
-            {!cargando && !error && filtrados.length > 0 && (
+      {!cargando && !error && filtrados.length > 0 && (
         <section className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtrados.map((s) => {
             const img = s.imagen ? imagenProductoUrl(s.imagen) : '';
@@ -211,19 +225,19 @@ export default function Servicios() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => agregarAlCarrito({
-                          id: `s_${s.id}`,
-                          tipo: 'servicio',
-                          servicio_id: s.id,
-                          nombre: s.nombre,
-                          precio: Number(s.precio || 0),
-                          imagen: s.imagen || null,
-                          duracion_min: s.duracion_min || null,
-                          descripcion: s.descripcion || '',
-                        }, 1)}
-                        className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-blush-500 to-blush-400 px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-white shadow-md shadow-blush-500/25 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blush-500/35"
+                        onClick={() => {
+                          agregarAlCarrito(itemCarritoDeServicio(s), 1);
+                          setAviso(`"${s.nombre}" añadido al carrito.`);
+                          window.clearTimeout(avisoTimerRef.current);
+                          avisoTimerRef.current = window.setTimeout(() => setAviso(''), 1800);
+                        }}
+                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blush-500 to-blush-400 px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-white shadow-md shadow-blush-500/25 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blush-500/35"
                         title="Añadir al carrito"
+                        aria-label={`Añadir ${s.nombre} al carrito`}
                       >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                        </svg>
                         Añadir
                       </button>
                     </div>
@@ -234,6 +248,12 @@ export default function Servicios() {
           })}
         </section>
       )}
+
+      {aviso ? (
+        <div className="pointer-events-none fixed bottom-5 left-1/2 z-30 -translate-x-1/2 rounded-full bg-plum-800 px-5 py-3 text-sm font-medium text-cream-50 shadow-lg dark:bg-cream-100 dark:text-plum-900">
+          {aviso}
+        </div>
+      ) : null}
       <TestimoniosClientes />
     </div>
   );

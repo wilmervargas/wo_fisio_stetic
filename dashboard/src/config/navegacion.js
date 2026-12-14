@@ -6,6 +6,7 @@ export const ACCESO_MODULO = {
   servicios: 'servicios.ver',
   citas: 'citas.ver',
   contenido: 'contenido.ver',
+  carrusel: 'contenido.ver',
   compras: ['compras.ver', 'proveedores.ver'],
   pedidos: ['pedidos.ver', 'clientes.ver'],
   deudas: ['pedidos.ver', 'clientes.ver'],
@@ -68,6 +69,7 @@ export const GRUPOS_MENU = [
     items: [
       { id: 'empresa', label: 'Empresa', icono: 'ajustes', hint: 'Datos fiscales, contacto y logo' },
       { id: 'contenido', label: 'Contenido web', icono: 'imagen', hint: 'Fotos y videos del carrusel principal' },
+      { id: 'carrusel', label: 'Galería', icono: 'imagen', hint: 'Imágenes de la sección Galería de la web' },
       { id: 'whatsapp', label: 'WhatsApp', icono: 'whatsapp', hint: 'Conexión y envío de mensajes' },
       { id: 'limpieza', label: 'Limpiar datos', icono: 'alerta', hint: 'Eliminar datos operativos y conservar catálogos base', soloSuperusuario: true },
     ],

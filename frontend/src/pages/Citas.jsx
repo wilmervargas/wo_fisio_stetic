@@ -114,10 +114,27 @@ export default function Citas() {
     [servicios, form.servicio_id]
   );
 
+  const esPasada = (cita) => {
+    const fecha = String(cita?.fecha || '').slice(0, 10);
+    const hora = String(cita?.hora || '00:00').slice(0, 5);
+    if (!fecha) return false;
+    const dt = new Date(`${fecha}T${hora}:00`);
+    if (Number.isNaN(dt.getTime())) return false;
+    return dt < new Date();
+  };
+
   const programadasPorFecha = useMemo(() => {
+    const ordenadas = [...programadas].sort((a, b) => {
+      const fa = String(a.fecha || '').slice(0, 10);
+      const fb = String(b.fecha || '').slice(0, 10);
+      if (fa !== fb) return fb.localeCompare(fa); // fechas: más nuevo al más viejo
+      const ha = String(a.hora || '00:00').slice(0, 5);
+      const hb = String(b.hora || '00:00').slice(0, 5);
+      return ha.localeCompare(hb); // horas: más temprano a más tarde
+    });;
     const map = new Map();
-    for (const c of programadas) {
-      const k = c.fecha;
+    for (const c of ordenadas) {
+      const k = String(c.fecha || '').slice(0, 10);
       if (!map.has(k)) map.set(k, []);
       map.get(k).push(c);
     }
@@ -338,18 +355,30 @@ export default function Citas() {
                   <span className="text-[11px] text-plum-400 dark:text-cream-200/60">{citasDia.length} {citasDia.length === 1 ? 'horario' : 'horarios'}</span>
                 </div>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                  {citasDia.map((c) => (
-                    <div key={c.id} className="flex items-center justify-between gap-3 rounded-xl border border-cream-200 bg-cream-50/70 px-3 py-2 dark:border-plum-700 dark:bg-plum-800/60">
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-plum-800 dark:text-cream-50">{formatearHoraAmPm(c.hora)}</p>
-                        <p className="truncate text-[11px] text-plum-500 dark:text-cream-200/70">{c.servicio_nombre || 'Cita'}</p>
-                        <p className="text-[10px] text-plum-400 dark:text-cream-200/60">{Number(c.duracion_min || 30)} min</p>
+                  {citasDia.map((c) => {
+                    const pasada = esPasada(c);
+                    const cancelada = c.estado === 'cancelada' || c.estado === 'no_asistio';
+                    const realizada = pasada && !cancelada;
+                    return (
+                      <div key={c.id} className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-2 ${realizada ? 'border-sage-200 bg-sage-500/5 dark:border-sage-500/20 dark:bg-sage-500/10' : 'border-cream-200 bg-cream-50/70 dark:border-plum-700 dark:bg-plum-800/60'}`}>
+                        <div className="min-w-0">
+                          <p className={`text-sm font-semibold ${realizada ? 'text-plum-700 dark:text-cream-100' : 'text-plum-800 dark:text-cream-50'}`}>{formatearHoraAmPm(c.hora)}</p>
+                          <p className="truncate text-[11px] text-plum-500 dark:text-cream-200/70">{c.servicio_nombre || 'Cita'}</p>
+                          <p className="text-[10px] text-plum-400 dark:text-cream-200/60">{Number(c.duracion_min || 30)} min</p>
+                        </div>
+                        <div className="flex shrink-0 flex-col items-end gap-1">
+                          <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${estadoCitaCls(c.estado)}`}>
+                            {estadoCitaLabel(c.estado)}
+                          </span>
+                          {realizada ? (
+                            <span className="rounded-full bg-sage-500/15 px-2 py-0.5 text-[10px] font-semibold text-sage-600 dark:bg-sage-500/20 dark:text-emerald-300">
+                              Cita realizada
+                            </span>
+                          ) : null}
+                        </div>
                       </div>
-                      <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${estadoCitaCls(c.estado)}`}>
-                        {estadoCitaLabel(c.estado)}
-                      </span>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             ))}

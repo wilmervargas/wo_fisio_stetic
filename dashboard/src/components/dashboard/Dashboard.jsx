@@ -11,6 +11,7 @@ const ModuloProductos = lazy(() => import('./ModuloProductos'));
 const ModuloServicios = lazy(() => import('./ModuloServicios'));
 const ModuloCitas = lazy(() => import('./ModuloCitas'));
 const ModuloContenidoWeb = lazy(() => import('./ModuloContenidoWeb'));
+const ModuloCarrusel = lazy(() => import('./ModuloCarrusel'));
 const ModuloCompras = lazy(() => import('./ModuloCompras'));
 const ModuloPedidos = lazy(() => import('./ModuloPedidos'));
 const ModuloDeudasCobros = lazy(() => import('./ModuloDeudasCobros'));
@@ -115,6 +116,12 @@ const MODULOS = {
     componente: ModuloContenidoWeb,
     titulo: 'Contenido web',
     descripcion: 'Gestiona las fotos y videos del carrusel principal de la web.',
+    grupo: 'Sistema',
+  },
+  carrusel: {
+    componente: ModuloCarrusel,
+    titulo: 'Galería',
+    descripcion: 'Gestiona las imágenes de la sección Galería de la web.',
     grupo: 'Sistema',
   },
   whatsapp: {

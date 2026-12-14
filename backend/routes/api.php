@@ -38,6 +38,7 @@ require_once __DIR__ . '/../controllers/TestimonioClienteController.php';
 require_once __DIR__ . '/../controllers/ServicioController.php';
 require_once __DIR__ . '/../controllers/CitaController.php';
 require_once __DIR__ . '/../controllers/HeroMediaController.php';
+require_once __DIR__ . '/../controllers/CarruselController.php';
 
 $ctrlProd  = new ProductoController();
 $ctrlCat   = new CategoriaController();
@@ -71,6 +72,7 @@ $ctrlTestimonio = new TestimonioClienteController();
 $ctrlServ = new ServicioController();
 $ctrlCita = new CitaController();
 $ctrlHeroMedia = new HeroMediaController();
+$ctrlCarrusel = new CarruselController();
 
 // ==============================================================
 // 0. AUTENTICACION Y CONTROL DE ACCESOS
@@ -231,6 +233,25 @@ if ($metodo === 'PUT' && preg_match('#^(?:api/)?hero-media/([0-9]+)$#', $url, $m
 }
 if ($metodo === 'DELETE' && preg_match('#^(?:api/)?hero-media/([0-9]+)$#', $url, $m)) {
     $ctrlHeroMedia->eliminar((int) $m[1]);
+    exit;
+}
+// ==============================================================
+// CARRUSEL / GALERIA (sección galería web)
+// ==============================================================
+if ($metodo === 'GET' && ($url === 'carrusel' || $url === 'api/carrusel')) {
+    $ctrlCarrusel->listar();
+    exit;
+}
+if ($metodo === 'POST' && ($url === 'carrusel' || $url === 'api/carrusel')) {
+    $ctrlCarrusel->crear();
+    exit;
+}
+if ($metodo === 'PUT' && preg_match('#^(?:api/)?carrusel/([0-9]+)$#', $url, $m)) {
+    $ctrlCarrusel->actualizar((int) $m[1]);
+    exit;
+}
+if ($metodo === 'DELETE' && preg_match('#^(?:api/)?carrusel/([0-9]+)$#', $url, $m)) {
+    $ctrlCarrusel->eliminar((int) $m[1]);
     exit;
 }
 // ==============================================================

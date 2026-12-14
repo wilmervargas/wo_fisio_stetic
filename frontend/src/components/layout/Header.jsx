@@ -65,7 +65,7 @@ export default function Header({ vista = 'tienda', onCambiarVista, modoVenta = f
         <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <button onClick={() => onCambiarVista?.('tienda')} className="flex min-w-0 items-center gap-3 text-left">
             {logo ? (
-              <img src={logo} alt={nombre} onError={() => setLogoError(true)} className="h-[8.25rem] w-[8.25rem] shrink-0 rounded-2xl object-contain ring-1 ring-cream-200/80 dark:ring-plum-700/70" />
+              <img src={logo} alt={nombre} onError={() => setLogoError(true)} className="h-[8.25rem] w-[8.25rem] shrink-0 rounded-full bg-white/80 object-contain p-1 ring-1 ring-cream-200/80 dark:bg-plum-900/40 dark:ring-plum-700/70" />
             ) : (
               <span className="grid h-[8.25rem] w-[8.25rem] shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-blush-400 to-blush-600 text-5xl font-bold text-white shadow-lg shadow-blush-500/25">
                 {nombre.charAt(0).toUpperCase()}
@@ -99,6 +99,12 @@ export default function Header({ vista = 'tienda', onCambiarVista, modoVenta = f
               className={`hidden rounded-full px-3 py-2 text-xs font-semibold transition sm:inline-flex ${vista === 'citas' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 hover:text-blush-600 dark:text-cream-100'}`}
             >
               Citas
+            </button>
+            <button
+              onClick={() => onCambiarVista?.('galeria')}
+              className={`hidden rounded-full px-3 py-2 text-xs font-semibold transition sm:inline-flex ${vista === 'galeria' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 hover:text-blush-600 dark:text-cream-100'}`}
+            >
+              Galería
             </button>
             {sesion && (
               <button
@@ -163,6 +169,7 @@ export default function Header({ vista = 'tienda', onCambiarVista, modoVenta = f
           <button onClick={() => onCambiarVista?.('servicios')} className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${vista === 'servicios' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 dark:text-cream-100'}`}>Servicios</button>
           <button onClick={() => onCambiarVista?.('tienda')} className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${vista === 'tienda' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 dark:text-cream-100'}`}>Tienda</button>
           <button onClick={() => onCambiarVista?.('citas')} className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${vista === 'citas' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 dark:text-cream-100'}`}>Citas</button>
+          <button onClick={() => onCambiarVista?.('galeria')} className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${vista === 'galeria' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 dark:text-cream-100'}`}>Galería</button>
           <button onClick={irCuenta} className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${(vista === 'mis-pedidos' || vista === 'vendedor-pedidos') ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 dark:text-cream-100'}`}>{esVendedor ? 'Pedidos' : (esCliente ? 'Mis pedidos' : 'Ingresar')}</button>
           {sesion && esVendedor && <button onClick={() => onCambiarVista?.('clientes')} className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${vista === 'clientes' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 dark:text-cream-100'}`}>Clientes</button>}
           {sesion && <button onClick={salir} className="rounded-full px-3 py-1.5 text-[11px] font-semibold text-plum-600 dark:text-cream-100">Salir</button>}
