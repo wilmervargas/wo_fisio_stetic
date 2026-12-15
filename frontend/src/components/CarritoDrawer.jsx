@@ -3,9 +3,11 @@ import { useCarrito } from '../context/CarritoContext';
 import { imagenProductoUrl, IMAGEN_SIN_FOTO } from '../utils/api';
 import { formatearUSD } from '../utils/formato';
 import TasasDelDia from './TasasDelDia';
+import { useAuth } from '../context/AuthContext';
 
 export default function CarritoDrawer({ abierto, onCerrar, onPagar, modoVenta = false }) {
   const { carrito, actualizarCantidad, eliminarDelCarrito, vaciarCarrito, totalArticulos, totalPrecio } = useCarrito();
+  const { esVendedor } = useAuth();
   const [confirmVaciar, setConfirmVaciar] = useState(false);
   const [itemAEliminar, setItemAEliminar] = useState(null);
 
@@ -56,9 +58,11 @@ export default function CarritoDrawer({ abierto, onCerrar, onPagar, modoVenta = 
         </div>
 
         <div className="flex-1 overflow-y-auto px-5 py-4">
-          <div className="mb-4">
-            <TasasDelDia compact />
-          </div>
+          {esVendedor && (
+            <div className="mb-4">
+              <TasasDelDia compact />
+            </div>
+          )}
           {carrito.length === 0 ? (
             <div className="flex h-full min-h-56 flex-col items-center justify-center text-center">
               <div className="mb-3 grid h-14 w-14 place-items-center rounded-full bg-orange-100 text-2xl dark:bg-plum-700/60">🛒</div>
@@ -117,7 +121,20 @@ export default function CarritoDrawer({ abierto, onCerrar, onPagar, modoVenta = 
                         <div className="inline-flex items-center rounded-full border border-cream-200 bg-cream-50/80 dark:border-plum-700 dark:bg-plum-900/40">
                           <button
                             type="button"
-                            onClick={() => actualizarCantidad(item.id, item.cantidad - 1)}
+                            onClick={() => {
+                              const nueva = item.cantidad - 1;
+                              if (nueva < 1) {
+                                if (item.tipo !== 'servicio' && !String(item.id).startsWith('s_')) {
+                                  window.dispatchEvent(new CustomEvent('cart-return-stock', { detail: { id: item.id, cantidad: item.cantidad } }));
+                                }
+                                actualizarCantidad(item.id, nueva);
+                              } else {
+                                if (item.tipo !== 'servicio' && !String(item.id).startsWith('s_')) {
+                                  window.dispatchEvent(new CustomEvent('cart-return-stock', { detail: { id: item.id, cantidad: 1 } }));
+                                }
+                                actualizarCantidad(item.id, nueva);
+                              }
+                            }}
                             className="px-2.5 py-1 text-sm font-bold text-plum-500 hover:text-orange-600 dark:text-cream-200/70"
                             aria-label="Disminuir cantidad"
                           >
@@ -194,7 +211,15 @@ export default function CarritoDrawer({ abierto, onCerrar, onPagar, modoVenta = 
             <p className="mt-2 text-center text-sm text-plum-500 dark:text-cream-200/70">¿Quieres eliminar todos los productos del carrito? Esta acción no se puede deshacer.</p>
             <div className="mt-5 grid grid-cols-2 gap-2">
               <button type="button" onClick={() => setConfirmVaciar(false)} className="rounded-full border border-cream-200 bg-white/80 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-plum-600 transition hover:border-orange-300 hover:text-orange-600 dark:border-plum-700 dark:bg-plum-900/40 dark:text-cream-100">Cancelar</button>
-              <button type="button" onClick={() => { vaciarCarrito(); setConfirmVaciar(false); }} className="rounded-full bg-gradient-to-r from-orange-500 to-amber-400 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-white shadow-md shadow-orange-500/25 transition hover:-translate-y-0.5">Sí, vaciar</button>
+              <button type="button" onClick={() => {
+                carrito.forEach((item) => {
+                  if (item.tipo !== 'servicio' && !String(item.id).startsWith('s_')) {
+                    window.dispatchEvent(new CustomEvent('cart-return-stock', { detail: { id: item.id, cantidad: item.cantidad } }));
+                  }
+                });
+                vaciarCarrito();
+                setConfirmVaciar(false);
+              }} className="rounded-full bg-gradient-to-r from-orange-500 to-amber-400 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-white shadow-md shadow-orange-500/25 transition hover:-translate-y-0.5">Sí, vaciar</button>
             </div>
           </div>
         </div>
@@ -215,7 +240,13 @@ export default function CarritoDrawer({ abierto, onCerrar, onPagar, modoVenta = 
             </p>
             <div className="mt-5 grid grid-cols-2 gap-2">
               <button type="button" onClick={() => setItemAEliminar(null)} className="rounded-full border border-cream-200 bg-white/80 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-plum-600 transition hover:border-orange-300 hover:text-orange-600 dark:border-plum-700 dark:bg-plum-900/40 dark:text-cream-100">Cancelar</button>
-              <button type="button" onClick={() => { eliminarDelCarrito(itemAEliminar.id); setItemAEliminar(null); }} className="rounded-full bg-gradient-to-r from-orange-500 to-amber-400 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-white shadow-md shadow-orange-500/25 transition hover:-translate-y-0.5">Sí, eliminar</button>
+              <button type="button" onClick={() => {
+                if (itemAEliminar && itemAEliminar.tipo !== 'servicio' && !String(itemAEliminar.id).startsWith('s_')) {
+                  window.dispatchEvent(new CustomEvent('cart-return-stock', { detail: { id: itemAEliminar.id, cantidad: itemAEliminar.cantidad } }));
+                }
+                eliminarDelCarrito(itemAEliminar.id);
+                setItemAEliminar(null);
+              }} className="rounded-full bg-gradient-to-r from-orange-500 to-amber-400 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-white shadow-md shadow-orange-500/25 transition hover:-translate-y-0.5">Sí, eliminar</button>
             </div>
           </div>
         </div>

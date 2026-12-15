@@ -1,10 +1,9 @@
-﻿import React, { useEffect, useMemo, useRef, useState } from 'react';
+﻿import React, { useEffect, useMemo, useState } from 'react';
 import { useEmpresa, nombreEmpresa } from '../hooks/useEmpresa';
 import { api, imagenProductoUrl } from '../utils/api';
 import { formatearUSD } from '../utils/formato';
 import TestimoniosClientes from '../components/TestimoniosClientes';
 import HeroMediaCarousel from '../components/HeroMediaCarousel';
-import { useCarrito } from '../context/CarritoContext';
 
 function normalizarTelefono(valor) {
   const digitos = String(valor || '').replace(/\D/g, '');
@@ -15,17 +14,15 @@ function normalizarTelefono(valor) {
   return digitos;
 }
 
-export default function Servicios() {
+export default function Servicios({ onIrCitas }) {
   const empresa = useEmpresa();
-  const { agregarAlCarrito } = useCarrito();
   const [servicios, setServicios] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
   const [busqueda, setBusqueda] = useState('');
   const [categoriaActiva, setCategoriaActiva] = useState('Todas');
   const [heroMedia, setHeroMedia] = useState([]);
-  const [aviso, setAviso] = useState('');
-  const avisoTimerRef = useRef(null);
+  const [servicioModal, setServicioModal] = useState(null);
 
   useEffect(() => {
     let vivo = true;
@@ -72,18 +69,6 @@ export default function Servicios() {
       : `https://wa.me/?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
-
-  const itemCarritoDeServicio = (s) => ({
-    id: `s_${s.id}`,
-    tipo: 'servicio',
-    servicio_id: s.id,
-    nombre: s.nombre,
-    precio: Number(s.precio || 0),
-    imagen: s.imagen || null,
-    duracion_min: s.duracion_min || null,
-    descripcion: s.descripcion || '',
-  });
-
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 pb-10">
@@ -217,28 +202,20 @@ export default function Servicios() {
                     <div className="flex gap-1.5">
                       <button
                         type="button"
-                        onClick={() => consultar(s)}
+                        onClick={() => setServicioModal(s)}
                         className="rounded-full border border-cream-200 bg-white/80 px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-plum-600 transition hover:border-blush-300 hover:text-blush-600 dark:border-plum-700 dark:bg-plum-900/50 dark:text-cream-100 dark:hover:border-blush-400/60 dark:hover:text-blush-300"
-                        title="Consultar por WhatsApp"
+                        title="Ver descripción"
                       >
                         Consultar
                       </button>
                       <button
                         type="button"
-                        onClick={() => {
-                          agregarAlCarrito(itemCarritoDeServicio(s), 1);
-                          setAviso(`"${s.nombre}" añadido al carrito.`);
-                          window.clearTimeout(avisoTimerRef.current);
-                          avisoTimerRef.current = window.setTimeout(() => setAviso(''), 1800);
-                        }}
+                        onClick={() => onIrCitas?.()}
                         className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blush-500 to-blush-400 px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-white shadow-md shadow-blush-500/25 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blush-500/35"
-                        title="Añadir al carrito"
-                        aria-label={`Añadir ${s.nombre} al carrito`}
+                        title="Pedir cita"
+                        aria-label={`Pedir cita para ${s.nombre}`}
                       >
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
-                        </svg>
-                        Añadir
+                        Pedir Cita
                       </button>
                     </div>
                   </div>
@@ -249,11 +226,44 @@ export default function Servicios() {
         </section>
       )}
 
-      {aviso ? (
-        <div className="pointer-events-none fixed bottom-5 left-1/2 z-30 -translate-x-1/2 rounded-full bg-plum-800 px-5 py-3 text-sm font-medium text-cream-50 shadow-lg dark:bg-cream-100 dark:text-plum-900">
-          {aviso}
+      {servicioModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-plum-900/60 p-4 backdrop-blur-md" onClick={() => setServicioModal(null)}>
+          <div
+            className="relative w-full max-w-2xl overflow-hidden rounded-[2rem] border border-cream-200/80 shadow-2xl dark:border-plum-700/70"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Fondo con imagen del servicio */}
+            {servicioModal.imagen ? (
+              <div
+                className="absolute inset-0 bg-cover bg-center"
+                style={{ backgroundImage: `url(${imagenProductoUrl(servicioModal.imagen)})` }}
+                aria-hidden="true"
+              />
+            ) : null}
+            <div className={`absolute inset-0 ${servicioModal.imagen ? 'bg-plum-900/70 dark:bg-plum-950/80' : 'bg-cream-50/95 dark:bg-plum-800/95'}`} aria-hidden="true" />
+            <div className="relative z-10 flex max-h-[85vh] flex-col p-6">
+              <div className="flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-blush-300">Servicio</p>
+                  <h3 className={`mt-1 font-display text-2xl font-semibold ${servicioModal.imagen ? 'text-white' : 'text-plum-800 dark:text-cream-50'}`}>{servicioModal.nombre}</h3>
+                </div>
+                <button type="button" onClick={() => setServicioModal(null)} className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border text-lg ${servicioModal.imagen ? 'border-white/30 bg-white/10 text-white hover:bg-white/20' : 'border-cream-200 bg-white/80 text-plum-600 dark:border-plum-700 dark:bg-plum-900/60 dark:text-cream-100'}`} aria-label="Cerrar">✕</button>
+              </div>
+              <div className="mt-4 min-h-0 flex-1 overflow-y-auto pr-1">
+                <p className={`text-[10px] font-bold uppercase tracking-[0.2em] ${servicioModal.imagen ? 'text-blush-200' : 'text-blush-600 dark:text-blush-300'}`}>Descripción</p>
+                <p className={`mt-2 whitespace-pre-line text-sm leading-relaxed ${servicioModal.imagen ? 'text-cream-100/90' : 'text-plum-600 dark:text-cream-200/80'}`}>
+                  {servicioModal.descripcion || 'Sin descripción disponible.'}
+                </p>
+              </div>
+              <div className="mt-5 flex flex-wrap justify-end gap-2 border-t border-white/10 pt-4">
+                <button type="button" onClick={() => setServicioModal(null)} className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wide ${servicioModal.imagen ? 'border border-white/30 bg-white/10 text-white hover:bg-white/20' : 'border border-cream-200 bg-white/80 text-plum-600 dark:border-plum-700 dark:bg-plum-900/40 dark:text-cream-100'}`}>
+                  Cerrar
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
-      ) : null}
+      )}
       <TestimoniosClientes />
     </div>
   );

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { CarritoProvider } from './context/CarritoContext';
 import { TasasProvider } from './context/TasasContext';
@@ -25,6 +25,10 @@ function AppContent() {
     setVista(v);
     if (v === 'cuenta' || v === 'clientes') setCuentaTick((n) => n + 1);
   };
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [vista]);
 
   const iniciarVenta = () => {
     setClienteVenta(null);
@@ -54,7 +58,7 @@ function AppContent() {
       {vistaReal === 'mis-pedidos' && <MisPedidos key={`mis-${cuentaTick}`} />}
       {vistaReal === 'vendedor-pedidos' && <VendedorPedidos key={`ven-${cuentaTick}`} onTomarPedido={iniciarVenta} />}
       {vistaReal === 'clientes' && <Clientes key={`cli-${cuentaTick}`} />}
-      {vistaReal === 'servicios' && <Servicios />}
+      {vistaReal === 'servicios' && <Servicios onIrCitas={() => cambiarVista('citas')} />}
       {vistaReal === 'citas' && <Citas />}
       {vistaReal === 'galeria' && <Galeria />}
       {vistaReal === 'tienda' && (

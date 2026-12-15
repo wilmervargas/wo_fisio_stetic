@@ -30,7 +30,25 @@ export default function ModalAuth({ abierto, onCerrar, onExito, modoInicial = 'l
   });
 
   useEffect(() => {
-    if (abierto) { setModo(modoInicial || 'login'); setTipo('cliente'); setError(''); setInfo(''); }
+    if (abierto) {
+      setModo(modoInicial || 'login');
+      setTipo('cliente');
+      setError(''); setInfo('');
+      // Prefill from cita/contacto if coming from Citas flow
+      try {
+        const raw = localStorage.getItem('prefill_registro');
+        if (raw) {
+          const d = JSON.parse(raw);
+          setForm((f) => ({
+            ...f,
+            nombre: f.nombre || d.nombre || '',
+            email: f.email || d.email || '',
+            telefono: f.telefono || d.telefono || '',
+          }));
+          localStorage.removeItem('prefill_registro');
+        }
+      } catch (_) {}
+    }
   }, [abierto, modoInicial]);
 
   if (!abierto) return null;

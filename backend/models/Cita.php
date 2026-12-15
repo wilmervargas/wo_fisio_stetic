@@ -145,7 +145,8 @@ class Cita
         $whereSql = 'WHERE ' . implode(' AND ', $where);
         $sql = "SELECT c.id, c.fecha, DATE_FORMAT(c.hora, '%H:%i') AS hora,
                        COALESCE(c.duracion_min, s.duracion_min, 30) AS duracion_min,
-                       c.estado, s.nombre AS servicio_nombre
+                       c.estado, s.nombre AS servicio_nombre,
+                       c.nombre_cliente, c.telefono, c.email
                 FROM citas c
                 LEFT JOIN servicios s ON s.id = c.servicio_id
                 {$whereSql}

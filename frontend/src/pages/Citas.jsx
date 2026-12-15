@@ -1,6 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { api } from '../utils/api';
 import { useEmpresa, nombreEmpresa } from '../hooks/useEmpresa';
+import { useAuth } from '../context/AuthContext';
+import ModalAuth from '../components/ModalAuth';
+import { formatearUSD } from '../utils/formato';
+import { useCarrito } from '../context/CarritoContext';
 
 function normalizarTelefono(valor) {
   const digitos = String(valor || '').replace(/\D/g, '');
@@ -25,6 +29,11 @@ const inicial = {
   fecha: '',
   hora: '',
   notas: '',
+  alergias: '',
+  tratamientos_previos: '',
+  patologias: '',
+  consentimiento_aceptado: false,
+  firma_digital: '',
 };
 
 const SLOTS = [];
@@ -48,6 +57,8 @@ function formatearHoraAmPm(hora) {
 
 export default function Citas() {
   const empresa = useEmpresa();
+  const { esCliente, sesion } = useAuth();
+  const { agregarAlCarrito } = useCarrito();
   const [servicios, setServicios] = useState([]);
   const [form, setForm] = useState(inicial);
   const [enviando, setEnviando] = useState(false);
@@ -57,6 +68,8 @@ export default function Citas() {
   const [cargandoHoras, setCargandoHoras] = useState(false);
   const [programadas, setProgramadas] = useState([]);
   const [cargandoProgramadas, setCargandoProgramadas] = useState(false);
+  const [authAbierto, setAuthAbierto] = useState(false);
+  const [pendienteEnviar, setPendienteEnviar] = useState(false);
 
   const cargarProgramadas = async (vivoRef) => {
     setCargandoProgramadas(true);
@@ -104,6 +117,15 @@ export default function Citas() {
     })();
     return () => { vivo = false; };
   }, [form.fecha]);
+
+  useEffect(() => {
+    if (esCliente && pendienteEnviar) {
+      setPendienteEnviar(false);
+      setAuthAbierto(false);
+      enviar();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [esCliente, pendienteEnviar]);
 
   const nombreNegocio = nombreEmpresa(empresa);
   const telefonoEmpresa = normalizarTelefono(empresa?.telefono || (Array.isArray(empresa?.telefonos) ? empresa.telefonos[0] : ''));
@@ -180,7 +202,7 @@ export default function Citas() {
   };
 
   const enviar = async (e) => {
-    e.preventDefault();
+    if (e) e.preventDefault();
     setError('');
     setOk(null);
     if (!form.nombre_cliente.trim()) return setError('El nombre es obligatorio.');
@@ -189,9 +211,33 @@ export default function Citas() {
     if (!form.hora) return setError('Selecciona una hora.');
     if (form.hora < '08:00' || form.hora > '17:00') return setError('El horario de atención es de 8:00 AM a 5:00 PM.');
     if (ocupadas.includes(form.hora)) return setError('Ese horario ya está ocupado. Selecciona otra hora.');
+    if (!form.alergias.trim()) return setError("Indica tus alergias (o escribe 'Ninguna').");
+    if (!form.tratamientos_previos.trim()) return setError("Indica tratamientos realizados anteriormente (o escribe 'Ninguno').");
+    if (!form.patologias.trim()) return setError("Indica patologías/condiciones médicas (o escribe 'Ninguna').");
+    if (!form.consentimiento_aceptado) return setError('Debes aceptar el consentimiento informado para continuar.');
+    if (!form.firma_digital.trim()) return setError('Escribe tu nombre completo como firma digital.');
 
+    if (!esCliente) {
+      try { localStorage.setItem('prefill_registro', JSON.stringify({ nombre: form.nombre_cliente.trim(), telefono: form.telefono.trim(), email: form.email.trim() })); } catch(_) {}
+      setPendienteEnviar(true);
+      setAuthAbierto(true);
+      return;
+    }
+
+    try { localStorage.setItem('prefill_registro', JSON.stringify({ nombre: form.nombre_cliente.trim(), telefono: form.telefono.trim(), email: form.email.trim() })); } catch(_) {}
     setEnviando(true);
     const servicioSel = servicios.find((s) => String(s.id) === String(form.servicio_id));
+    const hcResumen = [
+      `--- Historia Clínica ---`,
+      `Alergias: ${form.alergias.trim()}`,
+      `Tratamientos anteriores: ${form.tratamientos_previos.trim()}`,
+      `Patologías/condiciones: ${form.patologias.trim()}`,
+      `--- Consentimiento (digital) ---`,
+      `Aceptado: Sí`,
+      `Firma (nombre): ${form.firma_digital.trim()}`,
+      `Texto: Declaro información veraz y acepto realizarme los servicios bajo mi propia responsabilidad (asumo riesgos).`,
+    ].join('\n');
+    const notasFinal = [form.notas.trim(), hcResumen].filter(Boolean).join('\n\n');
     const payload = {
       nombre_cliente: form.nombre_cliente.trim(),
       telefono: form.telefono.trim(),
@@ -200,7 +246,17 @@ export default function Citas() {
       duracion_min: servicioSel?.duracion_min ? Number(servicioSel.duracion_min) : 30,
       fecha: form.fecha,
       hora: form.hora,
-      notas: form.notas.trim(),
+      notas: notasFinal,
+      historia_clinica: {
+        alergias: form.alergias.trim(),
+        tratamientos_previos: form.tratamientos_previos.trim(),
+        patologias: form.patologias.trim(),
+      },
+      consentimiento: {
+        aceptado: true,
+        firma_nombre: form.firma_digital.trim(),
+        texto: 'Declaro información veraz y acepto realizarme los servicios bajo mi propia responsabilidad (asumo riesgos).',
+      },
     };
     const res = await api.post('citas/solicitar', payload);
     setEnviando(false);
@@ -269,7 +325,7 @@ export default function Citas() {
                 <label className="mb-1.5 block text-xs font-semibold text-plum-700 dark:text-cream-100">Servicio</label>
                 <select value={form.servicio_id} onChange={(e) => set('servicio_id', e.target.value)} className="w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm text-plum-800 outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-300/20 dark:border-plum-700 dark:bg-plum-900/50 dark:text-cream-50">
                   <option value="">Seleccionar servicio (opcional)</option>
-                  {servicios.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
+                  {servicios.map((s) => <option key={s.id} value={s.id}>{s.nombre} — {formatearUSD(s.precio || 0)}</option>)}
                 </select>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -303,13 +359,51 @@ export default function Citas() {
                 <textarea rows={3} value={form.notas} onChange={(e) => set('notas', e.target.value)} className="w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm text-plum-800 outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-300/20 dark:border-plum-700 dark:bg-plum-900/50 dark:text-cream-50" placeholder="Cuéntanos el motivo de tu cita (opcional)" />
               </div>
 
+              <div className="rounded-2xl border border-cream-200 bg-cream-50/60 p-4 dark:border-plum-700 dark:bg-plum-900/30">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-blush-600 dark:text-blush-300">Historia Clínica</p>
+                <p className="mt-1 text-xs text-plum-500 dark:text-cream-200/70">Información necesaria antes del servicio. Si no aplica, escribe <span className="font-semibold">Ninguna</span> / <span className="font-semibold">Ninguno</span>.</p>
+                <div className="mt-3 space-y-3">
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-plum-700 dark:text-cream-100">Alergias *</label>
+                    <textarea rows={2} value={form.alergias} onChange={(e) => set('alergias', e.target.value)} className="w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm text-plum-800 outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-300/20 dark:border-plum-700 dark:bg-plum-900/50 dark:text-cream-50" placeholder="Medicamentos, alimentos, látex, etc." />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-plum-700 dark:text-cream-100">Tratamientos realizados anteriormente *</label>
+                    <textarea rows={2} value={form.tratamientos_previos} onChange={(e) => set('tratamientos_previos', e.target.value)} className="w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm text-plum-800 outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-300/20 dark:border-plum-700 dark:bg-plum-900/50 dark:text-cream-50" placeholder="Procedimientos, cirugías o tratamientos previos relevantes" />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-plum-700 dark:text-cream-100">Patologías / condiciones médicas *</label>
+                    <textarea rows={2} value={form.patologias} onChange={(e) => set('patologias', e.target.value)} className="w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm text-plum-800 outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-300/20 dark:border-plum-700 dark:bg-plum-900/50 dark:text-cream-50" placeholder="Diabetes, hipertensión, lesiones, embarazo, etc." />
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-blush-200/70 bg-blush-50/40 p-4 dark:border-blush-500/20 dark:bg-blush-500/10">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-blush-600 dark:text-blush-300">Consentimiento informado (digital)</p>
+                <p className="mt-2 text-xs leading-relaxed text-plum-600 dark:text-cream-200/80">
+                  Declaro que la información proporcionada en mi Historia Clínica es veraz. Entiendo que los servicios/tratamientos pueden implicar riesgos y <span className="font-semibold">acepto realizarlos bajo mi propia responsabilidad</span>, asumiendo los posibles riesgos asociados (“corro mi propio riesgo”).
+                </p>
+                <label className="mt-3 flex items-start gap-2 text-xs text-plum-700 dark:text-cream-100">
+                  <input type="checkbox" checked={form.consentimiento_aceptado} onChange={(e) => set('consentimiento_aceptado', e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-cream-300 text-blush-500 focus:ring-blush-400" />
+                  <span>Leí y acepto el consentimiento informado. *</span>
+                </label>
+                <div className="mt-3">
+                  <label className="mb-1.5 block text-xs font-semibold text-plum-700 dark:text-cream-100">Firma digital (escriba su nombre completo) *</label>
+                  <input value={form.firma_digital} onChange={(e) => set('firma_digital', e.target.value)} className="w-full rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm text-plum-800 outline-none focus:border-blush-400 focus:ring-4 focus:ring-blush-300/20 dark:border-plum-700 dark:bg-plum-900/50 dark:text-cream-50" placeholder="Nombre y apellido" />
+                </div>
+                <p className="mt-2 text-[11px] text-plum-400 dark:text-cream-200/60">Al marcar la casilla y escribir su nombre, se registra su aceptación de forma digital en esta solicitud.</p>
+              </div>
+
               {error ? <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">{error}</div> : null}
               {ok ? (
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-3 text-sm text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
                   <p>{ok}</p>
-                  <button type="button" onClick={() => abrirWhatsApp(form)} className="mt-3 inline-flex rounded-full bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700">
-                    Confirmar por WhatsApp
-                  </button>
+                  <p className="mt-2 text-xs text-emerald-900/80 dark:text-emerald-100/80">¿Desea pagar la consulta ahora? Si no paga ahora, quedará <span className="font-semibold">pendiente</span> para el día de la consulta.</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <button type="button" onClick={() => abrirWhatsApp(form)} className="inline-flex rounded-full bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700">
+                      Pagar/coordinar por WhatsApp
+                    </button>
+                  </div>
                 </div>
               ) : null}
 
@@ -317,8 +411,17 @@ export default function Citas() {
                 <button type="submit" disabled={enviando} className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-blush-500 to-blush-400 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blush-500/25 transition hover:-translate-y-0.5 disabled:opacity-60">
                   {enviando ? 'Enviando...' : 'Solicitar cita'}
                 </button>
-                <button type="button" onClick={() => abrirWhatsApp(form)} className="inline-flex items-center justify-center rounded-full border border-cream-200 bg-white px-5 py-2.5 text-sm font-semibold text-plum-700 hover:border-blush-300 hover:text-blush-600 dark:border-plum-700 dark:bg-plum-900/40 dark:text-cream-100">
-                  Consultar por WhatsApp
+                <button
+                  type="button"
+                  onClick={() => {
+                    const s = servicios.find((x) => String(x.id) === String(form.servicio_id));
+                    if (!s) { setError('Selecciona un servicio para añadir al carrito.'); return; }
+                    agregarAlCarrito({ id: `s_${s.id}`, tipo: 'servicio', servicio_id: s.id, nombre: s.nombre, precio: Number(s.precio || 0), imagen: s.imagen || null, duracion_min: s.duracion_min || null, descripcion: s.descripcion || '' }, 1);
+                    window.dispatchEvent(new CustomEvent('open-cart'));
+                  }}
+                  className="inline-flex items-center justify-center rounded-full border border-cream-200 bg-white px-5 py-2.5 text-sm font-semibold text-plum-700 hover:border-blush-300 hover:text-blush-600 dark:border-plum-700 dark:bg-plum-900/40 dark:text-cream-100"
+                >
+                  Añadir al carrito
                 </button>
               </div>
             </form>
@@ -360,21 +463,28 @@ export default function Citas() {
                     const cancelada = c.estado === 'cancelada' || c.estado === 'no_asistio';
                     const realizada = pasada && !cancelada;
                     return (
-                      <div key={c.id} className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-2 ${realizada ? 'border-sage-200 bg-sage-500/5 dark:border-sage-500/20 dark:bg-sage-500/10' : 'border-cream-200 bg-cream-50/70 dark:border-plum-700 dark:bg-plum-800/60'}`}>
-                        <div className="min-w-0">
-                          <p className={`text-sm font-semibold ${realizada ? 'text-plum-700 dark:text-cream-100' : 'text-plum-800 dark:text-cream-50'}`}>{formatearHoraAmPm(c.hora)}</p>
-                          <p className="truncate text-[11px] text-plum-500 dark:text-cream-200/70">{c.servicio_nombre || 'Cita'}</p>
-                          <p className="text-[10px] text-plum-400 dark:text-cream-200/60">{Number(c.duracion_min || 30)} min</p>
-                        </div>
-                        <div className="flex shrink-0 flex-col items-end gap-1">
-                          <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${estadoCitaCls(c.estado)}`}>
-                            {estadoCitaLabel(c.estado)}
-                          </span>
-                          {realizada ? (
-                            <span className="rounded-full bg-sage-500/15 px-2 py-0.5 text-[10px] font-semibold text-sage-600 dark:bg-sage-500/20 dark:text-emerald-300">
-                              Cita realizada
+                      <div key={c.id} className={`rounded-xl border px-3 py-2 ${realizada ? 'border-sage-200 bg-sage-500/5 dark:border-sage-500/20 dark:bg-sage-500/10' : 'border-cream-200 bg-cream-50/70 dark:border-plum-700 dark:bg-plum-800/60'}`}>
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className={`text-sm font-semibold ${realizada ? 'text-plum-700 dark:text-cream-100' : 'text-plum-800 dark:text-cream-50'}`}>{formatearHoraAmPm(c.hora)}</p>
+                            <p className="truncate text-[11px] text-plum-500 dark:text-cream-200/70">{c.servicio_nombre || 'Cita'}</p>
+                            <p className="text-[10px] text-plum-400 dark:text-cream-200/60">{Number(c.duracion_min || 30)} min</p>
+                          </div>
+                          <div className="flex shrink-0 flex-col items-end gap-1">
+                            <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${estadoCitaCls(c.estado)}`}>
+                              {estadoCitaLabel(c.estado)}
                             </span>
-                          ) : null}
+                            {realizada ? (
+                              <span className="rounded-full bg-sage-500/15 px-2 py-0.5 text-[10px] font-semibold text-sage-600 dark:bg-sage-500/20 dark:text-emerald-300">
+                                Cita realizada
+                              </span>
+                            ) : null}
+                          </div>
+                        </div>
+                        <div className="mt-2 border-t border-cream-200/70 pt-2 text-[11px] text-plum-600 dark:border-plum-700/70 dark:text-cream-200/80">
+                          <p className="truncate"><span className="font-semibold">Cliente:</span> {c.nombre_cliente || '—'}</p>
+                          {c.telefono ? <p className="truncate"><span className="font-semibold">Tel:</span> {c.telefono}</p> : null}
+                          {c.email ? <p className="truncate"><span className="font-semibold">Correo:</span> {c.email}</p> : null}
                         </div>
                       </div>
                     );
@@ -385,6 +495,18 @@ export default function Citas() {
           </div>
         )}
       </section>
+
+      <ModalAuth
+        abierto={authAbierto}
+        contexto="pago"
+        onCerrar={() => { setAuthAbierto(false); setPendienteEnviar(false); }}
+        onExito={(tipo) => {
+          if (tipo === 'cliente') {
+            setAuthAbierto(false);
+            // pendienteEnviar effect will trigger submit
+          }
+        }}
+      />
     </div>
   );
 }

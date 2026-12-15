@@ -81,6 +81,16 @@ export default function Tienda({ modoVenta = false, clienteVenta = null, onClien
       .finally(() => setCargando(false));
   }, []);
 
+  useEffect(() => {
+    const handler = (e) => {
+      const { id, cantidad } = e.detail || {};
+      if (!id || !cantidad) return;
+      setProductos((prev) => prev.map((p) => (p.id === id ? { ...p, stock: Number(p.stock || 0) + Number(cantidad) } : p)));
+    };
+    window.addEventListener('cart-return-stock', handler);
+    return () => window.removeEventListener('cart-return-stock', handler);
+  }, []);
+
   const categorias = useMemo(() => {
     const set = new Set(
       productos.map((p) => p.categoria).filter((c) => c && c.trim())
@@ -496,7 +506,11 @@ export default function Tienda({ modoVenta = false, clienteVenta = null, onClien
                             Ver
                           </button>
                           <button
-                            onClick={() => agregarAlCarrito(prod, 1)}
+                            onClick={() => {
+                              if (Number(prod.stock) <= 0) return;
+                              agregarAlCarrito(prod, 1);
+                              setProductos((prev) => prev.map((p) => (p.id === prod.id ? { ...p, stock: Math.max(0, Number(p.stock || 0) - 1) } : p)));
+                            }}
                             disabled={Number(prod.stock) === 0}
                             className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-blush-500 to-blush-400 px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-white shadow-md shadow-blush-500/25 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blush-500/35 disabled:pointer-events-none disabled:opacity-40"
                             title="Añadir al carrito"
@@ -528,6 +542,9 @@ export default function Tienda({ modoVenta = false, clienteVenta = null, onClien
         <ModalProducto
           producto={productoModal}
           onClose={() => setProductoModal(null)}
+          onAgregar={(prod, cant) => {
+            setProductos((prev) => prev.map((p) => (p.id === prod.id ? { ...p, stock: Math.max(0, Number(p.stock || 0) - cant) } : p)));
+          }}
         />
       )}
 

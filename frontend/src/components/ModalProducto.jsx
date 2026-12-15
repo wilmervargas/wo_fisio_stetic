@@ -5,7 +5,7 @@ import { useEmpresa, nombreEmpresa } from '../hooks/useEmpresa';
 import { imagenProductoUrl, IMAGEN_SIN_FOTO } from '../utils/api';
 import { formatearUSD } from '../utils/formato';
 
-export default function ModalProducto({ producto, onClose }) {
+export default function ModalProducto({ producto, onClose, onAgregar }) {
     const { agregarAlCarrito } = useCarrito();
     const empresa = useEmpresa();
     const [cantidad, setCantidad] = useState(1);
@@ -15,6 +15,7 @@ export default function ModalProducto({ producto, onClose }) {
 
     const handleAgregar = () => {
         agregarAlCarrito(producto, cantidad);
+        onAgregar?.(producto, cantidad);
         setAgregado(true);
         setTimeout(() => {
             setAgregado(false);

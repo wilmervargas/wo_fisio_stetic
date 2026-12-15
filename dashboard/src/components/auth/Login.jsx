@@ -76,7 +76,12 @@ const Login = () => {
                 {iniciales(nombreEmpresa)}
               </div>
             )}
-            <h1 className="mt-4 text-2xl font-black text-slate-900 dark:text-white">{nombreEmpresa}</h1>
+            <h1
+              className="mt-4 text-2xl sm:text-3xl leading-tight"
+              style={{ fontFamily: '"Brush Script MT", "Segoe Script", "Bradley Hand", cursive', fontWeight: 400, color: isDark ? '#E6C968' : '#C9A227' }}
+            >
+              {nombreEmpresa}
+            </h1>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Panel administrativo · Acceso seguro
             </p>
@@ -143,7 +148,8 @@ const Login = () => {
         </div>
 
         <p className="mt-5 text-center text-[10px] text-slate-500 dark:text-slate-500">
-          {nombreEmpresa} · Gestión de inventario y tienda
+          <span style={{ fontFamily: '"Brush Script MT", "Segoe Script", "Bradley Hand", cursive', fontWeight: 400, color: isDark ? '#E6C968' : '#C9A227' }}>{nombreEmpresa}</span>
+          {' '}· Gestión de inventario y tienda
         </p>
       </div>
     </div>

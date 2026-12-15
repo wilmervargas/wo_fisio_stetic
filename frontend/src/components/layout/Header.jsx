@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 import { useCarrito } from '../../context/CarritoContext';
 import { useAuth } from '../../context/AuthContext';
@@ -20,15 +20,24 @@ export default function Header({ vista = 'tienda', onCambiarVista, modoVenta = f
   const [authAbierto, setAuthAbierto] = useState(false);
   const [checkoutAbierto, setCheckoutAbierto] = useState(false);
   const [authContexto, setAuthContexto] = useState('');
+  const [confirmSalir, setConfirmSalir] = useState(false);
   const logo = !logoError && empresa?.logo_url ? empresa.logo_url : null;
   const eslogan = empresa?.eslogan || 'Boutique online';
+
+  useEffect(() => {
+    const openCart = () => setCarritoAbierto(true);
+    window.addEventListener('open-cart', openCart);
+    return () => window.removeEventListener('open-cart', openCart);
+  }, []);
 
   const irCuenta = () => {
     if (!sesion) { setAuthContexto(''); setAuthAbierto(true); return; }
     onCambiarVista?.('cuenta');
   };
 
-  const salir = async () => {
+  const pedirSalir = () => setConfirmSalir(true);
+  const confirmarSalir = async () => {
+    setConfirmSalir(false);
     await logout();
     onCambiarVista?.('tienda');
   };
@@ -139,7 +148,7 @@ export default function Header({ vista = 'tienda', onCambiarVista, modoVenta = f
             </div>
 
             {sesion ? (
-              <button onClick={salir} className="hidden rounded-full border border-cream-200 bg-white/70 px-3 py-2 text-xs font-semibold text-plum-600 hover:border-blush-300 hover:text-blush-600 sm:inline-flex dark:border-plum-700 dark:bg-plum-800/70 dark:text-cream-100" title={sesion.nombre}>
+              <button onClick={pedirSalir} className="hidden rounded-full border border-cream-200 bg-white/70 px-3 py-2 text-xs font-semibold text-plum-600 hover:border-blush-300 hover:text-blush-600 sm:inline-flex dark:border-plum-700 dark:bg-plum-800/70 dark:text-cream-100" title={sesion.nombre}>
                 Salir
               </button>
             ) : (
@@ -172,7 +181,7 @@ export default function Header({ vista = 'tienda', onCambiarVista, modoVenta = f
           <button onClick={() => onCambiarVista?.('galeria')} className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${vista === 'galeria' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 dark:text-cream-100'}`}>Galería</button>
           <button onClick={irCuenta} className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${(vista === 'mis-pedidos' || vista === 'vendedor-pedidos') ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 dark:text-cream-100'}`}>{esVendedor ? 'Pedidos' : (esCliente ? 'Mis pedidos' : 'Ingresar')}</button>
           {sesion && esVendedor && <button onClick={() => onCambiarVista?.('clientes')} className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${vista === 'clientes' ? 'bg-blush-100 text-blush-700 dark:bg-plum-700 dark:text-blush-300' : 'text-plum-600 dark:text-cream-100'}`}>Clientes</button>}
-          {sesion && <button onClick={salir} className="rounded-full px-3 py-1.5 text-[11px] font-semibold text-plum-600 dark:text-cream-100">Salir</button>}
+          {sesion && <button onClick={pedirSalir} className="rounded-full px-3 py-1.5 text-[11px] font-semibold text-plum-600 dark:text-cream-100">Salir</button>}
         </div>
       </header>
 
@@ -198,6 +207,20 @@ export default function Header({ vista = 'tienda', onCambiarVista, modoVenta = f
         modoVenta={modoVenta}
         clienteVenta={clienteVenta}
       />
+
+      {confirmSalir && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+          <button type="button" aria-label="Cerrar" className="absolute inset-0 bg-plum-900/35" onClick={() => setConfirmSalir(false)} />
+          <div className="relative w-full max-w-sm rounded-[1.75rem] border border-cream-200/80 bg-cream-50/95 p-6 shadow-2xl backdrop-blur-xl dark:border-plum-700/70 dark:bg-plum-800/95">
+            <h3 className="text-center font-display text-xl font-semibold text-plum-800 dark:text-cream-50">Cerrar sesión</h3>
+            <p className="mt-2 text-center text-sm text-plum-500 dark:text-cream-200/70">¿Está seguro que desea salir de su cuenta?</p>
+            <div className="mt-5 grid grid-cols-2 gap-2">
+              <button type="button" onClick={() => setConfirmSalir(false)} className="rounded-full border border-cream-200 bg-white/80 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-plum-600 transition hover:border-blush-300 hover:text-blush-600 dark:border-plum-700 dark:bg-plum-900/40 dark:text-cream-100">Cancelar</button>
+              <button type="button" onClick={confirmarSalir} className="rounded-full bg-gradient-to-r from-blush-500 to-blush-400 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-white shadow-md shadow-blush-500/25 transition hover:-translate-y-0.5">Sí, salir</button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
