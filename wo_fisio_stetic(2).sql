@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 11-12-2026 a las 20:10:57
+-- Tiempo de generación: 18-12-2026 a las 13:17:01
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -77,6 +77,35 @@ CREATE TABLE `carritos` (
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `carrusel_imagenes`
+--
+
+CREATE TABLE `carrusel_imagenes` (
+  `id` int(11) NOT NULL,
+  `tipo` varchar(20) NOT NULL DEFAULT 'image',
+  `archivo` varchar(255) NOT NULL,
+  `titulo` varchar(255) DEFAULT NULL,
+  `enlace` varchar(500) DEFAULT NULL,
+  `orden` int(11) NOT NULL DEFAULT 0,
+  `idestatus` tinyint(4) NOT NULL DEFAULT 1,
+  `creado_en` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `carrusel_imagenes`
+--
+
+INSERT INTO `carrusel_imagenes` (`id`, `tipo`, `archivo`, `titulo`, `enlace`, `orden`, `idestatus`, `creado_en`) VALUES
+(5, 'image', 'carrusel/carrusel_20261214_173024_80c5fe89.jpg', NULL, NULL, 0, 1, '2026-12-14 17:30:24'),
+(6, 'image', 'carrusel/carrusel_20261214_173028_9e286f92.jpg', NULL, NULL, 0, 1, '2026-12-14 17:30:28'),
+(8, 'image', 'carrusel/carrusel_20261214_173050_55927bb6.jpg', NULL, NULL, 0, 1, '2026-12-14 17:30:50'),
+(9, 'image', 'carrusel/carrusel_20261214_173522_508e6164.jpg', NULL, NULL, 0, 1, '2026-12-14 17:35:22'),
+(11, 'image', 'carrusel/carrusel_20261214_173656_51bba314.jpg', NULL, NULL, 0, 1, '2026-12-14 17:36:56'),
+(15, 'video', 'carrusel/carrusel_20261214_181334_7e725afc.mp4', NULL, NULL, 0, 1, '2026-12-14 18:13:34');
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `categorias`
 --
 
@@ -128,7 +157,14 @@ INSERT INTO `citas` (`id`, `cliente_id`, `servicio_id`, `nombre_cliente`, `telef
 (3, NULL, 3, 'Wilmer E Vargas', '04244032682', 'wilmere.vargas@gmail.com', '2026-12-15', '09:00:00', NULL, 'pendiente', 'cita de wilmer', 'web', '2026-12-11 18:47:42', '2026-12-11 18:47:42'),
 (4, NULL, 1, 'Wilmer E Vargas', '04244032682', 'wilmere.vargas@gmail.com', '2026-12-10', '08:00:00', NULL, 'pendiente', 'dfwdfed', 'web', '2026-12-11 18:52:18', '2026-12-11 18:52:18'),
 (5, NULL, 3, 'Wilmer E Vargas', '45345345', 'wilmere.vargas@gmail.com', '2026-12-15', '10:00:00', NULL, 'pendiente', 'asdasdasd', 'web', '2026-12-11 18:57:05', '2026-12-11 18:57:05'),
-(6, NULL, 4, 'dffgdfgdf', 'dfgdf', 'wilmere.vargas@gmail.com', '2026-12-15', '13:00:00', 30, 'pendiente', 'gdfgdf', 'web', '2026-12-11 19:09:06', '2026-12-11 19:09:06');
+(6, NULL, 4, 'dffgdfgdf', 'dfgdf', 'wilmere.vargas@gmail.com', '2026-12-15', '13:00:00', 30, 'pendiente', 'gdfgdf', 'web', '2026-12-11 19:09:06', '2026-12-11 19:09:06'),
+(7, NULL, 3, 'safsadf', 'asdas', 'wilmere.vargas@gmail.com', '2026-12-15', '16:00:00', 60, 'pendiente', 'asdasdas', 'web', '2026-12-14 18:27:56', '2026-12-14 18:27:56'),
+(8, NULL, 1, 'WILMER VARGAS', '04244032682', 'wilmere.vargas@gmail.com', '2026-12-20', '09:30:00', 60, 'pendiente', '[Solicitada para domingo - requiere confirmación previa] cita para el domingo\n\n--- Historia Clínica ---\nAlergias: Penicilina.\nTratamientos anteriores: Ninguno\nPatologías/condiciones: Hipertension controlada\n--- Consentimiento (digital) ---\nAceptado: Sí\nFirma (nombre): WILMER VARGAS\nTexto: Declaro información veraz y acepto realizarme los servicios bajo mi propia responsabilidad (asumo riesgos).', 'web', '2026-12-15 17:37:04', '2026-12-15 17:37:04'),
+(9, NULL, 1, '<zcxzxc', '04244032682', 'wilmere.vargas@gmail.com', '2026-12-20', '10:30:00', 60, 'pendiente', '[Solicitada para domingo - requiere confirmación previa] gfdfgsdfg\n\n--- Historia Clínica ---\nAlergias: dfsdaf\nTratamientos anteriores: sdf\nPatologías/condiciones: sdfsd\n--- Consentimiento (digital) ---\nAceptado: Sí\nFirma (nombre): PERSONAL\nTexto: Declaro información veraz y acepto realizarme los servicios bajo mi propia responsabilidad (asumo riesgos).', 'web', '2026-12-15 17:43:12', '2026-12-15 17:43:12'),
+(10, NULL, 1, 'fgsdfg', '04244032682', 'wilmere.vargas@gmail.com', '2026-12-20', '11:30:00', 60, 'pendiente', '[Solicitada para domingo - requiere confirmación previa] gdfg\n\n--- Historia Clínica ---\nAlergias: dfg\nTratamientos anteriores: dfg\nPatologías/condiciones: sdfg\n--- Consentimiento (digital) ---\nAceptado: Sí\nFirma (nombre): wilmer vargas\nTexto: Declaro información veraz y acepto realizarme los servicios bajo mi propia responsabilidad (asumo riesgos).', 'web', '2026-12-15 17:45:23', '2026-12-15 17:45:23'),
+(11, NULL, 1, 'WILMER', '04244032682', 'wilmere.vargas@gmail.com', '2026-12-20', '12:30:00', 60, 'pendiente', '[Solicitada para domingo - requiere confirmación previa] SDFSDFSDFSD\n\n--- Historia Clínica ---\nAlergias: SDFSD\nTratamientos anteriores: SDAF\nPatologías/condiciones: SDFSD\n--- Consentimiento (digital) ---\nAceptado: Sí\nFirma (nombre): WILMER VARGAS\nTexto: Declaro información veraz y acepto realizarme los servicios bajo mi propia responsabilidad (asumo riesgos).', 'web', '2026-12-15 17:53:32', '2026-12-15 17:53:32'),
+(12, NULL, 3, 'uiyi', '04244032682', 'wilmere.vargas@gmail.com', '2026-12-20', '08:00:00', 60, 'pendiente', '[Solicitada para domingo - requiere confirmación previa] fghfg\n\n--- Historia Clínica ---\nAlergias: fghfg\nTratamientos anteriores: fghfg\nPatologías/condiciones: fgh\n--- Consentimiento (digital) ---\nAceptado: Sí\nFirma (nombre): wilmer\nTexto: Declaro información veraz y acepto realizarme los servicios bajo mi propia responsabilidad (asumo riesgos).', 'web', '2026-12-15 20:01:14', '2026-12-15 20:01:14'),
+(13, NULL, 1, 'uiyi', '04244032682', 'wilmere.vargas@gmail.com', '2026-12-20', '13:30:00', 60, 'pendiente', '[Solicitada para domingo - requiere confirmación previa] gh\n\n--- Historia Clínica ---\nAlergias: gh\nTratamientos anteriores: gh\nPatologías/condiciones: gh\n--- Consentimiento (digital) ---\nAceptado: Sí\nFirma (nombre): PERSONAL\nTexto: Declaro información veraz y acepto realizarme los servicios bajo mi propia responsabilidad (asumo riesgos).', 'web', '2026-12-15 20:02:06', '2026-12-15 20:02:06');
 
 -- --------------------------------------------------------
 
@@ -159,6 +195,14 @@ CREATE TABLE `clientes` (
   `credito_aprobado` tinyint(1) NOT NULL DEFAULT 0,
   `max_cuotas_credito` int(11) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `clientes`
+--
+
+INSERT INTO `clientes` (`id`, `codigo`, `nombre`, `rif`, `email`, `telefono`, `direccion`, `contacto`, `observaciones`, `limite_credito`, `tiene_giftcard`, `descuento_giftcard`, `idestatus`, `usuario_id`, `origen`, `password_hash`, `pregunta_seguridad`, `respuesta_seguridad_hash`, `created_at`, `credito_aprobado`, `max_cuotas_credito`) VALUES
+(41, 'CLI-919566', 'VANESSA DIAZ', NULL, 'vanessadiaz@gmail.com', '04144979139', NULL, NULL, NULL, 0.00, 0, 0.00, 1, 34, 'CLIENTEWEB', NULL, NULL, NULL, '2026-12-15 17:26:32', 0, 1),
+(42, 'CLI-060444', 'WILMER VARGAS PACIENTE', NULL, 'wilmere.vargas@yahoo.com', '04244032682', NULL, NULL, NULL, 0.00, 0, 0.00, 1, 36, 'CLIENTEWEB', NULL, NULL, NULL, '2026-12-15 17:39:06', 0, 1);
 
 -- --------------------------------------------------------
 
@@ -407,7 +451,7 @@ CREATE TABLE `empresa` (
 --
 
 INSERT INTO `empresa` (`id`, `razon_social`, `nombre_comercial`, `rif`, `representante`, `direccion`, `telefono`, `telefonos`, `email`, `eslogan`, `logo`, `moneda_base`, `tasa_cobro`, `banco_nombre`, `banco_tipo_cuenta`, `banco_numero_cuenta`, `banco_titular`, `banco_rif`, `pago_movil_banco`, `pago_movil_telefono`, `pago_movil_cedula`, `zelle`, `paypal`, `binance`, `iva_rate`, `igtf_rate`, `created_at`, `updated_at`) VALUES
-(1, 'WO-Fisioterapía y Estética', 'WO-Fisioterapía y Estética', 'V-07144090-3', 'WILLYANA OBSPO', 'URB. APAMATES II, TINAQUILLO', '584144979139', '[\"584144979139\",\"584244032682\"]', 'wilmere.vargas@gmail.com', 'TU SITIO DE SPA', 'empresa_logo_75f35413c7fe.jpg', 'USD', 'USDT', 'Banco de Venezuela (BDV)', 'Ahorro', '0102-0000-00-000000000000', 'WILLYANA OBISPO', '7144090', 'Banco de Venezuela (BDV)', '584244032682', '7144090', 'wilmere.vargas@gmail.com', 'wilmere.vargas@gmail.com', 'wilmere.vargas@gmail.com', 16.00, 0.00, '2026-11-27 12:45:19', '2026-12-11 17:12:45');
+(1, 'WO-Fisioterapía y Estética', 'Fisioterapia y Estética', 'V-07144090-3', 'WILLIANA OBSPO', 'URB. APAMATES II, TINAQUILLO', '584144979139', '[\"584144979139\",\"584244032682\"]', 'willianaobispodiaz@gmail.com', 'TU SITIO DE SPA', 'empresa_logo_75f35413c7fe.jpg', 'USD', 'EUR', 'Banco de Venezuela (BDV)', 'Ahorro', '0102-0000-00-000000000000', 'WILLIANA OBISPO', '--', 'Banco de Venezuela (BDV)', '584244032682', '--', 'willianaobispodiaz@gmail.com', 'willianaobispodiaz@gmail.com', 'willianaobispodiaz@gmail.com', 16.00, 0.00, '2026-11-27 12:45:19', '2026-12-15 17:34:26');
 
 -- --------------------------------------------------------
 
@@ -481,6 +525,18 @@ CREATE TABLE `hero_media` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `hero_media`
+--
+
+INSERT INTO `hero_media` (`id`, `tipo`, `archivo`, `titulo`, `orden`, `idestatus`, `created_at`, `updated_at`) VALUES
+(4, 'image', 'hero/hero_20261214_154124_d3354bbd.jpg', NULL, 0, 1, '2026-12-14 15:41:24', '2026-12-14 15:41:24'),
+(5, 'image', 'hero/hero_20261214_173147_4f478d95.jpg', NULL, 0, 1, '2026-12-14 17:31:47', '2026-12-14 17:31:47'),
+(6, 'image', 'hero/hero_20261214_173152_918fb065.jpg', NULL, 0, 1, '2026-12-14 17:31:52', '2026-12-14 17:31:52'),
+(7, 'image', 'hero/hero_20261214_173156_728af40e.jpg', NULL, 0, 1, '2026-12-14 17:31:56', '2026-12-14 17:31:56'),
+(8, 'image', 'hero/hero_20261214_173709_2686b503.jpg', NULL, 0, 1, '2026-12-14 17:37:09', '2026-12-14 17:37:09'),
+(10, 'image', 'hero/hero_20261214_173733_6fdb9a71.jpg', NULL, 0, 1, '2026-12-14 17:37:33', '2026-12-14 17:37:33');
+
 -- --------------------------------------------------------
 
 --
@@ -502,7 +558,7 @@ CREATE TABLE `inventario` (
 --
 
 INSERT INTO `inventario` (`id`, `producto_id`, `ubicacion_id`, `cantidad`, `lote`, `fecha_vencimiento`, `updated_at`) VALUES
-(619, 757, 1, 1, NULL, NULL, '2026-12-11 15:11:50');
+(619, 757, 1, 21, NULL, NULL, '2026-12-15 19:46:59');
 
 --
 -- Disparadores `inventario`
@@ -641,7 +697,8 @@ CREATE TABLE `movimientos_inventario` (
 --
 
 INSERT INTO `movimientos_inventario` (`id`, `tipo`, `producto_id`, `almacen_origen_id`, `almacen_destino_id`, `ubicacion_origen_id`, `ubicacion_destino_id`, `cantidad`, `costo_unitario`, `referencia`, `motivo`, `concepto`, `usuario_id`, `created_at`, `origen_tipo`, `origen_id`) VALUES
-(848, 'entrada', 757, NULL, 1, NULL, 1, 1, 25.00, 'Stock inicial', 'Registro de producto', NULL, NULL, '2026-12-11 15:11:50', NULL, NULL);
+(848, 'entrada', 757, NULL, 1, NULL, 1, 1, 25.00, 'Stock inicial', 'Registro de producto', NULL, NULL, '2026-12-11 15:11:50', NULL, NULL),
+(849, 'entrada', 757, NULL, 1, NULL, 1, 20, NULL, 'Ajuste manual', 'wsedqweqwe', 'compra', NULL, '2026-12-15 19:46:59', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -677,6 +734,14 @@ CREATE TABLE `notificaciones_panel` (
   `pedido_id` int(10) UNSIGNED DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `notificaciones_panel`
+--
+
+INSERT INTO `notificaciones_panel` (`id`, `tipo`, `titulo`, `mensaje`, `data_json`, `pedido_id`, `created_at`) VALUES
+(77, 'cliente_nuevo', 'Nuevo cliente registrado', 'Nombre: VANESSA DIAZ | Correo: vanessadiaz@gmail.com | Teléfono: 04144979139 | Acceso a crédito: pendiente (solo contado).', '{\"cliente_id\":41,\"nombre\":\"VANESSA DIAZ\",\"email\":\"vanessadiaz@gmail.com\",\"telefono\":\"04144979139\",\"origen\":\"web\",\"credito_aprobado\":0}', NULL, '2026-12-15 17:26:32'),
+(78, 'cliente_nuevo', 'Nuevo cliente registrado', 'Nombre: WILMER VARGAS PACIENTE | Correo: wilmere.vargas@yahoo.com | Teléfono: 04244032682 | Acceso a crédito: pendiente (solo contado).', '{\"cliente_id\":42,\"nombre\":\"WILMER VARGAS PACIENTE\",\"email\":\"wilmere.vargas@yahoo.com\",\"telefono\":\"04244032682\",\"origen\":\"web\",\"credito_aprobado\":0}', NULL, '2026-12-15 17:39:06');
 
 -- --------------------------------------------------------
 
@@ -1007,7 +1072,7 @@ CREATE TABLE `producto_detalles` (
 --
 
 INSERT INTO `producto_detalles` (`id`, `producto_id`, `sku`, `codigo_detalle`, `codigo_barras`, `idcolor`, `idtalla`, `costo`, `precio`, `preciofull`, `stock`, `stock_inicial`, `stock_minimo`, `stock_maximo`, `idestatus`, `legacy_producto_id`, `created_at`, `updated_at`) VALUES
-(757, 648, 'TMP-BA56C750-1', 'P-00648-D757', NULL, 16, 1, 25.00, 35.00, 40.00, 1, 1, 1, 100, 1, NULL, '2026-12-11 15:11:50', '2026-12-11 15:11:50');
+(757, 648, 'TMP-BA56C750-1', 'P-00648-D757', NULL, 16, 1, 25.00, 35.00, 40.00, 21, 1, 1, 100, 1, NULL, '2026-12-11 15:11:50', '2026-12-15 19:46:59');
 
 -- --------------------------------------------------------
 
@@ -1330,11 +1395,11 @@ CREATE TABLE `servicios` (
 --
 
 INSERT INTO `servicios` (`id`, `idcategoria`, `nombre`, `descripcion`, `duracion_min`, `precio`, `precio_desde`, `imagen`, `idestatus`, `orden`, `created_at`, `updated_at`) VALUES
-(1, 1, 'Fisioterapia', 'masaje relajante', 60, 12.00, 0, 'servicio_1_20261211_153732_ea8a54.jpg', 1, 10, '2026-12-11 15:10:05', '2026-12-11 16:53:02'),
-(2, 2, 'Limpieza Faccial sencilla', 'LIMPIEZA FACIAL', 60, 20.00, 0, 'servicio_2_20261211_153633_94cd27.jpg', 1, 10, '2026-12-11 15:22:09', '2026-12-11 16:52:32'),
-(3, 3, 'Limpieza + Dermapen', 'Limpieza + Dermapen', 60, 35.00, 0, 'servicio_3_20261211_165200_20df7a.jpg', 1, 0, '2026-12-11 16:51:34', '2026-12-11 16:52:00'),
-(4, 4, 'Pestañas por Punto', 'Pestañas por Punto', 30, 10.00, 0, 'servicio_4_20261211_165549_93a24f.jpg', 1, 0, '2026-12-11 16:53:37', '2026-12-11 16:55:49'),
-(5, 5, 'PPR', 'PPR', 60, 30.00, 0, 'servicio_5_20261211_182827_40ec95.jpg', 1, 10, '2026-12-11 16:56:30', '2026-12-11 18:28:27');
+(1, 1, 'Fisioterapia', 'La fisioterapia es una disciplina de las ciencias de la salud centrada en el diagnóstico funcional, la prevención, el tratamiento y la rehabilitación de alteraciones del movimiento, la función neuromuscular, musculoesquelética, cardiorrespiratoria e integumentaria. Utiliza el movimiento terapéutico, la terapia manual y los agentes físicos como herramientas primarias respaldadas por la biomecánica, la neurofisiología y la biología tisular.\n\n1. Fundamentos Biomecánicos y Neurofisiológicos\nLa intervención fisioterapéutica actúa sobre la relación dinámica entre las estructuras anatómicas, las fuerzas mecánicas y el control motor del sistema nervioso central y periférico:\n\nBiomecánica y Mecanotransducción: Las cargas mecánicas controladas (tracción, compresión, cizallamiento y tensión) deforman la matriz extracelular y activan receptores de membrana (como las integrinas y canales iónicos mecanosensibles). Este proceso —denominado mecanotransducción— convierte estímulos físicos en señales bioquímicas que regulan la síntesis de colágeno tipo I, la alineación de fibras tendinosas y el remodelado óseo conforme a la ley de Wolff y el principio de adaptación tisular.\n\nNeuroplasticidad y Control Motor: El movimiento repetitivo, orientado a tareas y con retroalimentación sensorial induce reorganización sináptica en la corteza motora, los ganglios basales y el cerebelo. Facilita el reclutamiento de unidades motoras, la corrección de patrones motores compensatorios y la recuperación funcional tras lesiones neurológicas o dolor persistente.\n\nModulación del Dolor: El movimiento graduado y la terapia manual modulan la transmisión nociceptiva en el asta dorsal de la médula espinal y en centros supraespinales (como la sustancia gris periacueductal), activando mecanismos inhibitorios descendentes y reduciendo la sensibilización periférica y central.\n\n2. Modalidades Terapéuticas Principales\nEjercicio Terapéutico y Readaptación Funcional:\nPrescripción dosificada de fuerza, control neuromuscular, resistencia, flexibilidad y propiocepción. Es el núcleo con mayor respaldo clínico para restaurar la capacidad funcional y prevenir recidivas.\n\nTerapia Manual:\nAplicación de técnicas pasivas o asistidas de movilización articular, manipulación, estiramiento miofascial y liberación de tejido blando para mejorar el rango articular, reducir la rigidez y modular el dolor a corto plazo.\n\nAgentes Físicos:\nIncluyen modalidades térmicas (crioterapia o termoterapia), electroterapia analgésica o de estimulación neuromuscular, ultrasonido terapéutico y ondas de choque extracorpóreas. Su uso es complementario y debe supeditarse a objetivos funcionales y ventanas terapéuticas específicas.\n\n3. Áreas de Intervención y Evidencia Clínica\nEspecialidad / Campo\nA.- Musculoesquelética y Ortopédica\n   Población y Condiciones Habituales\n      Tendinopatías, lumbalgias, osteoartritis, fracturas, postoperatorios articulares. Su Objetivo Fisioterapéutico Central es Restaurar movilidad, capacidad de carga tisular, fuerza y función sin dolor limitante.\n\nB.- Neurológica\n   Población y Condiciones Habituales\n      Accidente cerebrovascular, lesión medular, enfermedad de Parkinson, esclerosis múltiple. Su objetivo es Promover neuroplasticidad, equilibrio, marcha, tono funcional e independencia en actividades de la vida diaria.\n\nC.- Cardiorrespiratoria\n   Población y Condiciones Habituales\n      EPOC, asma, insuficiencia cardíaca, postcirugía torácica o cuidados críticos. Su objetivo es Optimizar ventilación/perfusión, limpieza de secreciones, tolerancia al esfuerzo y capacidad aeróbica.\n\nD.- Geriátrica y Preventiva\n   Población y Condiciones Habituales\n      Adultos mayores, fragilidad, sarcopenia, riesgo de caídas. Su objetivo es Preservar masa muscular, densidad funcional, marcha segura y autonomía.\n\n4. Evaluación Clínica y Contraindicaciones / Precauciones\nToda intervención exige una valoración fisioterapéutica estructurada (anamnesis, cribado de señales de alarma o red flags, pruebas ortopédicas/neurológicas y escalas funcionales) para descartar patología médica no diagnosticada y ajustar la dosificación.\n\nContraindicaciones Absolutas (según zona o modalidad): Trombosis venosa profunda o tromboembolismo no controlado, infecciones agudas no tratadas o fiebre sistémica en el área de intervención, fracturas inestables sin fijación o tumores malignos en el sitio de aplicación directa de agentes físicos.\n\nPrecauciones Relevantes: Osteoporosis avanzada (requiere control de cargas compresivas/rotacionales), neuropatías sensitivas o insuficiencia vascular periférica (precaución con temperaturas extremas y electroterapia), coagulopatías o terapia anticoagulante (precaución con técnicas invasivas o presión intensa).', 60, 12.00, 0, 'servicio_1_20261211_153732_ea8a54.jpg', 1, 10, '2026-12-11 15:10:05', '2026-12-15 19:12:21'),
+(2, 2, 'Limpieza Facial sencilla', 'La Limpieza Facial Sencilla (higienización cutánea básica o protocolo de mantenimiento epidérmico) es un procedimiento dermatológico y cosmetológico no invasivo diseñado para preservar la homeostasis de la barrera cutánea, remover impurezas exógenas y secreciones fisiológicas acumuladas, y restablecer el pH fisiológico sin recurrir a maniobras de extracción profunda ni a dispositivos de exfoliación mecánica o química agresiva.\n\nA diferencia de la limpieza facial profunda (que incluye desincrustación comedolítica y evacuación manual o instrumental de lesiones retencionales), su alcance biológico se limita estrictamente al estrato córneo y al manto hidrolipídico superficial.\n\n1. Anatomía y Fisiología de la Superficie Cutánea Implicada\nManto Hidrolipídico: Emulsión epicutánea compuesta por secreciones sebáceas (triglicéridos, escualeno, ésteres de cera), secreciones sudoríparas (agua, urea, ácido láctico, electrolitos) y lípidos intercelulares epidérmicos (ceramidas, colesterol, ácidos grasos libres). Su pH fisiológico oscila entre 4,5 y 5,5 (\"manto ácido\"), valor indispensable para inhibir la colonización de patógenos y mantener la actividad óptima de las enzimas encargadas de la descamación natural.\n\nEstrato Córneo: Capa más externa de la epidermis formada por corneocitos anucleados embebidos en una matriz lipídica lamelar (\"modelo de ladrillo y cemento\"), responsable de regular la pérdida transepidérmica de agua (TEWL) y proteger frente a xenobióticos y radiación ambiental.\n\nMicrobiota Cutánea Residente: Ecosistema equilibrado de bacterias (Staphylococcus epidermidis, Cutibacterium acnes), hongos (Malassezia spp.) y ácaros comensales que interactúan con la inmunidad innata del queratinocito.\n\n2. Fases del Protocolo y Mecanismos Bioquímicos\nEmulsificación y Remoción de Detritos (Higienización):\nMediante limpiadores syndet (detergentes sintéticos suaves con pH balanceado) o soluciones micelares, las moléculas anfifílicas forman micelas que encapsulan lípidos oxidados, partículas contaminantes (material particulado atmosférico), restos de cosméticos y exceso de sebo. A diferencia de los jabones alcalinos tradicionales, los syndet minimizan la extracción de ceramidas estructurales y evitan la desnaturalización de la queratina.\n\nExfoliación Superficial Controlada (Renovación Corneocitaria):\nSe emplean agentes queratolíticos suaves —como enzimas proteolíticas (papaína, bromelina) o bajas concentraciones de polihidroxiácidos (gluconolactona) o alfa-hidroxiácidos (ácido láctico)— o exfoliantes mecánicos de granulometría esférica muy fina. Su acción debilita selectivamente los corneodesmosomas más superficiales, acelerando el desprendimiento de corneocitos senescentes y uniformando la refracción óptica de la superficie cutánea.\n\nTonificación y Reequilibrio del pH:\nAplicación de soluciones acuosas con agentes humectantes y calmantes (pantenol, alantoína, agua termal, niacinamida) que neutralizan cualquier desviación alcalina producida por el agua corriente, restaurando rápidamente el rango ácido fisiológico del estrato córneo.\n\nHidratación, Oclusión y Fotoprotección:\nReposición de factores naturales de hidratación (NMF) mediante moléculas higroscópicas (ácido hialurónico de alto peso molecular, glicerina) combinadas con emolientes lipídicos ligeros para reducir la TEWL, finalizando con filtros solares de amplio espectro (UVA/UVB) que previenen el estrés oxidativo fotoinducido.\n\n3. Contraindicaciones y Precauciones Clínicas\nAunque presenta un perfil de seguridad elevado por su carácter superficial, existen situaciones que requieren ajuste o posposición:\n\nAlteración aguda de la barrera epidérmica: Quemaduras solares recientes, dermatitis de contacto aguda, eccema exudativo o erosiones cutáneas activas.\n\nInfecciones cutáneas activas: Herpes simple labial o facial en fase vesicular, impétigo o infecciones fúngicas activas (riesgo de autoinoculación por arrastre mecánico).\n\nHipersensibilidad conocida: Alergia o intolerancia a conservantes, fragancias o enzimas incluidas en los preparados tópicos.\n\nSensibilización farmacológica: Pacientes bajo tratamiento tópico intenso con retinoides (tretinoína, adapaleno) o peróxido de benzoilo deben omitir la fase exfoliante para evitar dermatitis irritativa.', 60, 20.00, 0, 'servicio_2_20261211_153633_94cd27.jpg', 1, 10, '2026-12-11 15:22:09', '2026-12-15 19:22:01'),
+(3, 3, 'Limpieza + Dermapen', 'Una combinación de Limpieza Facial Profunda y Dermapen (terapia de inducción de colágeno percutánea o microneedling) constituye un protocolo dermatológico y médico-estético sinérgico. Su objetivo es preparar la barrera epidérmica para optimizar la penetración transepidérmica y maximizar la respuesta regenerativa de la dermis.\n\nDesde una perspectiva clínica y fisiopatológica, el procedimiento se divide en dos fases secuenciales:\nFase 1: Higienización Profunda y Preparación Epidérmica. El propósito clínico de esta etapa es eliminar detritos celulares, exceso de sebo, comedones y flora bacteriana superficial para garantizar un campo aséptico y reducir la impedancia del estrato córneo antes de la punción.\n\nFase 2: Terapia de Inducción de Colágeno (Dermapen / Microneedling)El Dermapen es un dispositivo electrónico automatizado dotado de un cabezal estéril desechable con múltiples microagujas (generalmente entre 12 y 36 agujas de acero quirúrgico o titanio) que oscilan verticalmente a alta frecuencia, generando miles de microcanales verticales controlados a profundidades ajustables (típicamente entre 0,25 mm y 2,5 mm según el área anatómica y la patología).\n\n\nContraindicaciones Clínicas Absolutas y RelativasInfecciones cutáneas activas: \n\nHerpes simple en fase aguda, impétigo, foliculitis bacteriana o acné inflamatorio severo/quístico en el área a tratar (riesgo de diseminación bacteriana o viral).\n\nAlteraciones de la cicatrización: Antecedentes de cicatrización queloidea o hipertrófica severa.\n\nTrastornos de la hemostasia: Uso de anticoagulantes orales o coagulopatías no controladas.\n\nPatologías dermatológicas activas: Rosácea inflamatoria en brote, psoriasis, dermatitis atópica aguda o neoplasias cutáneas en la zona.Fármacos: \n\nTratamiento reciente (últimos 6 meses) con isotretinoína oral (requiere valoración médica individualizada por alteración en la reepitelización).', 60, 35.00, 0, 'servicio_3_20261211_165200_20df7a.jpg', 1, 0, '2026-12-11 16:51:34', '2026-12-15 18:54:11'),
+(5, 5, 'PPR', 'El Plasma Rico en Plaquetas (PRP) es un preparado biológico autólogo (obtenido de la propia sangre del paciente) que consiste en una fracción de plasma con una concentración de plaquetas superior al valor basal de la sangre periférica (típicamente entre 3 y 5 veces el recuento normal, situándose alrededor de $1.000.000\\text{ plaquetas}/\\mu\\text{L}$).\n\nDesde la medicina regenerativa, la dermatología, la traumatología y la medicina estética, el PRP actúa como un concentrado bioactivo capaz de modular la inflamación y acelerar los procesos fisiológicos de reparación y regeneración tisular sin riesgo de rechazo inmunológico ni transmisión de enfermedades infecciosas.\n\n1. Fundamentos Hematológicos y Mecanismo de Acción BioquímicoLas plaquetas (trombocitos) son fragmentos citoplasmáticos anucleados derivados de los megacariocitos de la médula ósea. Además de su función hemostática, contienen tres tipos de gránulos secretores: gránulos alfa ($\\alpha$), gránulos densos ($\\delta$) y lisosomas ($\\lambda$).Cuando las plaquetas entran en contacto con el colágeno subendotelial expuesto en un tejido o se activan ex vivo (mediante cloruro de calcio, gluconato de calcio o trombina autóloga), experimentan una degranulación masiva. Aproximadamente el 70 % de los factores de crecimiento almacenados en los gránulos alfa se liberan en los primeros 10 minutos tras la activación, y casi el 100 % dentro de la primera hora, manteniendo una síntesis residual adicional durante unos 7 a 10 días.\n\nPrincipales Factores de Crecimiento y Citocinas Liberadas\nPDGF (Factor de Crecimiento Derivado de Plaquetas - isoformas AA, BB, AB): Quimiotáctico y mitógeno potente para fibroblastos, células musculares lisas y macrófagos; estimula la síntesis de colágeno y glucosaminoglicanos.\n\nTGF-$\\beta$ (Factor de Crecimiento Transformante Beta - $\\beta_1$ y $\\beta_2$): Regula la proliferación y diferenciación de células madre mesenquimales, estimula la producción de matriz extracelular y modula la respuesta inflamatoria local.\n\nVEGF (Factor de Crecimiento Endotelial Vascular): Induce la angiogénesis (proliferación y migración de células endoteliales para formar nuevos capilares sanguíneos), mejorando la oxigenación y nutrición tisular.\n\nEGF (Factor de Crecimiento Epidérmico): Estimula la proliferación y diferenciación de queratinocitos y fibroblastos, acelerando la reepitelización.\n\nIGF-1 (Factor de Crecimiento Insulínico tipo 1): Promueve el crecimiento celular, la síntesis proteica y la reparación en tejidos musculoesqueléticos y dérmicos.\n\nFGF (Factor de Crecimiento de Fibroblastos): Favorece la angiogénesis y el crecimiento de fibroblastos y osteoblastos.\n\n2. Protocolo de Obtención y Preparación (Centrifugación Diferencial)\nLa obtención del PRP se fundamenta en la separación por densidad de los componentes sanguíneos mediante fuerza centrífuga:\n\nVenopunción y Anticoagulación: Extracción de sangre venosa periférica (10–60 mL según el área clínica) en tubos estériles con anticoagulante, generalmente citrato de sodio al 3,2 % o 3,8 %, el cual quela los iones de calcio ($\\text{Ca}^{2+}$) para evitar la coagulación prematura y preservar la integridad de la membrana plaquetaria.\n\nCentrifugación (Simple o Doble):\nLos eritrocitos (mayor densidad, $\\approx 1,095\\text{ g/mL}$) sedimentan en el fondo del tubo.\n\nEn la interfase intermedia se forma la capa leucoplaquetaria (buffy coat, $\\approx 1,060\\text{ g/mL}$).\n\nEn el sobrenadante superior queda el plasma ($\\approx 1,025\\text{ g/mL}$), dividido en una fracción superior pobre en plaquetas (PPP) y una fracción inferior inmediatamente sobre la serie roja rica en plaquetas (PRP).\n\nClasificación Biológica (Dohan Ehrenfest / PAW): Según la presencia o ausencia de leucocitos y la arquitectura de la fibrina, se clasifica principalmente en P-PRP (PRP puro, pobre en leucocitos, ideal para articulaciones y estética facial por generar menor inflamación aguda) y L-PRP (PRP rico en leucocitos, útil en tendinopatías crónicas o heridas complejas).\n\nActivación y Administración: Se aplica mediante mesoterapia intradérmica, infiltración intraarticular/peritendinosa (frecuentemente ecoguiada) o aplicación tópica asistida por micropunción (microneedling).\n\n4. Contraindicaciones Clínicas\nContraindicaciones Absolutas\nAlteraciones plaquetarias: Trombocitopenia crítica (recuento plaquetario $< 50.000/\\mu\\text{L}$) o disfunción plaquetaria grave (trombastenia de Glanzmann, síndrome de Bernard-Soulier).\n\nInfección activa o sepsis: Bacteriemia sistémica o infección cutánea/articular activa en el sitio de punción o infiltración.\n\nNeoplasias malignas activas: Especialmente tumores hematológicos o neoplasias locales en el área a tratar (debido a la liberación de factores angiogénicos y mitogénicos).Inestabilidad hemodinámica.\n\nContraindicaciones Relativas\nFármacos antiagregantes o AINEs: Uso de ácido acetilsalicílico, clopidogrel o antiinflamatorios no esteroideos en los 5–7 días previos (inhiben la ciclooxigenasa y bloquean la agregación y degranulación plaquetaria, reduciendo la eficacia del preparado).\n\nUso de corticosteroides: Infiltración local reciente (menos de 2–4 semanas) o corticoterapia sistémica prolongada.\n\nEnfermedades autoinmunes sistémicas en fase de brote activo o coagulopatías no controladas.\n\nEmbarazo y lactancia (por precaución clínica estándar ante ausencia de estudios controlados en esta población).', 60, 30.00, 0, 'servicio_5_20261211_182827_40ec95.jpg', 1, 10, '2026-12-11 16:56:30', '2026-12-15 19:28:29'),
+(6, 4, 'Pestañas Punto', 'La aplicación de pestañas punto a punto (también denominadas extensiones de pestañas en grupo o cluster lashes) es un procedimiento estético periocular semipermanente cuyo objetivo es incrementar la densidad, longitud y curvatura de la línea ciliar mediante la adhesión de pequeños abanicos o ramilletes de fibras sintéticas sobre las pestañas naturales.\n\nDesde una perspectiva anatómica, oftalmológica y toxicológica, el procedimiento involucra la interacción directa de materiales sintéticos y compuestos químicos con el complejo pilosebáceo palpebral y la superficie ocular.\n\n1. Anatomía y Fisiología de la Unidad Pilosebácea CiliarLas pestañas (cilia) son pelos terminales especializados dispuestos en 2 a 3 filas en el borde libre de los párpados superior (100–150 pestañas) e inferior (50–75 pestañas). \n\nFunción Protectora y Sensorial: Actúan como barrera física frente a partículas en suspensión, radiación ultravioleta y corrientes de aire (reduciendo la evaporación de la película lagrimal), además de desencadenar el reflejo palpebral protector ante estímulos táctiles.\n\nAnexos Glandulares: Cada folículo ciliar está asociado a glándulas sebáceas (glándulas de Zeis) y glándulas sudoríparas apocrinas modificadas (glándulas de Moll). Asimismo, en el tarso palpebral desembocan las glándulas de Meibomio, responsables de secretar la capa lipídica externa de la película lagrimal.\n\nCiclo Folicular: El ciclo de crecimiento de las pestañas es más corto que el del cuero cabelludo (entre 4 y 11 meses), dividido en fase anágena (crecimiento activo, ~30–45 días), catágena (regresión, ~2–3 semanas) y telógena (reposo y caída fisiológica, ~3–4 meses).\n\n2. Biomateriales y Composición Química del AdhesivoFibras Sintéticas: Los ramilletes o \"puntos\" suelen fabricarse con polímeros termoplásticos como el tereftalato de polibutileno (PBT) o fibras acrílicas/poliéster de baja porosidad. A diferencia de la técnica \"pelo a pelo\" (donde se aísla una sola pestaña natural), el sistema \"punto a punto\" emplea ramilletes de 3 a 10 fibras unidas en su base (con o sin nudo) que se apoyan sobre múltiples pestañas naturales simultáneamente.\n\nQuímica del Adhesivo (Cianoacrilatos): La fijación se realiza mediante resinas acrílicas monoméricas, principalmente etil-cianoacrilato, butil-cianoacrilato o alcoxi-cianoacrilato (de menor volatilidad), combinadas con estabilizadores (hidroquinona), espesantes (polimetilmetacrilato - PMMA) y pigmentos (negro de carbón).\n\nMecanismo de Polimerización: El cianoacrilato experimenta una polimerización aniónica rápida al entrar en contacto con grupos hidroxilo ($\\text{OH}^-$) presentes en la humedad ambiental o en la superficie de la queratina ciliar. Durante este proceso exotérmico se liberan vapores volátiles (monómeros residuales y trazas de formaldehído producto de la degradación lenta del polímero), los cuales pueden irritar el epitelio conjuntival y corneal.\n\n3. Implicaciones Clínicas, Biomecánicas y OftalmológicasSobrecarga Biomecánica y Alopecia por Tracción: Al adherir un ramillete sobre varias pestañas naturales que se encuentran en distintas fases del ciclo folicular (unas en fase anágena de crecimiento rápido y otras en fase telógena), el crecimiento diferencial genera tensión mecánica continua sobre el folículo piloso. Esto puede provocar madarosis (pérdida de pestañas) por alopecia de tracción o daño folicular prematuro.Alteración de la Película Lagrimal y Disfunción de Glándulas de Meibomio (DGM):La acumulación de adhesivo en el margen palpebral puede obstruir mecánica o químicamente los orificios de las glándulas de Meibomio, alterando la fase lipídica de la lágrima, aumentando la osmolaridad lagrimal e induciendo síndrome de ojo seco evaporativo.\n\nBlefaritis y Sobrecrecimiento Microbiológico:La presencia de microcavidades en la base de los ramilletes y el temor del paciente a realizar una higiene palpebral vigorosa favorecen la acumulación de detritos lipídicos, células descamadas y biopelículas bacterianas (Staphylococcus epidermidis, Staphylococcus aureus), así como la proliferación del ácaro comensal Demodex folliculorum, desencadenando blefaritis anterior o mixta.\n\nReacciones de Hipersensibilidad y Toxicidad Ocular:Dermatitis de contacto alérgica: Mediada por linfocitos T (hipersensibilidad tipo IV) frente a los monómeros de cianoacrilato o el negro de carbón, manifestándose con edema palpebral, eritema y prurito.\n\nQueratoconjuntivitis química: Causada por la exposición directa de la córnea o conjuntiva a los vapores durante la polimerización o por contacto accidental con el adhesivo líquido.\n\n4. Contraindicaciones ClínicasPatologías infecciosas o inflamatorias activas: Blefaritis severa, conjuntivitis (bacteriana, viral o alérgica), orzuelos o chalazión activos.Alteraciones estructurales o foliculares: Madarosis preexistente, triquiasis o alopecia areata ciliar.\n\nPatología de superficie ocular: Síndrome de ojo seco severo o queratitis reciente.Hipersensibilidad conocida: Antecedentes de alergia a cianoacrilatos, látex o acrilatos cosméticos.', 30, 20.00, 0, 'servicio_6_20261214_184553_b92635.jpg', 1, 0, '2026-12-14 18:45:45', '2026-12-15 19:00:31');
 
 -- --------------------------------------------------------
 
@@ -1502,7 +1567,12 @@ INSERT INTO `tasas_cambio` (`id`, `moneda`, `moneda_base`, `tasa`, `fuente`, `vi
 (116, 'VES', 'USD', 939.32, 'bcv', '2026-12-11 00:00:00', '2026-12-11 12:34:22', '2026-12-11 12:34:22'),
 (117, 'VES', 'EUR', 1014.04, 'bcv', '2026-12-11 00:00:00', '2026-12-11 12:34:22', '2026-12-11 12:34:22'),
 (118, 'VES', 'USDT', 1098.22, 'usdt', '2026-12-11 00:00:00', '2026-12-11 12:34:23', '2026-12-11 12:34:23'),
-(119, 'VES', 'AJU', 1040.00, 'ajustada', '2026-12-11 00:00:00', '2026-12-11 12:34:23', '2026-12-11 12:34:23');
+(119, 'VES', 'AJU', 1040.00, 'ajustada', '2026-12-11 00:00:00', '2026-12-11 12:34:23', '2026-12-11 12:34:23'),
+(120, 'VES', 'USDT', 1089.70, 'usdt', '2026-12-14 00:00:00', '2026-12-14 14:50:39', '2026-12-14 14:50:39'),
+(121, 'VES', 'USD', 939.56, 'bcv', '2026-12-14 00:00:00', '2026-12-14 14:50:40', '2026-12-14 14:50:40'),
+(122, 'VES', 'EUR', 1013.59, 'bcv', '2026-12-14 00:00:00', '2026-12-14 14:50:40', '2026-12-14 14:50:40'),
+(123, 'VES', 'AJU', 1040.00, 'ajustada', '2026-12-14 00:00:00', '2026-12-14 14:50:40', '2026-12-14 14:50:40'),
+(124, 'VES', 'AJU', 1040.00, 'ajustada', '2026-12-15 00:00:00', '2026-12-15 17:04:19', '2026-12-15 17:04:19');
 
 -- --------------------------------------------------------
 
@@ -1521,6 +1591,14 @@ CREATE TABLE `testimonios_clientes` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `testimonios_clientes`
+--
+
+INSERT INTO `testimonios_clientes` (`id`, `nombre_cliente`, `opinion`, `calificacion`, `tipo_media`, `archivo`, `idestatus`, `created_at`, `updated_at`) VALUES
+(3, 'Maria Diaz', 'Hermoso producto', 5, 'imagen', 'testimonio_20261215_193249_cf918e7d.jpg', 1, '2026-12-15 19:32:49', '2026-12-15 19:32:49'),
+(4, 'Wilmer Vargas', 'Excelente servicio', 5, 'imagen', 'testimonio_20261215_193322_efcd7aac.jpg', 1, '2026-12-15 19:33:22', '2026-12-15 19:33:22');
 
 -- --------------------------------------------------------
 
@@ -1652,12 +1730,11 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `full_name`, `email`, `password_hash`, `telefono`, `pregunta_seguridad`, `respuesta_seguridad_hash`, `is_active`, `is_staff`, `is_superuser`, `last_login`, `created_at`, `updated_at`) VALUES
-(1, 'Wilmer Vargas', 'wilmere.vargas@gmail.com', '$argon2id$v=19$m=65536,t=4,p=1$WlNoV3kyUGVqZUJJUklCVg$3YBsArJK1BF3jprph0L2qcXEBy5FHFhmjyOr8pDDlAM', NULL, NULL, NULL, 1, 1, 1, '2026-12-11 14:27:18', '2026-11-23 10:42:59', '2026-12-11 14:27:18'),
-(7, 'Michelle Vargas', 'miichevargas46@gmail.com', '$argon2id$v=19$m=65536,t=4,p=1$TDBqeXRocG9ObWpxM0hBdg$sR6LA8ZG23g2KLfSQB///GP0qj0a/LteQ2YdabalFR4', NULL, NULL, NULL, 1, 1, 0, '2026-12-09 19:56:21', '2026-11-30 11:19:30', '2026-12-09 19:56:21'),
-(29, 'KEYRA GONZALEZ YAHOO DSDE VENTAS', 'keyragonzalez@yahoo.com', '$2y$10$N4FgwKwcqRjR8ayPiczN5OrZ1ku9JQxKzkF9mmtgGSMWYW6Q/6s0C', '04144979139', NULL, NULL, 1, 0, 0, NULL, '2026-12-08 13:52:30', '2026-12-08 13:54:24'),
-(30, 'FULATONO DE TAL', 'wilmer_eduardo@hotmail.com', '$2y$10$gknQPxe2E/tVpebjznsREecgt2lRWMVsp0fbQTemt9bdq1MCk4MEm', '04144979139', '¿En qué ciudad naciste?', '$2y$10$U3ZXHBllpEeOPYwghjq11eDuUTMLbofzCgXBdOcadQKdx2EuMLNwe', 1, 0, 0, NULL, '2026-12-08 14:41:18', '2026-12-08 15:01:53'),
-(31, 'Desconocido', 'wilmere.vargas@yahoo.com', '$2y$10$MIgpi32OcDEpwBRql5wSKexlwnPYF5pjPPF.U7BQebXsc/RhkPbAe', '95144979139', '¿En qué ciudad naciste?', '$2y$10$kXQ6DCj4VD2P949KBrc81eauZbuiJTm3uvXb6jqmfhhp0BIzCqzBW', 1, 0, 0, NULL, '2026-12-09 09:51:31', '2026-12-09 09:51:31'),
-(32, 'WILLIAMS', 'arsistemasandiego@gmail.com', '$argon2id$v=19$m=65536,t=4,p=1$a2VpeG9TOTNXMzNUSkV4ag$pTqpA6QUOCW4GOubcilwRhjI6ASj7LLjLAxaIOIudsM', NULL, NULL, NULL, 1, 1, 1, NULL, '2026-12-11 09:52:22', '2026-12-11 09:52:22');
+(1, 'Wilmer Vargas', 'wilmere.vargas@gmail.com', '$argon2id$v=19$m=65536,t=4,p=1$WlNoV3kyUGVqZUJJUklCVg$3YBsArJK1BF3jprph0L2qcXEBy5FHFhmjyOr8pDDlAM', NULL, NULL, NULL, 1, 1, 1, '2026-12-15 13:34:53', '2026-11-23 10:42:59', '2026-12-15 13:34:53'),
+(33, 'María Diaz', 'mariavida22@gmail.com', '$argon2id$v=19$m=65536,t=4,p=1$Z3hlTHdsQVhOTENLb200Rg$KBu7Z6uPrYUxQC+VkLltV8uuUN0YmjXUutM9uoVVCbI', NULL, NULL, NULL, 1, 1, 0, '2026-12-15 13:19:47', '2026-12-15 13:13:31', '2026-12-15 13:19:47'),
+(34, 'VANESSA DIAZ', 'vanessadiaz@gmail.com', '$2y$10$RgF3cOnR61Y7OXygCQjh6uuNju9suEIjcKxIr55esivbjqm5h2Zmm', '04144979139', '¿En qué ciudad naciste?', '$2y$10$N3eMEgRrAIZxkj0B7V7ic.qACVQ5l8/PPjL60pzkFN8sLRqYUFk8m', 1, 0, 0, NULL, '2026-12-15 13:26:32', '2026-12-15 13:26:32'),
+(35, 'Williana Obispo Diaz', 'willianaobispodiaz@gmail.com', '$argon2id$v=19$m=65536,t=4,p=1$TkoycWlpYXJzOEFpVkFFTA$CJSK3wgTWQ4l7u/MFgOBmbipwcQarxUwEUyT880/w0U', NULL, NULL, NULL, 1, 1, 0, '2026-12-15 15:32:20', '2026-12-15 13:28:52', '2026-12-15 15:32:20'),
+(36, 'WILMER VARGAS PACIENTE', 'wilmere.vargas@yahoo.com', '$2y$10$OkjsKsetHf9fnYCnFmDZt.pNQOsm3wwGMra/PsgSZw22HaQs5/Wxm', '04244032682', '¿En qué ciudad naciste?', '$2y$10$aFMduitGsCxbvEsUeP9MzujV5h0fR5GXevac7FIL6Hx6o5eG9Sqra', 1, 0, 0, NULL, '2026-12-15 13:39:06', '2026-12-15 13:39:06');
 
 -- --------------------------------------------------------
 
@@ -1710,7 +1787,11 @@ INSERT INTO `user_roles` (`user_id`, `role_id`) VALUES
 (29, 7),
 (30, 7),
 (31, 7),
-(32, 1);
+(32, 1),
+(33, 1),
+(34, 7),
+(35, 1),
+(36, 7);
 
 -- --------------------------------------------------------
 
@@ -1845,6 +1926,12 @@ ALTER TABLE `almacenes`
 -- Indices de la tabla `carritos`
 --
 ALTER TABLE `carritos`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `carrusel_imagenes`
+--
+ALTER TABLE `carrusel_imagenes`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -2304,6 +2391,12 @@ ALTER TABLE `carritos`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
+-- AUTO_INCREMENT de la tabla `carrusel_imagenes`
+--
+ALTER TABLE `carrusel_imagenes`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+
+--
 -- AUTO_INCREMENT de la tabla `categorias`
 --
 ALTER TABLE `categorias`
@@ -2313,13 +2406,13 @@ ALTER TABLE `categorias`
 -- AUTO_INCREMENT de la tabla `citas`
 --
 ALTER TABLE `citas`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT de la tabla `clientes`
 --
 ALTER TABLE `clientes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
 
 --
 -- AUTO_INCREMENT de la tabla `cliente_verificaciones`
@@ -2391,7 +2484,7 @@ ALTER TABLE `estatus`
 -- AUTO_INCREMENT de la tabla `hero_media`
 --
 ALTER TABLE `hero_media`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT de la tabla `inventario`
@@ -2427,7 +2520,7 @@ ALTER TABLE `modelos`
 -- AUTO_INCREMENT de la tabla `movimientos_inventario`
 --
 ALTER TABLE `movimientos_inventario`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=849;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=850;
 
 --
 -- AUTO_INCREMENT de la tabla `notificaciones_cliente`
@@ -2439,7 +2532,7 @@ ALTER TABLE `notificaciones_cliente`
 -- AUTO_INCREMENT de la tabla `notificaciones_panel`
 --
 ALTER TABLE `notificaciones_panel`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=77;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=79;
 
 --
 -- AUTO_INCREMENT de la tabla `pedidos`
@@ -2517,7 +2610,7 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT de la tabla `servicios`
 --
 ALTER TABLE `servicios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `servicio_categorias`
@@ -2541,13 +2634,13 @@ ALTER TABLE `tallas`
 -- AUTO_INCREMENT de la tabla `tasas_cambio`
 --
 ALTER TABLE `tasas_cambio`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=120;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=125;
 
 --
 -- AUTO_INCREMENT de la tabla `testimonios_clientes`
 --
 ALTER TABLE `testimonios_clientes`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `tipos_ubicacion`
@@ -2571,7 +2664,7 @@ ALTER TABLE `unidades`
 -- AUTO_INCREMENT de la tabla `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
